@@ -26,14 +26,14 @@ The book ends with a table that matches the international numbers (old Aarne sys
 | Aarne (≈ ATU) | TTV | Our tale type | Checked? |
 |---|---|---|---|
 | 310 | Anl. C 12 | Rapunzel | ✅ fits |
-| 408 | 89 | Three Oranges | not yet read |
-| 425 | 98 | Lost Husband | not yet read |
+| 408 | 89 | Three Oranges | ✅ fits |
+| 425 | 98 | Lost Husband | ✅ fits |
 | 480 | – | Kind & Unkind Girls | no match in table → **our** match: TTV 59 |
 | 503 | 118 | Hunchback | ✅ fits |
 | 510 | 60 | Cinderella | ✅ fits |
 | 545B | 34 | Puss in Boots | ✅ fits |
 | 700 | 288 | Tom Thumb | ✅ fits |
-| 707 | 239 | Three Golden Children | not yet read |
+| 707 | 239 | Three Golden Children | ✅ fits |
 | 709 | 167, Anl. A b | Snow White | ✅ fits |
 | 1640 | 330 | Brave Little Tailor | ❌ **does not fit** (see below) |
 | 410 | – | Sleeping Beauty | no Turkish version |
@@ -112,13 +112,33 @@ No match in the table, no type in the book. Probably a mostly European tale.
 - **Remark (p. 187):** very similar to Snow White, but a recent borrowing from Europe is unlikely.
 - **Appendix A (p. 411):** a separate *Schneewittchen und die sieben Zwerge* came from European books. The authors did not count it as a folk tale.
 
-## Rows 5, 6, 8 (found earlier, from other sources)
+## 5. Three Oranges (ATU 408) → TTV 89 *Die drei Zitronen-Mädchen* (The Three Citron Maidens)
 
-| Tale type | Turkish tale | Source | TTV |
-|---|---|---|---|
-| 5 Three Oranges (408) | *The Three Orange-Peris* | Kúnos 1887 | 89 (pages not read yet) |
-| 6 Golden Children (707) | *The Golden-Haired Children* | Kúnos 1899 | 239 (pages not read yet) |
-| 8 Lost Husband (425A) | *Sabırtaşı* | Eflatun Cem Güney 1947 | 98 (pages not read yet) |
+- **Pages:** 98–102 · photos `p098-099_…`, `p100-101_…`, `p102-103_…`
+- **Our example tale:** Kúnos, *The Three Orange-Peris* (1887); also listed in the catalogue as Kúnos 2, pp. 12–29.
+- **Story:** A prince is cursed to love the three citron maidens. A giantess helps him after he sucks her breast and becomes her "adopted child". He opens the first two fruits where there is no water and the girls die; he gives water to the third, and she lives. He leaves her in a tree; a servant girl throws her down and takes her place as his bride. The real bride becomes a **bird**, then a **tree**, then a **cradle**, then a girl again in an old woman's hut. The love-sick prince asks for soup; he finds **his ring in her soup**, recognises her and marries her. The false bride is killed.
+- **Versions:** 45 (İstanbul, Ankara, Eskişehir, İzmir, Sivas, Niğde, Konya, Amasya, Artvin, Mersin, Safranbolu, Pozantı …).
+- **Variants:** the fruits are oranges, citrons, **pomegranates**, cucumbers, apples or eggs; the curse comes from an old woman whose jug the prince broke; the false bride sticks a **magic needle** into the girl's hair to turn her into a bird; the helper is an old man, a dervish or **Hızır**.
+- **Remarks:** guard animals at the door (lion and tiger) that must get the right food, with a long comparison to China; a Korean version (Pyun, *Tales from Korea*, 1946).
+- **Note:** the soup-and-ring ending is the same as in *Tülüce* (TTV 189).
+
+## 6. Three Golden Children (ATU 707) → TTV 239 *Die Schöne* (The Beauty)
+
+- **Pages:** 287–291 · photos `p287_…`, `p288-289_…`, `p290-291_…`
+- **Our example tale:** Kúnos, *The Golden-Haired Children* (1899); also listed as Kúnos 2, pp. 53–73.
+- **Story:** A padishah orders a blackout and overhears three poor sisters. The older ones promise great work; the youngest promises **beautiful twins**. She marries him and has a son and a daughter, but her jealous sisters swap them for **puppies**. The mother is half-buried in the ground and everyone must spit on her. A poor man raises the twins. A witch, sent by the aunts, makes the girl wish for magic things; the brother brings them at the risk of his life, and finally "the Beauty" herself. The Beauty warns them of a poison plot and helps them tell their father the truth. The mother is freed and the aunts are punished.
+- **Versions:** 41 (Sivas, Develi, Ankara, İstanbul, Kilis, Erzurum, İzmir, Mersin, Gümüşhane, Trabzon, Kars, Alanya …).
+- **Variants:** the magic things: a singing branch, a **saz**, a flute, a mirror, a singing fish; the helper is **Hızır** or a dervish; the children cry pearls or have gold in their bath water; the Beauty has many names (*Dilâlem-çengi*, *Dilrüba* …).
+- **Remarks:** also in the *1001 Nights*, in Egypt, Palestine and among the Ossetians.
+
+## 8. Lost Husband (ATU 425A) → TTV 98 *Der Pferdemann* (The Horse-Man)
+
+- **Pages:** 113–116 · photos `p113_…`, `p114-115_…`, `p116_…`
+- **Our example tale:** *Sabırtaşı*, Eflatun Cem Güney (1947).
+- **Story:** A padishah marries his youngest daughter to a **horse**, who becomes a young man at night. She tells his secret and he disappears. She finds the house of his mother, a giantess, who gives her three impossible tasks; her husband helps her. On the day he must marry a giant's daughter, they flee. They change into other things to hide (a tree and a snake around it) until the giantess gives up.
+- **Versions:** 21 (Pazarcık, Develi, Ankara, Tarsus, İstanbul, Çorum, Sivas, Niğde, Kavakdibi …); also Kúnos 2, pp. 74–83.
+- **Variants:** the husband is a horse, a camel, a frog, a snake, a man with a donkey's head, or **Keloğlan**; she searches through copper, silver and golden castles, or opens a **free hamam** to hear stories (like *The Donkey's Head*); the tasks: fill a bucket with tears, fill a sack with feathers, sort mixed grains; changes during the flight: a well and a pot, a garden and a (deaf) gardener.
+- **Remarks:** the main motif is the **magic flight**; Aarne thought it came from Asia (India).
 
 ## Other sources used
 
@@ -128,6 +148,6 @@ No match in the table, no type in the book. Probably a mostly European tale.
 
 ## Still to do
 
-- [ ] Read TTV 89, 98, 239 (rows 5, 6, 8) for the number of versions and places
+- [x] Read TTV 89, 98, 239 (rows 5, 6, 8) for the number of versions and places
 - [ ] Read *Kara Mustafa* (row 7)
 - [ ] Choose 2–3 unique Turkish tales (ideas: Keloğlan and the Hoca's Daughter, appendix C 13; *Ayı kulak*, appendix C 3)
