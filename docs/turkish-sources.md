@@ -83,7 +83,11 @@ Photos of all pages we used are in `docs/sources/eberhard-boratav-1953/` (file n
 
 - **Source:** Ignác Kúnos, *Forty-four Turkish Fairy Tales* (1913). Text: https://sacred-texts.com/asia/ftft/ftft09.htm
 - ❌ The table says 1640 → TTV 330, but **TTV 330 (pp. 364–365) is a different story** (a fool kills the Ağa's cattle, 1 version from Bayburt). Probably a mistake in the table.
-- **To do:** read Kara Mustafa and check the "flies / many at one blow" motif.
+- **Read** (2026-12-10) in the scanned book on the Internet Archive, pp. 50–57: https://archive.org/details/fortyfourturkish001862 (the sacred-texts page now blocks automated access).
+- **Story:** A man is so afraid that he never goes out alone. One night his wife leaves him alone in the dark, so he takes his father's old knife and leaves home. Flies gather on spilt honey; he hits them with the knife and counts **sixty**, then **seventy** at a second blow. A cutler writes on the knife: *"At a single stroke Kara Mustafa, the great hero, has killed sixty, and at the second stroke seventy."* Forty **Dews** (giants, *dev*) read the knife and are afraid of him. He tricks them: he wants to carry home the whole **well** and the whole **forest** instead of one bucket of water or one tree. They try to kill him in bed with boiling water and iron balls, but he sleeps in a corner and puts a pillow in his bed ("it was only mice"). He also wins a wrestling match against a bigger Dew by a trick. The Dews give him gold and send him home. Later the **vali** (governor) sends him against a wild **bear**. He falls from a tree onto the bear's back; the bear runs to the horsemen, who kill it. He is honoured as a hero for the rest of his life.
+- **Motifs of ATU 1640:** ✅ many flies at one blow + the number written on his weapon · ✅ the giants think he is a great hero · ✅ he fools the giants with tricks (carrying the well/forest = ATU 1049; dummy in the bed = ATU 1115) · ✅ a dangerous animal is defeated by luck · ❌ no king, no princess, no marriage (the reward comes from a vali).
+- **Result:** ✅ **fits ATU 1640.** The main motifs are all there; only the princess ending is missing. Wikipedia (*The Brave Little Tailor*, "Asia") calls it "a similar story … collected by Ignác Kúnos, from Turkish sources". We keep it without a TTV number.
+- **Open:** the Turkish original title is not in the English book (the preface only says the tales were written down from storytellers in İstanbul).
 
 ## 9. Puss in Boots (ATU 545B) → TTV 34 *Der Müller und der Fuchs* (The Miller and the Fox)
 
@@ -149,5 +153,5 @@ No match in the table, no type in the book. Probably a mostly European tale.
 ## Still to do
 
 - [x] Read TTV 89, 98, 239 (rows 5, 6, 8) for the number of versions and places
-- [ ] Read *Kara Mustafa* (row 7)
+- [x] Read *Kara Mustafa* (row 7) → fits ATU 1640
 - [ ] Choose 2–3 unique Turkish tales (ideas: Keloğlan and the Hoca's Daughter, appendix C 13; *Ayı kulak*, appendix C 3)
