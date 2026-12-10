@@ -1,0 +1,17 @@
+# CQ10 – In which place was version X recorded, which bigger places is it part of,
+#        and where is the record kept?
+# Example: X = the Turkish Thumbling (TTV 288)
+# expect: Yazılıkaya (Afyon) | Afyonkarahisar Province | Turkey | Afyon 1 | tale 14
+PREFIX ft: <https://github.com/Kubrato/KRKE/ontology/folktales#>
+PREFIX type: <https://github.com/Kubrato/KRKE/data/type/>
+PREFIX tale: <https://github.com/Kubrato/KRKE/data/tale/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?place ?partOf ?collection ?position WHERE {
+  tale:TurkishDaumling ft:hasRecord ?r .
+  ?r ft:recordedIn ?p ; ft:inCollection/rdfs:label ?collection ; ft:positionInCollection ?position .
+  ?p rdfs:label ?place .
+  OPTIONAL { ?p ft:isPartOf+ ?big . ?big rdfs:label ?partOf }
+}

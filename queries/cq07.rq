@@ -1,0 +1,17 @@
+# CQ07 – Who collected or wrote tale X, in which book or collection, and in which year?
+# Example: X = Aschenputtel
+# expect: Brothers Grimm | KHM 21 | 1812
+PREFIX ft: <https://github.com/Kubrato/KRKE/ontology/folktales#>
+PREFIX type: <https://github.com/Kubrato/KRKE/data/type/>
+PREFIX tale: <https://github.com/Kubrato/KRKE/data/tale/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?collector ?collection ?position ?date WHERE {
+  tale:Aschenputtel ft:hasRecord ?r .
+  OPTIONAL { ?r ft:collectedBy/rdfs:label ?collector }
+  OPTIONAL { ?r ft:inCollection/rdfs:label ?collection }
+  OPTIONAL { ?r ft:positionInCollection ?position }
+  OPTIONAL { ?r ft:hasTime/ft:dateLabel ?date }
+}

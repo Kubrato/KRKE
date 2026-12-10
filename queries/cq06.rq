@@ -1,0 +1,14 @@
+# CQ06 – Which tales are only related to tale type X (similar, but not a real version)?
+# Example: X = ATU 510A
+# expect: Tülüce | Hachikazuki
+PREFIX ft: <https://github.com/Kubrato/KRKE/ontology/folktales#>
+PREFIX type: <https://github.com/Kubrato/KRKE/data/type/>
+PREFIX tale: <https://github.com/Kubrato/KRKE/data/tale/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?title ?country ?note WHERE {
+  ?tale ft:isRelatedTo type:ATU510A ; ft:originalTitle ?title ; ft:fromCountry/rdfs:label ?country .
+  OPTIONAL { ?tale ft:note ?note }
+}

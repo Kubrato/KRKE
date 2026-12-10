@@ -1,0 +1,15 @@
+# CQ01 – Which versions of tale type X exist, and from which country is each version?
+# Example: X = ATU 510A (Cinderella)
+# expect: Aschenputtel | La gatta Cenerentola | Komebuku Awabuku | Kül kedisi
+PREFIX ft: <https://github.com/Kubrato/KRKE/ontology/folktales#>
+PREFIX type: <https://github.com/Kubrato/KRKE/data/type/>
+PREFIX tale: <https://github.com/Kubrato/KRKE/data/tale/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?title ?english ?country WHERE {
+  ?tale ft:isVersionOf/(ft:correspondsTo|^ft:correspondsTo)? type:ATU510A ;
+        ft:originalTitle ?title ; rdfs:label ?english ;
+        ft:fromCountry/rdfs:label ?country .
+} ORDER BY ?country

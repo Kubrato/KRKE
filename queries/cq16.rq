@@ -1,0 +1,14 @@
+# CQ16 – Which magic objects appear in the versions of tale type X?
+# Example: X = ATU 709 (Snow White)
+# expect: magic mirror | poisoned apple | poisoned cherries
+PREFIX ft: <https://github.com/Kubrato/KRKE/ontology/folktales#>
+PREFIX type: <https://github.com/Kubrato/KRKE/data/type/>
+PREFIX tale: <https://github.com/Kubrato/KRKE/data/tale/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?country ?tale ?object WHERE {
+  ?t ft:isVersionOf/(ft:correspondsTo|^ft:correspondsTo)? type:ATU709 ; rdfs:label ?tale ; ft:fromCountry/rdfs:label ?country ; ft:hasObject ?o .
+  ?o a ft:MagicObject ; rdfs:label ?object .
+} ORDER BY ?country

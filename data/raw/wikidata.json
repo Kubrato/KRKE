@@ -1,0 +1,582 @@
+{
+ "Q1053441": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": null,
+  "label": "Urashima Tarō"
+ },
+ "Q106880435": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": null,
+  "label": "Pied Piper of Hamelin"
+ },
+ "Q107366489": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Uriko-hime",
+  "label": "Uriko-hime"
+ },
+ "Q107506": {
+  "atu": [],
+  "birth": 1909,
+  "death": 1989,
+  "enwiki": "Wolfram Eberhard",
+  "label": "Wolfram Eberhard"
+ },
+ "Q110555127": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "The Golden-Haired Children",
+  "label": "The Golden-Haired Children"
+ },
+ "Q11078404": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Kobutori Jiisan",
+  "label": "Kobutori Jiisan"
+ },
+ "Q112015": {
+  "atu": [
+   "130"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": "Town Musicians of Bremen",
+  "label": "Town Musicians of Bremen"
+ },
+ "Q1126354": {
+  "atu": [],
+  "birth": 1860,
+  "death": 1945,
+  "enwiki": "Ignác Kúnos",
+  "label": "Ignác Kúnos"
+ },
+ "Q11649831": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Hachikazuki",
+  "label": "Hachikazuki"
+ },
+ "Q11831": {
+  "atu": [
+   "709"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": "Snow White",
+  "label": "Snow White"
+ },
+ "Q11834": {
+  "atu": [
+   "545B"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": "Puss in Boots",
+  "label": "Puss in Boots"
+ },
+ "Q11841": {
+  "atu": [
+   "510A"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": "Cinderella",
+  "label": "Cinderella"
+ },
+ "Q11853": {
+  "atu": [
+   "480"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": "Frau Holle",
+  "label": "Mother Hulda"
+ },
+ "Q1262145": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Giufà",
+  "label": "Juha"
+ },
+ "Q1273": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Tuscany",
+  "label": "Tuscany"
+ },
+ "Q1284": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Abruzzo",
+  "label": "Abruzzo"
+ },
+ "Q1318249": {
+  "atu": [
+   "480"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": "Shita-kiri Suzume",
+  "label": "Tongue-Cut Sparrow"
+ },
+ "Q132936": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Okayama Prefecture",
+  "label": "Okayama Prefecture"
+ },
+ "Q133189": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Common raccoon dog",
+  "label": "Nyctereutes procyonoides"
+ },
+ "Q1351682": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Issun-bōshi",
+  "label": "One-inch boy"
+ },
+ "Q135662": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Cupid and Psyche",
+  "label": "Cupid and Psyche"
+ },
+ "Q1367705": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Bunbuku Chagama",
+  "label": "Bunbuku Chagama"
+ },
+ "Q138755442": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "The Three Orange-Peris",
+  "label": "The Three Orange-Peris"
+ },
+ "Q139261188": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "The Stone of Patience (Turkish folktale)",
+  "label": "The Stone of Patience"
+ },
+ "Q144": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Dog",
+  "label": "dog"
+ },
+ "Q146": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Cat",
+  "label": "cat"
+ },
+ "Q1460": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Sicily",
+  "label": "Sicily"
+ },
+ "Q1473417": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Pentamerone",
+  "label": "Pentamerone"
+ },
+ "Q155915": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Kastamonu",
+  "label": "Kastamonu"
+ },
+ "Q1616828": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Witch",
+  "label": "witch"
+ },
+ "Q163027": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Grimms' Fairy Tales",
+  "label": "Grimms' fairy tales"
+ },
+ "Q170512": {
+  "atu": [],
+  "birth": 125,
+  "death": 170,
+  "enwiki": "Apuleius",
+  "label": "Apuleius"
+ },
+ "Q19822352": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Stepparent",
+  "label": "stepparent"
+ },
+ "Q220": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Rome",
+  "label": "Rome"
+ },
+ "Q2381150": {
+  "atu": [
+   "707"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": "Ancilotto, King of Provino",
+  "label": "Ancilotto, King of Provino"
+ },
+ "Q2446713": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Uji Shūi Monogatari",
+  "label": "Uji Shūi Monogatari"
+ },
+ "Q24879": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Bremen",
+  "label": "Bremen"
+ },
+ "Q2527400": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "The Facetious Nights of Straparola",
+  "label": "The Facetious Nights of Straparola"
+ },
+ "Q2634": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Naples",
+  "label": "Naples"
+ },
+ "Q273585": {
+  "atu": [
+   "310"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": "Rapunzel",
+  "label": "Rapunzel"
+ },
+ "Q2793": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Brothers Grimm",
+  "label": "Brothers Grimm"
+ },
+ "Q326838": {
+  "atu": [
+   "1640"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": "The Brave Little Tailor",
+  "label": "The Valiant Little Tailor"
+ },
+ "Q3376159": {
+  "atu": [],
+  "birth": 1907,
+  "death": 1998,
+  "enwiki": "Pertev Naili Boratav",
+  "label": "Pertev Naili Boratav"
+ },
+ "Q3525127": {
+  "atu": [],
+  "birth": 1844,
+  "death": 1927,
+  "enwiki": "Thomas Frederick Crane",
+  "label": "Thomas Frederick Crane"
+ },
+ "Q3619507": {
+  "atu": [],
+  "birth": 1833,
+  "death": 1907,
+  "enwiki": null,
+  "label": "Antonio De Nino"
+ },
+ "Q3640": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Ankara",
+  "label": "Ankara"
+ },
+ "Q3822509": {
+  "atu": [
+   "510A"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": null,
+  "label": "The Cinderella Cat"
+ },
+ "Q3829831": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Cola Pesce",
+  "label": "Cola Pesce"
+ },
+ "Q387199": {
+  "atu": [],
+  "birth": 1480,
+  "death": 1557,
+  "enwiki": "Giovanni Francesco Straparola",
+  "label": "Giovanni Francesco Straparola"
+ },
+ "Q406": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Istanbul",
+  "label": "Istanbul"
+ },
+ "Q4062": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Hamelin",
+  "label": "Hamelin"
+ },
+ "Q4121243": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Tsuru no Ongaeshi",
+  "label": "Tsuru no Ongaeshi"
+ },
+ "Q45220": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Afyonkarahisar Province",
+  "label": "Afyonkarahisar Province"
+ },
+ "Q4883375": {
+  "atu": [
+   "709"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": "Bella Venezia",
+  "label": "Bella Venezia"
+ },
+ "Q5266294": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Deutsche Sagen",
+  "label": "Deutsche Sagen"
+ },
+ "Q55209002": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": null,
+  "label": "Kaguya-hime"
+ },
+ "Q555291": {
+  "atu": [],
+  "birth": 1566,
+  "death": 1632,
+  "enwiki": "Giambattista Basile",
+  "label": "Giambattista Basile"
+ },
+ "Q55617997": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Urashima Tarō",
+  "label": "Urashima Tarō"
+ },
+ "Q571493": {
+  "atu": [
+   "700"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": "Thumbling",
+  "label": "Tom Thumb"
+ },
+ "Q6082868": {
+  "atu": [],
+  "birth": 1896,
+  "death": 1981,
+  "enwiki": null,
+  "label": "Eflatun Cem Güney"
+ },
+ "Q6701": {
+  "atu": [],
+  "birth": 1785,
+  "death": 1863,
+  "enwiki": "Jacob Grimm",
+  "label": "Jacob Grimm"
+ },
+ "Q6714": {
+  "atu": [],
+  "birth": 1786,
+  "death": 1859,
+  "enwiki": "Wilhelm Grimm",
+  "label": "Wilhelm Grimm"
+ },
+ "Q721568": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Kaloghlan",
+  "label": "Keloglan"
+ },
+ "Q7253039": {
+  "atu": [
+   "310"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": "Prunella (fairy tale)",
+  "label": "Prunella"
+ },
+ "Q7748994": {
+  "atu": [
+   "408"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": "The Love for Three Oranges (fairy tale)",
+  "label": "The Love for Three Oranges"
+ },
+ "Q7752121": {
+  "atu": [
+   "480"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": "The Months (fairy tale)",
+  "label": "The Months"
+ },
+ "Q79857": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Konya",
+  "label": "Konya"
+ },
+ "Q8028": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Fairy",
+  "label": "fairy"
+ },
+ "Q82096": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Denizli Province",
+  "label": "Denizli Province"
+ },
+ "Q82440": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Otogi-zōshi",
+  "label": "otogizōshi"
+ },
+ "Q830": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Cattle",
+  "label": "cattle"
+ },
+ "Q832288": {
+  "atu": [
+   "707"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": "The Three Little Birds",
+  "label": "The Three Little Birds"
+ },
+ "Q8332": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Red fox",
+  "label": "red fox"
+ },
+ "Q874583": {
+  "atu": [
+   "425A"
+  ],
+  "birth": null,
+  "death": null,
+  "enwiki": "The Iron Stove",
+  "label": "The Iron Stove"
+ },
+ "Q877820": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "Momotarō",
+  "label": "Momotarō"
+ },
+ "Q923593": {
+  "atu": [],
+  "birth": null,
+  "death": null,
+  "enwiki": "The Tale of the Bamboo Cutter",
+  "label": "The Tale of the Bamboo Cutter"
+ },
+ "Q971687": {
+  "atu": [],
+  "birth": 1875,
+  "death": 1962,
+  "enwiki": "Kunio Yanagita",
+  "label": "Kunio Yanagita"
+ },
+ "Q978237": {
+  "atu": [],
+  "birth": 1841,
+  "death": 1916,
+  "enwiki": "Giuseppe Pitrè",
+  "label": "Giuseppe Pitrè"
+ }
+}

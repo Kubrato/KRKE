@@ -1,0 +1,26 @@
+# CQ08 – What is the oldest written version of each (ATU) tale type?
+# Fuzzy dates: we sort by the start year (or the end year if there is no start year).
+# expect: Cupid and Psyche | The Old Man Who Lost His Lump | The Three Citrons | The Cinderella Cat
+PREFIX ft: <https://github.com/Kubrato/KRKE/ontology/folktales#>
+PREFIX type: <https://github.com/Kubrato/KRKE/data/type/>
+PREFIX tale: <https://github.com/Kubrato/KRKE/data/tale/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?type ?oldest ?country ?date WHERE {
+  {
+    SELECT ?t (MIN(?y) AS ?minYear) WHERE {
+      ?t ft:inIndex ft:ATU .
+      ?tale ft:isVersionOf/(ft:correspondsTo|^ft:correspondsTo)? ?t ; ft:hasRecord/ft:hasTime ?time .
+      OPTIONAL { ?time ft:startYear ?s } OPTIONAL { ?time ft:endYear ?e }
+      BIND (COALESCE(?s, ?e) AS ?y)
+    } GROUP BY ?t
+  }
+  ?t rdfs:label ?type .
+  ?tale ft:isVersionOf/(ft:correspondsTo|^ft:correspondsTo)? ?t ; rdfs:label ?oldest ; ft:fromCountry/rdfs:label ?country ;
+        ft:hasRecord/ft:hasTime ?time .
+  OPTIONAL { ?time ft:startYear ?s } OPTIONAL { ?time ft:endYear ?e }
+  FILTER (COALESCE(?s, ?e) = ?minYear)
+  ?time ft:dateLabel ?date .
+} ORDER BY ?minYear

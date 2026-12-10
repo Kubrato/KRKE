@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Method – One Story, Four Cultures</title><style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:1100px;margin:0 auto;padding:0 20px 60px;color:#1d1d1f;line-height:1.55}
+nav{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid #ddd;margin-bottom:24px;align-items:baseline}
+nav b{margin-right:auto;font-size:1.1em} nav a{color:#555;text-decoration:none} nav a.on{color:#000;font-weight:600}
+h1{font-size:1.9em;margin-top:.4em} h2{margin-top:1.8em;border-bottom:1px solid #eee;padding-bottom:4px}
+table{border-collapse:collapse;margin:12px 0;font-size:.92em;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd;padding:5px 9px;text-align:left;vertical-align:top} th{background:#f5f5f7}
+pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:.85em;border-radius:6px} code{font-size:.9em}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.stat{border:1px solid #ddd;border-radius:8px;padding:10px 16px;min-width:110px}
+.stat b{display:block;font-size:1.6em}
+footer{margin-top:50px;color:#777;font-size:.85em}
+</style></head>
+<body><nav><b>One Story, Four Cultures</b><a href="index.html">Home</a><a href="ontology.html">Ontology</a><a href="queries.html">Queries</a><a href="method.html" class=on>Method</a></nav>
+<h1 id="method-sources-and-limits">Method, sources and limits</h1>
+<h2 id="the-xd-steps-we-followed">The XD steps we followed</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What we did</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Find the tales</td>
+<td>12 shared ATU types, versions from 4 countries, plus 9 unique tales</td>
+<td><a href="https://github.com/Kubrato/KRKE/blob/main/docs/tales-list.md">tales-list.md</a>, <a href="https://github.com/Kubrato/KRKE/blob/main/docs/turkish-sources.md">turkish-sources.md</a></td>
+</tr>
+<tr>
+<td>2. Stories</td>
+<td>5 stories from 5 kinds of users</td>
+<td><a href="https://github.com/Kubrato/KRKE/blob/main/docs/stories.md">stories.md</a></td>
+</tr>
+<tr>
+<td>3. Competency questions</td>
+<td>19 CQs + 5 negative CQs, each with an expected answer</td>
+<td><a href="https://github.com/Kubrato/KRKE/blob/main/docs/competency-questions.md">competency-questions.md</a></td>
+</tr>
+<tr>
+<td>4. Patterns</td>
+<td>CQ → problem → ODP table, anti-patterns avoided</td>
+<td><a href="https://github.com/Kubrato/KRKE/blob/main/docs/patterns.md">patterns.md</a></td>
+</tr>
+<tr>
+<td>5. Ontology</td>
+<td>26 classes, 27 object properties, 11 data properties, aligned to DUL, schema.org, FOAF, SKOS</td>
+<td><a href="https://github.com/Kubrato/KRKE/blob/main/ontology/folktales.ttl">ontology/folktales.ttl</a>, <a href="https://github.com/Kubrato/KRKE/blob/main/docs/diagrams/ontology.md">diagram</a></td>
+</tr>
+<tr>
+<td>6. Data</td>
+<td>Curated YAML → RDF with Python + rdflib</td>
+<td><a href="https://github.com/Kubrato/KRKE/blob/main/data/raw/tales.yaml">data/raw/tales.yaml</a> → <a href="https://github.com/Kubrato/KRKE/blob/main/data/kg.ttl">data/kg.ttl</a></td>
+</tr>
+<tr>
+<td>7. Linking</td>
+<td><code>owl:sameAs</code> to Wikidata and DBpedia; facts imported from Wikidata</td>
+<td><a href="https://github.com/Kubrato/KRKE/blob/main/scripts/fetch_wikidata.py">scripts/fetch_wikidata.py</a></td>
+</tr>
+<tr>
+<td>8. Testing</td>
+<td>CQ verification (SPARQL), inference tests and error provocation (HermiT)</td>
+<td><a href="https://github.com/Kubrato/KRKE/blob/main/docs/query-results.md">query-results.md</a></td>
+</tr>
+<tr>
+<td>9. Documentation</td>
+<td>This folder + the website pages</td>
+<td><code>docs/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="knowledge-extraction-where-the-data-comes-from">Knowledge extraction: where the data comes from</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What we took</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eberhard &amp; Boratav, <em>Typen türkischer Volksmärchen</em> (1953), scanned book</td>
+<td>Turkish types (TTV), number of variants, places, archive references, the Aarne → TTV table</td>
+<td><strong>Manual extraction</strong> from the scanned pages (the scan has no text layer, so OCR/NLP tools could not read it). Notes in <a href="https://github.com/Kubrato/KRKE/blob/main/docs/turkish-sources.md">turkish-sources.md</a></td>
+</tr>
+<tr>
+<td>Grimm KHM, Basile, Straparola, Crane, Kúnos, Japanese collections</td>
+<td>Titles, collectors, dates, summaries</td>
+<td>Wikipedia, Ashliman's <em>Folktexts</em>, the Yanagita guide</td>
+</tr>
+<tr>
+<td>Wikidata (SPARQL endpoint)</td>
+<td>Labels, ATU codes (P2540), birth/death years (P569/P570), English Wikipedia page</td>
+<td><strong>Automatic</strong>: <code>scripts/fetch_wikidata.py</code>, saved in <code>data/raw/wikidata.json</code></td>
+</tr>
+<tr>
+<td>DBpedia</td>
+<td>Resource URIs</td>
+<td>Built from the English Wikipedia title that Wikidata gives</td>
+</tr>
+<tr>
+<td>Tale summaries</td>
+<td>Characters, roles, objects, events</td>
+<td><strong>Manual annotation</strong> following our patterns (one block per tale in <code>tales.yaml</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>About FRED / entity linking.</strong> The plan in the README was to run FRED and DBpedia Spotlight on the summaries. On 2026-12-10 the public DBpedia Spotlight API did not answer, and FRED needs a personal API key. So the characters and events are annotated by hand. If we want to show FRED in the presentation, we can run 2–3 summaries through the FRED web demo and compare its output with our hand annotation (good material for a "manual vs. automatic" slide).</p>
+<p><strong>Checking Wikidata IDs.</strong> Every Q-id we wrote was checked by the fetch script. This found 2 wrong IDs (one for the ATU index, one for Italo Calvino) that we then removed.</p>
+<h2 id="how-we-tested-xd-testing">How we tested (XD testing)</h2>
+<table>
+<thead>
+<tr>
+<th>Kind of test</th>
+<th>What it checks</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CQ verification</strong></td>
+<td>Each CQ as SPARQL; the answer must contain the expected answer</td>
+<td>21/21 queries pass</td>
+</tr>
+<tr>
+<td><strong>Inference test</strong></td>
+<td>The reasoner must infer: Yazılıkaya is part of Turkey (transitive), the cow appears in Kül kedisi (inverse), ATU 510A corresponds to TTV 60 (symmetric)</td>
+<td>3/3 pass</td>
+</tr>
+<tr>
+<td><strong>Consistency</strong></td>
+<td>Ontology + all data together, HermiT reasoner</td>
+<td>consistent</td>
+</tr>
+<tr>
+<td><strong>Error provocation</strong></td>
+<td>Add one wrong fact; the reasoner (or SPARQL for N4) must find it: N1 two countries, N2 character = place, N3 tale = type, N5 tale version of itself, a character in two tales, an animal that is a supernatural being, N4 record older than its collector</td>
+<td>7/7 found</td>
+</tr>
+</tbody>
+</table>
+<p>Problems the tests found and we fixed:
+- Text with a language tag (<code>"…"@en</code>) is not <code>xsd:string</code> in OWL 2, so the reasoner said the graph was inconsistent → range changed to <code>rdf:langString</code>.
+- OWL has no unique name assumption: "a character in two tales" was not detected, because the reasoner thought the two tales could be the same thing → we added <code>owl:AllDifferent</code> for all tales.</p>
+<h2 id="limits-be-honest-in-the-presentation">Limits (be honest in the presentation)</h2>
+<ul>
+<li><strong>Small sample.</strong> 59 tales, chosen by us. It is not a full catalogue of any country.</li>
+<li><strong>Uneven sources.</strong> The Turkish part comes mostly from one 1953 catalogue; the German part from one collection (Grimm). Italian and Japanese sources are more mixed.</li>
+<li><strong>Our own judgement.</strong> "Version" vs "related" (≈) is partly our decision (e.g. TTV 59 = ATU 480 is our match; 4 Japanese tales were moved to ≈). We mark this with <code>ft:note</code>.</li>
+<li><strong>Manual annotation.</strong> Characters, roles and events were annotated by hand by one team; we did not measure agreement between annotators.</li>
+<li><strong>Missing dates and titles.</strong> Some Turkish original titles and some years are still unknown (empty in the graph).</li>
+<li><strong>Open world.</strong> CQ03 ("no Japanese version") means "not found by us", not "does not exist".</li>
+<li><strong>Propp's roles are simplified.</strong> We use 7 roles; one character can have more than one.</li>
+</ul>
+<h2 id="run-it-yourself">Run it yourself</h2>
+<pre><code class="language-bash">python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt     # rdflib, owlready2, pyyaml, markdown
+.venv/bin/python scripts/fetch_wikidata.py     # optional: refresh data/raw/wikidata.json (needs internet)
+.venv/bin/python scripts/build_kg.py           # data/raw/tales.yaml -&gt; data/kg.ttl
+.venv/bin/python scripts/check_reasoner.py     # HermiT tests (needs Java)
+.venv/bin/python scripts/run_queries.py        # SPARQL tests -&gt; docs/query-results.md
+.venv/bin/python scripts/build_site.py         # website pages in docs/
+</code></pre>
+<p>To use GraphDB or Fuseki instead: load <code>ontology/folktales.ttl</code> and <code>data/kg.ttl</code> into one repository and paste any file from <code>queries/</code>.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Gangemi, A. &amp; Presutti, V. (2009). Ontology Design Patterns. <em>Handbook on Ontologies</em>.</li>
+<li>Presutti, V. et al. (2012). eXtreme Design with content ontology design patterns.</li>
+<li>Propp, V. (1928/1968). <em>Morphology of the Folktale</em>.</li>
+<li>Uther, H.-J. (2004). <em>The Types of International Folktales</em> (ATU).</li>
+<li>Eberhard, W. &amp; Boratav, P. N. (1953). <em>Typen türkischer Volksmärchen</em>. Wiesbaden: Steiner.</li>
+<li>Ikeda, H. (1971). <em>A Type and Motif Index of Japanese Folk-Literature</em>.</li>
+<li>Ashliman, D. L. <em>Folktexts</em>. https://sites.pitt.edu/~dash/folktexts.html</li>
+</ul>
+<hr />
+<h1 id="stories-step-2">Stories (Step 2)</h1>
+<p>A <strong>story</strong> here is a short, concrete description of what our knowledge graph must know (not a fairy tale!).
+Each story comes from a real user of the graph. Every competency question (CQ) in <a href="https://github.com/Kubrato/KRKE/blob/main/docs/competency-questions.md">competency-questions.md</a> comes from one of these stories.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Who needs it</th>
+<th>Story</th>
+<th>CQs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>A folklore student comparing cultures</td>
+<td><strong>One type, many versions.</strong> <em>Aschenputtel</em> (Brothers Grimm, 1812), <em>La gatta Cenerentola</em> (Basile, 1634), <em>Komebuku Awabuku</em> (Japanese oral tradition) and <em>Kül kedisi</em> (Turkish, TTV 60) are all versions of the Cinderella type, ATU 510A. The Turkish tale <em>Tülüce</em> is similar, but scholars put it in a sister type (ATU 510B).</td>
+<td>CQ01, CQ02, CQ05, CQ06, CQ17</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>A historian of folklore collections</td>
+<td><strong>Sources and time.</strong> <em>Kül kedisi</em> is described in the Eberhard &amp; Boratav catalogue (1953); one version was recorded in İstanbul and printed by N. Tezel. The Turkish Thumbling was recorded in Yazılıkaya (Afyon) and is kept in the archive collection "Afyon 1". The oldest written version of the Cupid and Psyche type is by Apuleius (2nd century AD).</td>
+<td>CQ05, CQ07, CQ08, CQ09, CQ10</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>A teacher who wants to show cultural differences in class</td>
+<td><strong>Same role, different character.</strong> In every Cinderella version the heroine gets magic help, but the helper is different: birds and a tree in Germany, a date tree in Italy, a white bird (her dead mother) in Japan, and a cow in Turkey. In Puss in Boots the helper is a cat in Italy and Germany but a fox in Turkey.</td>
+<td>CQ12, CQ13, CQ14, CQ15</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>A children's book writer looking for motifs</td>
+<td><strong>Objects and events.</strong> In <em>Issun-bōshi</em> the one-inch boy defeats an oni and takes its magic mallet, which makes him grow tall. In <em>Aschenputtel</em> the prince finds the heroine with a golden shoe she lost. In the Turkish Snow White (<em>Nar tanesi</em>) the stepmother asks the Moon, not a mirror, and uses poisoned cherries, not an apple.</td>
+<td>CQ16, CQ17, CQ18, CQ19</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Our team, as Wikidata editors</td>
+<td><strong>Unique tales and gaps.</strong> <em>Momotarō</em> exists only in Japan and <em>Keloğlan</em> only in Turkey. We found Rapunzel in Germany, Italy and Turkey, but not in Japan. Wikidata knows the ATU type of most German tales, but of almost no Japanese or Turkish ones: our graph can fill this gap.</td>
+<td>CQ03, CQ04, CQ11</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="competency-questions-step-3">Competency questions (Step 3)</h1>
+<p>A <strong>competency question (CQ)</strong> is a question our knowledge graph must be able to answer.
+CQs are our <strong>requirements</strong>: later, every CQ becomes one SPARQL query in <code>queries/</code>, and we test the graph with it (Step 8).</p>
+<p>This file has three parts:</p>
+<ol>
+<li><a href="#1-how-to-write-a-good-cq">How to write a good CQ</a> (the rules)</li>
+<li><a href="#2-our-cqs">Our CQs</a> (draft list, based on <code>tales-list.md</code>)</li>
+<li><a href="#3-negative-cqs-things-that-must-be-impossible">Negative CQs</a> (things that must be impossible)</li>
+</ol>
+<hr />
+<h2 id="1-how-to-write-a-good-cq">1. How to write a good CQ</h2>
+<h3 id="the-rules">The rules</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Rule</th>
+<th>Bad example</th>
+<th>Good example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Comes from a story.</strong> Every CQ comes from one of our stories (Step 2).</td>
+<td>"What is a fairy tale?"</td>
+<td>"Which versions of Cinderella exist, and in which country?" (from story S1)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Can be answered with our data.</strong> The answer must be in our graph, not in someone's head.</td>
+<td>"Why is Cinderella popular?"</td>
+<td>"Who collected <em>Aschenputtel</em>, and in which year?"</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Has a clear, checkable answer.</strong> A list of things, a number, a date, or yes/no.</td>
+<td>"What is interesting about Japanese tales?"</td>
+<td>"Which tale types have a Japanese version?"</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Is general, with a placeholder.</strong> Write it with <code>X</code> so it works for any tale. Then give one real example.</td>
+<td>"Who is the helper in Aschenputtel?" (only one tale)</td>
+<td>"Who is the helper in each version of tale type <strong>X</strong>?" e.g. X = ATU 510A</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Asks one thing.</strong> If you write "and" twice, split it.</td>
+<td>"Who wrote it, when, where, and what objects appear?"</td>
+<td>Two CQs: one for collector + year, one for objects.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Has an expected answer.</strong> We write the answer <em>before</em> we build the graph. Then we can test it.</td>
+<td>(no answer written)</td>
+<td>"Expected: Aschenputtel (DE), La gatta Cenerentola (IT), Komebuku Awabuku (JP), Kül kedisi (TR)"</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Uses our words, not ontology words.</strong> Write it in normal English. The ontology terms come later.</td>
+<td>"Retrieve all ?x where ?x isVersionOf :ATU510A"</td>
+<td>"Which versions of tale type X exist?"</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-template-for-each-cq">The template for each CQ</h3>
+<p>Every CQ in part 2 has these fields:</p>
+<ul>
+<li><strong>ID</strong> – <code>CQ01</code>, <code>CQ02</code> … (the SPARQL file will have the same name: <code>queries/cq01.rq</code>)</li>
+<li><strong>Question</strong> – the general question, with <code>X</code> if needed</li>
+<li><strong>Example</strong> – the question with a real value for <code>X</code></li>
+<li><strong>Expected answer</strong> – what the graph should return (from our <code>tales-list.md</code>)</li>
+<li><strong>Story</strong> – which story it comes from (S1–S5, see below)</li>
+<li><strong>Needs</strong> – the classes/properties we will probably need (first idea, may change in Step 5)</li>
+</ul>
+<h3 id="our-stories-suggestion-for-storiesmd">Our stories (suggestion for <code>stories.md</code>)</h3>
+<p>CQs must come from stories. These are the 5 stories the CQs below come from. We can copy them into <code>stories.md</code> and improve them.</p>
+<ul>
+<li><strong>S1 – One type, many versions.</strong> <em>"Aschenputtel (Brothers Grimm, 1812), La gatta Cenerentola (Basile, 1634), Komebuku Awabuku (Japanese oral tradition) and Kül kedisi (Turkish, TTV 60) are all versions of the Cinderella type, ATU 510A."</em></li>
+<li><strong>S2 – Sources and time.</strong> <em>"Kül kedisi is described in the Eberhard &amp; Boratav catalogue (1953). One version was recorded in İstanbul and printed by N. Tezel. The oldest written version of the Cupid and Psyche type is by Apuleius (2nd century AD)."</em></li>
+<li><strong>S3 – Same role, different character.</strong> <em>"In every Cinderella version the heroine gets magic help, but the helper is different: birds and a tree in Germany, a date tree in Italy, a white bird (her dead mother) in Japan, and a cow in Turkey."</em></li>
+<li><strong>S4 – Objects and events.</strong> <em>"In Issun-bōshi the one-inch boy defeats an oni and takes its magic mallet. In Aschenputtel the prince finds the heroine with a golden shoe she lost."</em></li>
+<li><strong>S5 – Unique tales and gaps.</strong> <em>"Momotarō exists only in Japan and Keloğlan only in Turkey. We found Rapunzel in Germany, Italy and Turkey, but not in Japan."</em></li>
+</ul>
+<hr />
+<h2 id="2-our-cqs">2. Our CQs</h2>
+<h3 id="a-tale-types-and-versions-the-main-part-of-the-project">A. Tale types and versions (the main part of the project)</h3>
+<p><strong>CQ01</strong>
+- <strong>Question:</strong> Which versions of tale type X exist, and from which country is each version?
+- <strong>Example:</strong> X = ATU 510A (Cinderella)
+- <strong>Expected answer:</strong> Aschenputtel – Germany; La gatta Cenerentola – Italy; Komebuku Awabuku – Japan; Kül kedisi – Turkey
+- <strong>Story:</strong> S1
+- <strong>Needs:</strong> <code>Tale</code>, <code>TaleType</code>, <code>Country</code>, <code>isVersionOf</code>, <code>fromCountry</code></p>
+<p><strong>CQ02</strong>
+- <strong>Question:</strong> Which tale types have a version in all four of our countries?
+- <strong>Example:</strong> –
+- <strong>Expected answer:</strong> e.g. ATU 510A, ATU 480, ATU 503, ATU 700 (check again when <code>tales-list.md</code> is final)
+- <strong>Story:</strong> S1
+- <strong>Needs:</strong> <code>isVersionOf</code>, <code>fromCountry</code>, counting in SPARQL (<code>COUNT(DISTINCT ?country) = 4</code>)</p>
+<p><strong>CQ03</strong>
+- <strong>Question:</strong> Which tale types have no version from country X in our graph?
+- <strong>Example:</strong> X = Japan
+- <strong>Expected answer:</strong> ATU 310 (Rapunzel), ATU 709 (Snow White) …
+- <strong>Story:</strong> S5
+- <strong>Needs:</strong> same as CQ01, plus <code>FILTER NOT EXISTS</code> in SPARQL.
+- <strong>Note:</strong> this means "not in <strong>our</strong> graph", not "does not exist in the world" (open world assumption). We say this in the presentation.</p>
+<p><strong>CQ04</strong>
+- <strong>Question:</strong> Which tales exist in only one of our countries (unique tales)?
+- <strong>Example:</strong> –
+- <strong>Expected answer:</strong> Momotarō (Japan), Keloğlan tales (Turkey) … (to be filled when we add unique tales)
+- <strong>Story:</strong> S5
+- <strong>Needs:</strong> <code>Tale</code>, <code>fromCountry</code>, maybe a class <code>UniqueTale</code> or just a query</p>
+<p><strong>CQ05</strong>
+- <strong>Question:</strong> Which number does tale X have in each tale index (ATU, the Turkish TTV catalogue, the Japanese Ikeda index)?
+- <strong>Example:</strong> X = Kül kedisi
+- <strong>Expected answer:</strong> ATU 510A, TTV 60
+- <strong>Other examples:</strong> Shita-kiri Suzume → ATU 480, Ikeda 480D; Hachikazuki → Ikeda 510C
+- <strong>Story:</strong> S1, S2
+- <strong>Needs:</strong> <code>TaleIndex</code> (ATU, TTV, Ikeda), <code>TaleType</code>, <code>hasCode</code>, <code>inIndex</code> — one tale can be in several index systems</p>
+<p><strong>CQ06</strong>
+- <strong>Question:</strong> Which tales are only <em>related</em> to tale type X (similar, but scholars do not call them a real version)?
+- <strong>Example:</strong> X = ATU 510A
+- <strong>Expected answer:</strong> Tülüce (Turkey, TTV 189); for ATU 408: Uriko-hime (Japan)
+- <strong>Story:</strong> S1
+- <strong>Needs:</strong> two properties: <code>isVersionOf</code> (strong) and <code>isRelatedTo</code> (weak, the ≈ in our table)</p>
+<h3 id="b-sources-collectors-and-time">B. Sources, collectors and time</h3>
+<p><strong>CQ07</strong>
+- <strong>Question:</strong> Who collected or wrote tale X, in which book or collection, and in which year?
+- <strong>Example:</strong> X = Aschenputtel
+- <strong>Expected answer:</strong> Brothers Grimm; <em>Kinder- und Hausmärchen</em> (KHM 21); 1812
+- <strong>Story:</strong> S2
+- <strong>Needs:</strong> <code>Collector</code> (a person), <code>Collection</code>, <code>collectedBy</code>, <code>publishedIn</code>, <code>year</code></p>
+<p><strong>CQ08</strong>
+- <strong>Question:</strong> What is the oldest written version of each tale type?
+- <strong>Example:</strong> –
+- <strong>Expected answer:</strong> ATU 425A → Amor e Psiche (Apuleius, 2nd c. AD); ATU 503 → Kobutori Jīsan (<em>Uji Shūi Monogatari</em>, early 13th c.); ATU 408 → Le tre cetre (Basile, 1634–36)
+- <strong>Story:</strong> S2
+- <strong>Needs:</strong> dates. <strong>Problem:</strong> many dates are not exact years ("2nd century", "Muromachi period", "1634–36"). We need a time interval with a start and an end year (pattern: <em>Time interval</em>).</p>
+<p><strong>CQ09</strong>
+- <strong>Question:</strong> Which tales were written down before year X?
+- <strong>Example:</strong> X = 1800
+- <strong>Expected answer:</strong> La gatta Cenerentola, Le tre cetre, Costantino Fortunato, Amor e Psiche, Kobutori Jīsan, Issun-bōshi, Hachikazuki …
+- <strong>Story:</strong> S2
+- <strong>Needs:</strong> same time interval as CQ08 (we compare with the <strong>end</strong> year)</p>
+<p><strong>CQ10</strong>
+- <strong>Question:</strong> In which place (city, region) was version X recorded, and where is the record kept?
+- <strong>Example:</strong> X = the Turkish Thumbling (TTV 288)
+- <strong>Expected answer:</strong> Yazılıkaya, Afyon; archive collection <em>Afyon 1</em>, tale 14
+- <strong>Story:</strong> S2
+- <strong>Needs:</strong> <code>Place</code>, <code>recordedIn</code>, <code>partOf</code> (Afyon is part of Turkey), <code>ArchiveRecord</code></p>
+<p><strong>CQ11</strong>
+- <strong>Question:</strong> Which tales and tale types in our graph are linked to Wikidata, and which are not?
+- <strong>Example:</strong> –
+- <strong>Expected answer:</strong> linked: Aschenputtel, Frau Holle, Issun-bōshi …; not linked: most Turkish versions (Kül kedisi, Das Katzenhaus …)
+- <strong>Story:</strong> S5
+- <strong>Needs:</strong> <code>owl:sameAs</code> to Wikidata. <strong>This shows what our project adds to the web.</strong></p>
+<h3 id="c-characters-and-roles">C. Characters and roles</h3>
+<p><strong>CQ12</strong>
+- <strong>Question:</strong> In each version of tale type X, who plays the role of hero, villain and helper?
+- <strong>Example:</strong> X = ATU 510A
+- <strong>Expected answer (helper):</strong> birds + tree (DE), date tree (IT), white bird / dead mother (JP), cow (TR); villain: the stepmother in all four
+- <strong>Story:</strong> S3
+- <strong>Needs:</strong> <code>Character</code>, <code>Role</code> (Propp's roles: Hero, Villain, Helper, Donor, FalseHero …), <em>Role pattern</em></p>
+<p><strong>CQ13</strong>
+- <strong>Question:</strong> Which characters are animals, and which role do they play?
+- <strong>Example:</strong> –
+- <strong>Expected answer:</strong> sparrow (Shita-kiri Suzume, donor), fox (Der Müller und der Fuchs, helper), cat (Costantino Fortunato, helper), cow (Kül kedisi, helper), tanuki (Bunbuku Chagama) …
+- <strong>Story:</strong> S3
+- <strong>Needs:</strong> <code>Animal</code> as a subclass of <code>Character</code>, and the Role pattern</p>
+<p><strong>CQ14</strong>
+- <strong>Question:</strong> For role R in tale type X, which <strong>kind</strong> of character plays it in each country?
+- <strong>Example:</strong> R = helper, X = ATU 545B (Puss in Boots)
+- <strong>Expected answer:</strong> cat (IT, DE), fox (TR), tanuki (JP)
+- <strong>Story:</strong> S3
+- <strong>Needs:</strong> characters have a type (cat, fox …) — maybe link to Wikidata animal classes</p>
+<p><strong>CQ15</strong>
+- <strong>Question:</strong> Which supernatural beings appear in our tales, and in which countries?
+- <strong>Example:</strong> –
+- <strong>Expected answer:</strong> oni (JP), peri (TR), fairies and witches (IT, DE), "little people" (DE)
+- <strong>Story:</strong> S3, S4
+- <strong>Needs:</strong> <code>SupernaturalBeing</code> as a subclass of <code>Character</code></p>
+<h3 id="d-objects-events-and-endings">D. Objects, events and endings</h3>
+<p><strong>CQ16</strong>
+- <strong>Question:</strong> Which magic objects appear in the versions of tale type X?
+- <strong>Example:</strong> X = ATU 709 (Snow White)
+- <strong>Expected answer:</strong> magic mirror and poisoned apple (DE); in Turkey the stepmother asks the Moon instead of a mirror
+- <strong>Story:</strong> S4
+- <strong>Needs:</strong> <code>MagicObject</code>, <code>usesObject</code></p>
+<p><strong>CQ17</strong>
+- <strong>Question:</strong> Which plot events appear in versions from more than one country?
+- <strong>Example:</strong> event = "the heroine loses a shoe"
+- <strong>Expected answer:</strong> Aschenputtel (DE), La gatta Cenerentola (IT), Kül kedisi (TR)
+- <strong>Story:</strong> S1, S4
+- <strong>Needs:</strong> <code>PlotEvent</code>, <code>EventType</code>, <code>hasEvent</code></p>
+<p><strong>CQ18</strong>
+- <strong>Question:</strong> In event E, who does what to whom, with which object, and where?
+- <strong>Example:</strong> E = the main fight in Issun-bōshi
+- <strong>Expected answer:</strong> agent: Issun-bōshi; patient: the oni; object: the magic mallet; result: he grows tall
+- <strong>Story:</strong> S4
+- <strong>Needs:</strong> <em>Situation / n-ary event pattern</em>: <code>hasAgent</code>, <code>hasPatient</code>, <code>usesObject</code>, <code>takesPlaceIn</code></p>
+<p><strong>CQ19</strong>
+- <strong>Question:</strong> How does each version of tale type X end (marriage, reward, punishment …)?
+- <strong>Example:</strong> X = ATU 480
+- <strong>Expected answer:</strong> Frau Holle: the kind girl gets gold, the lazy girl gets pitch; Shita-kiri Suzume: the kind man gets treasure, the greedy wife gets monsters
+- <strong>Story:</strong> S4
+- <strong>Needs:</strong> <code>Ending</code> / <code>Outcome</code>, linked to the character who gets it</p>
+<hr />
+<h2 id="3-negative-cqs-things-that-must-be-impossible">3. Negative CQs (things that must be impossible)</h2>
+<p>These are rules. The reasoner (HermiT) or a SPARQL check must find them as <strong>errors</strong>. In the presentation they show that our ontology is strict enough.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Must be impossible</th>
+<th>How we check it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1</td>
+<td>One tale version comes from two different countries.</td>
+<td><code>fromCountry</code> is a functional property → reasoner</td>
+</tr>
+<tr>
+<td>N2</td>
+<td>Something is both a <code>Character</code> and a <code>Place</code>.</td>
+<td>disjoint classes → reasoner</td>
+</tr>
+<tr>
+<td>N3</td>
+<td>A <code>Tale</code> (a version) is also a <code>TaleType</code>.</td>
+<td>disjoint classes → reasoner (avoids the anti-pattern "version = subclass of type")</td>
+</tr>
+<tr>
+<td>N4</td>
+<td>A tale was collected before its collector was born.</td>
+<td>SPARQL <code>ASK</code> query (OWL cannot compare dates)</td>
+</tr>
+<tr>
+<td>N5</td>
+<td>A tale is a version of itself.</td>
+<td><code>isVersionOf</code> is irreflexive → reasoner</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="checklist-before-we-finish-step-3">Checklist before we finish Step 3</h2>
+<ul>
+<li>[x] Every CQ comes from a story in <code>stories.md</code></li>
+<li>[x] Every CQ has an expected answer from <code>tales-list.md</code></li>
+<li>[x] We have 10–20 CQs (now: 19 + CQ11b + 5 negative)</li>
+<li>[ ] Each country expert checked the expected answers for their country</li>
+<li>[x] Must-have vs nice-to-have: all 19 CQs are now answered, so we keep them all</li>
+<li>[x] Next step: for each CQ, write CQ → problem → pattern (Step 4) → see <a href="https://github.com/Kubrato/KRKE/blob/main/docs/patterns.md">patterns.md</a></li>
+</ul>
+<hr />
+<h2 id="4-status-after-testing-step-8">4. Status after testing (Step 8)</h2>
+<p>Every CQ is now a SPARQL file in <a href="https://github.com/Kubrato/KRKE/blob/main/queries"><code>queries/</code></a> (<code>cq01.rq</code> … <code>cq19.rq</code>, <code>n4.rq</code>).
+The expected answer is written in the header of each file (<code># expect: …</code>), and
+<code>scripts/run_queries.py</code> checks it automatically. <strong>All tests pass.</strong> Full answers: <a href="https://github.com/Kubrato/KRKE/blob/main/docs/query-results.md">query-results.md</a>.</p>
+<p>The negative CQs N1, N2, N3, N5 are tested with the HermiT reasoner (<code>scripts/check_reasoner.py</code>): we add the wrong fact and the reasoner must find an inconsistency. N4 is tested with SPARQL (<code>n4.rq</code>).</p>
+<p><strong>What changed while testing:</strong></p>
+<table>
+<thead>
+<tr>
+<th>CQ</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CQ02</td>
+<td>Confirmed: exactly 4 types are in all four countries (ATU 510A, 480, 503, 700).</td>
+</tr>
+<tr>
+<td>CQ11</td>
+<td>Added <strong>CQ11b</strong> (count per country). Result: Wikidata knows the ATU type of 7/7 linked German tales, 5/7 Italian, 1/9 Japanese, 0/3 Turkish.</td>
+</tr>
+<tr>
+<td>CQ13, CQ14</td>
+<td><em>Bunbuku Chagama</em> (tanuki) is now only <strong>related</strong> to ATU 545B (see below), so CQ14 shows a "link" column (version / related).</td>
+</tr>
+<tr>
+<td>CQ18</td>
+<td>The example became "all events of Issun-bōshi": the fight with the oni and the growing with the magic mallet are two separate events.</td>
+</tr>
+<tr>
+<td>–</td>
+<td>Three Japanese tales were moved from "version" to "<strong>related</strong>" (≈): <em>Ikkyū-san</em> (ATU 1640), <em>Tsuru no Ongaeshi</em> (ATU 425A), <em>Bunbuku Chagama</em> (ATU 545B). Their plots share only one idea with the type. <em>Urashima Tarō</em> was moved from ATU 410 to the unique Japanese tales. <strong>Saya, please check these four.</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="patterns-step-4-cq-problem-pattern">Patterns (Step 4): CQ → problem → pattern</h1>
+<p>In XD we do not invent the model from zero. For each CQ we name the modelling <strong>problem</strong>, then pick an existing <strong>Ontology Design Pattern</strong> (ODP) from <a href="http://www.ontologydesignpatterns.org">ontologydesignpatterns.org</a> or from DOLCE-UltraLite (DUL).
+Our classes and properties are aligned to DUL with <code>rdfs:subClassOf</code> / <code>rdfs:subPropertyOf</code> (see <a href="https://github.com/Kubrato/KRKE/blob/main/ontology/folktales.ttl">ontology/folktales.ttl</a>).</p>
+<table>
+<thead>
+<tr>
+<th>CQs</th>
+<th>Problem</th>
+<th>Pattern we reused</th>
+<th>How it looks in our ontology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CQ01, CQ02, CQ03</td>
+<td>One abstract tale type has many national versions</td>
+<td><strong>Description &amp; Situation</strong> (DUL) – the type is a <em>description</em>, each version <em>expresses</em> it</td>
+<td><code>ft:TaleType ⊑ dul:Description</code>, <code>ft:Tale ⊑ dul:InformationObject</code>, <code>ft:isVersionOf ⊑ dul:expresses</code></td>
+</tr>
+<tr>
+<td>CQ05</td>
+<td>One tale has a number in several indexes (ATU, TTV, Ikeda); the indexes match each other</td>
+<td><strong>Collection</strong> (members of an index) + a symmetric <strong>alignment</strong> link</td>
+<td><code>ft:TaleType ft:inIndex ft:TaleIndex</code>, <code>ft:correspondsTo</code> (symmetric)</td>
+</tr>
+<tr>
+<td>CQ06</td>
+<td>"Is a version" vs "is only similar"</td>
+<td>Two properties with different strength (inspired by SKOS exact/close match)</td>
+<td><code>ft:isVersionOf</code> (strong) and <code>ft:isRelatedTo</code> (weak)</td>
+</tr>
+<tr>
+<td>CQ07, CQ10</td>
+<td>A tale (the story) vs. the book / manuscript where it is written</td>
+<td><strong>Information Realization</strong> (DUL)</td>
+<td><code>ft:Record ⊑ dul:InformationRealization</code>, <code>ft:isRecordOf ⊑ dul:realizes</code>, <code>ft:inCollection</code>, <code>ft:collectedBy</code></td>
+</tr>
+<tr>
+<td>CQ08, CQ09</td>
+<td>Dates are fuzzy ("2nd century", "Muromachi period", "1634–36")</td>
+<td><strong>Time Interval</strong></td>
+<td><code>ft:TimeInterval</code> with <code>ft:startYear</code>, <code>ft:endYear</code>, <code>ft:dateLabel</code></td>
+</tr>
+<tr>
+<td>CQ10</td>
+<td>Village → district → province → country</td>
+<td><strong>Part-of</strong> (transitive)</td>
+<td><code>ft:isPartOf</code> is transitive, <code>⊑ dul:isPartOf</code></td>
+</tr>
+<tr>
+<td>CQ12, CQ13, CQ14</td>
+<td>The same kind of being is the helper in one tale and the villain in another</td>
+<td><strong>Agent Role</strong> (DUL <code>Role</code> classifies an agent) + Propp's roles as individuals</td>
+<td><code>ft:playsRole ⊑ dul:classifies</code>; roles <code>ft:Hero</code>, <code>ft:Villain</code>, <code>ft:Helper</code>, <code>ft:Donor</code>, <code>ft:Princess</code>, <code>ft:FalseHero</code>, <code>ft:Dispatcher</code></td>
+</tr>
+<tr>
+<td>CQ14</td>
+<td>Compare the <em>kind</em> of character (cat vs fox), not the individual</td>
+<td><strong>Classification</strong> with SKOS concepts</td>
+<td><code>ft:hasKind</code> → <code>ft:CharacterKind ⊑ skos:Concept</code>, linked with <code>skos:exactMatch</code> to Wikidata (cat = Q146)</td>
+</tr>
+<tr>
+<td>CQ13, CQ15</td>
+<td>Animals, plants, magic beings, personified things</td>
+<td>Simple <strong>taxonomy</strong> with disjoint classes</td>
+<td><code>ft:Animal</code>, <code>ft:Plant</code>, <code>ft:SupernaturalBeing</code>, <code>ft:PersonifiedThing</code>, <code>ft:Human</code> (all disjoint)</td>
+</tr>
+<tr>
+<td>CQ17, CQ18, CQ19</td>
+<td>"Who does what to whom, with what, where, and with which result"</td>
+<td><strong>Situation / n-ary relation</strong> (event as an individual) + <strong>Event type</strong> classification</td>
+<td><code>ft:PlotEvent ⊑ dul:Event</code> with <code>ft:hasAgent</code>, <code>ft:hasPatient</code>, <code>ft:usesObject</code>, <code>ft:takesPlaceIn</code>, <code>ft:result</code>, <code>ft:eventType</code></td>
+</tr>
+<tr>
+<td>CQ04</td>
+<td>Famous figures who appear in many tales (Keloğlan)</td>
+<td>Character vs. <strong>figure</strong> (like role vs. player)</td>
+<td><code>ft:Character ft:portrays ft:FolkFigure</code></td>
+</tr>
+<tr>
+<td>CQ11</td>
+<td>Link our data to the Web of Data</td>
+<td><strong>Linked Data alignment</strong></td>
+<td><code>owl:sameAs</code> (exact Wikidata / DBpedia item), <code>rdfs:seeAlso</code> (general item about the whole story family)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="anti-patterns-we-avoided">Anti-patterns we avoided</h2>
+<table>
+<thead>
+<tr>
+<th>Anti-pattern</th>
+<th>Why it is wrong</th>
+<th>What we did</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A tale version as a <strong>subclass</strong> of its type (<code>Aschenputtel ⊑ Cinderella</code>)</td>
+<td>A version is one thing, not a set of things</td>
+<td>Versions are individuals linked with <code>ft:isVersionOf</code>; <code>ft:Tale</code> and <code>ft:TaleType</code> are disjoint (tested, N3)</td>
+</tr>
+<tr>
+<td>A collection as a <strong>class</strong> (<code>GrimmTale ⊑ Tale</code>)</td>
+<td>A book is a thing with members, not a type</td>
+<td><code>ft:Collection</code> individuals, <code>ft:inCollection</code></td>
+</tr>
+<tr>
+<td>One <code>year</code> number for every date</td>
+<td>Loses the fuzzy dates, wrong sorting</td>
+<td><code>ft:TimeInterval</code> with start and end</td>
+</tr>
+<tr>
+<td><code>owl:sameAs</code> to a general Wikidata item</td>
+<td>Would say <em>Aschenputtel</em> = the whole Cinderella family, so Kül kedisi = Aschenputtel</td>
+<td><code>rdfs:seeAlso</code> for general items</td>
+</tr>
+</tbody>
+</table>
+<h2 id="design-choices-simple-notes">Design choices (simple notes)</h2>
+<ul>
+<li><strong>Characters belong to one tale.</strong> "The stepmother in Aschenputtel" and "the stepmother in Kül kedisi" are different individuals. We compare them through their kind (<code>stepmother</code>) and their role (<code>villain</code>). <code>ft:appearsIn</code> is functional (tested).</li>
+<li><strong>A tale has one country</strong> (<code>ft:fromCountry</code> is functional, tested N1). If the same story is told in two countries, these are two versions.</li>
+<li><strong>"Not in our graph" ≠ "does not exist"</strong> (open world). CQ03 shows what <em>we</em> have not found, not what is missing in the world.</li>
+<li><strong>Roles are individuals</strong>, not classes, so the same character can have two roles (the slave in <em>Le tre cetre</em> is villain and false hero).</li>
+</ul>
+<footer>KRKE group project – Kübra, Johanna, Saya, Andrea · Knowledge Representation &amp; Extraction ·
+<a href="https://github.com/Kubrato/KRKE">source on GitHub</a></footer>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+document.querySelectorAll("pre code.language-mermaid").forEach(c => {
+  const d = document.createElement("div"); d.className = "mermaid"; d.textContent = c.textContent;
+  c.parentElement.replaceWith(d); });
+mermaid.initialize({startOnLoad:false}); await mermaid.run();
+</script></body></html>

@@ -1,0 +1,17 @@
+# CQ17 – Which plot events appear in tales from more than one country?
+# expect: loses a shoe | a greedy imitator copies the hero and fails | a false bride replaces the true bride
+PREFIX ft: <https://github.com/Kubrato/KRKE/ontology/folktales#>
+PREFIX type: <https://github.com/Kubrato/KRKE/data/type/>
+PREFIX tale: <https://github.com/Kubrato/KRKE/data/tale/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?event (COUNT(DISTINCT ?country) AS ?nCountries)
+       (GROUP_CONCAT(DISTINCT ?country; separator=", ") AS ?countries)
+       (GROUP_CONCAT(DISTINCT ?tale; separator=" · ") AS ?tales) WHERE {
+  ?t ft:hasEvent|ft:hasEnding ?e ; rdfs:label ?tale ; ft:fromCountry/rdfs:label ?country .
+  ?e ft:eventType/rdfs:label ?event .
+} GROUP BY ?event
+HAVING (COUNT(DISTINCT ?country) > 1)
+ORDER BY DESC(?nCountries) ?event

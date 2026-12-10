@@ -211,9 +211,29 @@ These are rules. The reasoner (HermiT) or a SPARQL check must find them as **err
 
 ## Checklist before we finish Step 3
 
-- [ ] Every CQ comes from a story in `stories.md`
-- [ ] Every CQ has an expected answer from `tales-list.md`
-- [ ] We have 10–20 CQs (now: 19 + 5 negative) — we can delete some if we run out of time
+- [x] Every CQ comes from a story in `stories.md`
+- [x] Every CQ has an expected answer from `tales-list.md`
+- [x] We have 10–20 CQs (now: 19 + CQ11b + 5 negative)
 - [ ] Each country expert checked the expected answers for their country
-- [ ] We agree on which CQs are **must-have** (suggestion: CQ01, 02, 05, 07, 08, 12, 16, 18) and which are **nice-to-have**
-- [ ] Next step: for each CQ, write CQ → problem → pattern (Step 4)
+- [x] Must-have vs nice-to-have: all 19 CQs are now answered, so we keep them all
+- [x] Next step: for each CQ, write CQ → problem → pattern (Step 4) → see [patterns.md](patterns.md)
+
+---
+
+## 4. Status after testing (Step 8)
+
+Every CQ is now a SPARQL file in [`queries/`](../queries) (`cq01.rq` … `cq19.rq`, `n4.rq`).
+The expected answer is written in the header of each file (`# expect: …`), and
+`scripts/run_queries.py` checks it automatically. **All tests pass.** Full answers: [query-results.md](query-results.md).
+
+The negative CQs N1, N2, N3, N5 are tested with the HermiT reasoner (`scripts/check_reasoner.py`): we add the wrong fact and the reasoner must find an inconsistency. N4 is tested with SPARQL (`n4.rq`).
+
+**What changed while testing:**
+
+| CQ | Change |
+|---|---|
+| CQ02 | Confirmed: exactly 4 types are in all four countries (ATU 510A, 480, 503, 700). |
+| CQ11 | Added **CQ11b** (count per country). Result: Wikidata knows the ATU type of 7/7 linked German tales, 5/7 Italian, 1/9 Japanese, 0/3 Turkish. |
+| CQ13, CQ14 | *Bunbuku Chagama* (tanuki) is now only **related** to ATU 545B (see below), so CQ14 shows a "link" column (version / related). |
+| CQ18 | The example became "all events of Issun-bōshi": the fight with the oni and the growing with the magic mallet are two separate events. |
+| – | Three Japanese tales were moved from "version" to "**related**" (≈): *Ikkyū-san* (ATU 1640), *Tsuru no Ongaeshi* (ATU 425A), *Bunbuku Chagama* (ATU 545B). Their plots share only one idea with the type. *Urashima Tarō* was moved from ATU 410 to the unique Japanese tales. **Saya, please check these four.** |

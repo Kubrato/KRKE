@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home – One Story, Four Cultures</title><style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:1100px;margin:0 auto;padding:0 20px 60px;color:#1d1d1f;line-height:1.55}
+nav{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid #ddd;margin-bottom:24px;align-items:baseline}
+nav b{margin-right:auto;font-size:1.1em} nav a{color:#555;text-decoration:none} nav a.on{color:#000;font-weight:600}
+h1{font-size:1.9em;margin-top:.4em} h2{margin-top:1.8em;border-bottom:1px solid #eee;padding-bottom:4px}
+table{border-collapse:collapse;margin:12px 0;font-size:.92em;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd;padding:5px 9px;text-align:left;vertical-align:top} th{background:#f5f5f7}
+pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:.85em;border-radius:6px} code{font-size:.9em}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.stat{border:1px solid #ddd;border-radius:8px;padding:10px 16px;min-width:110px}
+.stat b{display:block;font-size:1.6em}
+footer{margin-top:50px;color:#777;font-size:.85em}
+</style></head>
+<body><nav><b>One Story, Four Cultures</b><a href="index.html" class=on>Home</a><a href="ontology.html">Ontology</a><a href="queries.html">Queries</a><a href="method.html">Method</a></nav>
+<h1 id="one-story-four-cultures">One Story, Four Cultures</h1>
+<p><strong>A knowledge graph of folktales from Germany, Italy, Japan and Turkey.</strong></p>
+<p>The same story often lives in many countries. Cinderella is <em>Aschenputtel</em> in Germany, <em>La gatta Cenerentola</em> in Italy, <em>Komebuku Awabuku</em> in Japan and <em>Kül kedisi</em> in Turkey. Folklorists give each story family a number in the <strong>ATU index</strong> (Cinderella = ATU 510A). Our team is German, Italian, Japanese and Turkish, so we built a knowledge graph that links the versions from our four countries and shows what is the same and what is different: the hero, the villain, the helper, the magic objects, the events and the ending.</p>
+<p><strong>Research question:</strong> <em>When the same tale type travels to four cultures, what stays the same and what changes?</em></p>
+<div class="stats"><div class="stat"><b>59</b>tales</div><div class="stat"><b>27</b>tale types</div><div class="stat"><b>159</b>characters</div><div class="stat"><b>116</b>plot events</div><div class="stat"><b>65</b>records</div><div class="stat"><b>128</b>links to Wikidata/DBpedia</div><div class="stat"><b>3971</b>triples</div></div>
+
+<h2 id="what-we-found">What we found</h2>
+<p><strong>1. Four story types are in all four countries.</strong> Cinderella (ATU 510A), the Kind and Unkind Girls (480), the Gifts of the Little People (503) and Thumbling (700). They are "magic and reward" tales. The long European palace tales (Rapunzel, Snow White, Sleeping Beauty) have no Japanese version in our graph. <em>(CQ02, CQ03)</em></p>
+<p><strong>2. The roles stay, the characters change.</strong> In every Cinderella the villain is the stepmother, but the magic helper is local:</p>
+<table>
+<thead>
+<tr>
+<th>Germany</th>
+<th>Italy</th>
+<th>Japan</th>
+<th>Turkey</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>white birds + hazel tree on the grave</td>
+<td>a magic date tree</td>
+<td>a white bird (the dead mother)</td>
+<td>a cow (and a rooster)</td>
+</tr>
+</tbody>
+</table>
+<p>The same happens in Puss in Boots: the helper is a <strong>cat</strong> in Germany and Italy, a <strong>fox</strong> in Turkey, and in the related Japanese tale a <strong>tanuki</strong>. <em>(CQ12, CQ14)</em></p>
+<p><strong>3. Same plot, different magic.</strong> The Turkish Snow White (<em>Nar tanesi</em>) asks <strong>the Moon</strong> who is the most beautiful, not a mirror, and uses <strong>poisoned cherries</strong>, not an apple. <em>(CQ16)</em></p>
+<p><strong>4. Some events travel everywhere.</strong> "A greedy imitator copies the hero and fails", "a kindness test", "magic help", "reward" and "punishment" appear in all four countries; "losing a shoe" only in Germany, Italy and Turkey. <em>(CQ17)</em></p>
+<p><strong>5. Italy and Japan wrote their tales down first.</strong> All 15 tales written down before 1800 are Italian (Apuleius, Straparola, Basile) or Japanese (<em>Uji Shūi Monogatari</em>, <em>Otogi-zōshi</em>). The German and Turkish versions come from 19th–20th century collectors. <em>(CQ08, CQ09)</em></p>
+<p><strong>6. The Web knows German tales much better than Japanese or Turkish ones.</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>tales in our graph</th>
+<th>on Wikidata (exact item)</th>
+<th>Wikidata knows the ATU type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Germany</td>
+<td>13</td>
+<td>7</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>19</td>
+<td>7</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Japan</td>
+<td>12</td>
+<td>9</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>Turkey</td>
+<td>15</td>
+<td>3</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Our graph adds the missing type information, e.g. <em>Kobutori Jīsan</em> = ATU 503, <em>Issun-bōshi</em> = ATU 700, and 10 Turkish versions with their TTV and ATU numbers from the Eberhard &amp; Boratav catalogue (1953). <em>(CQ11)</em></p>
+<h2 id="how-it-was-built">How it was built</h2>
+<p>We used the <strong>eXtreme Design (XD)</strong> method: stories → competency questions → ontology design patterns → ontology → data → SPARQL tests. Every competency question is a SPARQL query with an expected answer, and the reasoner (HermiT) tests the rules: all 21 queries, 3 inference tests and 7 error-provocation tests pass. See <a href="method.html">Method</a>, <a href="ontology.html">Ontology</a> and <a href="queries.html">Queries</a>.</p>
+<footer>KRKE group project – Kübra, Johanna, Saya, Andrea · Knowledge Representation &amp; Extraction ·
+<a href="https://github.com/Kubrato/KRKE">source on GitHub</a></footer>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+document.querySelectorAll("pre code.language-mermaid").forEach(c => {
+  const d = document.createElement("div"); d.className = "mermaid"; d.textContent = c.textContent;
+  c.parentElement.replaceWith(d); });
+mermaid.initialize({startOnLoad:false}); await mermaid.run();
+</script></body></html>

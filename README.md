@@ -8,6 +8,37 @@ KRKE group project – Knowledge Representation & Knowledge Extraction (Prof. Al
 
 ---
 
+## Status (2026-12-10): all steps 1–10 have a first complete version
+
+| Step | Status | Where |
+|---|---|---|
+| 1. Tales | ✅ 12 shared types, 59 tales, 9 unique tales | [docs/tales-list.md](docs/tales-list.md) |
+| 2. Stories | ✅ 5 stories | [docs/stories.md](docs/stories.md) |
+| 3. CQs | ✅ 19 CQs + 5 negative CQs | [docs/competency-questions.md](docs/competency-questions.md) |
+| 4. Patterns | ✅ CQ → problem → pattern | [docs/patterns.md](docs/patterns.md) |
+| 5. Ontology | ✅ 26 classes, 38 properties, aligned to DUL / schema.org / SKOS | [ontology/folktales.ttl](ontology/folktales.ttl), [diagram](docs/diagrams/ontology.md) |
+| 6. Data | ✅ 3,971 triples (ontology + data), built by a script | [data/raw/tales.yaml](data/raw/tales.yaml) → [data/kg.ttl](data/kg.ttl) |
+| 7. Links | ✅ 128 `owl:sameAs` links to Wikidata / DBpedia | [scripts/fetch_wikidata.py](scripts/fetch_wikidata.py) |
+| 8. Tests | ✅ 21/21 SPARQL tests, HermiT: consistent, 3/3 inference tests, 7/7 error tests | [docs/query-results.md](docs/query-results.md) |
+| 9. Docs | ✅ website pages in `docs/` (Home, Ontology, Queries, Method), limits | [docs/method.md](docs/method.md) |
+| 10. Presentation | ✅ slide plan | [docs/presentation.md](docs/presentation.md) |
+
+**Main findings** (details on the [home page](docs/home.md)): 4 tale types are in all 4 countries (ATU 510A, 480, 503, 700). The roles stay the same, but the helper changes (Cinderella: birds/tree, date tree, white bird, cow). Wikidata knows the ATU type of 7/7 linked German tales but only 1/9 Japanese and 0/3 Turkish ones, so our graph adds missing knowledge.
+
+### How to run
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/build_kg.py         # data/raw/tales.yaml -> data/kg.ttl
+.venv/bin/python scripts/check_reasoner.py   # reasoner tests (needs Java)
+.venv/bin/python scripts/run_queries.py      # SPARQL tests -> docs/query-results.md
+.venv/bin/python scripts/build_site.py       # website pages in docs/
+```
+
+To add or fix a tale: edit `data/raw/tales.yaml`, then run the 4 commands again. To publish the website: GitHub → Settings → Pages → Deploy from branch `main`, folder `/docs`.
+
+---
+
 ## The idea in simple words
 
 The same story often appears in many countries. Cinderella is "Aschenputtel" in Germany (Brothers Grimm) and "La gatta Cenerentola" in Italy (Giambattista Basile, 1634). Folklorists give each kind of story a number in the **ATU index** (Aarne–Thompson–Uther). For example, Cinderella is **ATU 510A**.
@@ -177,18 +208,24 @@ We will often work in pairs (XD is like pair programming), so the jobs overlap.
 ```
 KRKE/
 ├── README.md
+├── requirements.txt
 ├── docs/
-│   ├── tales-list.md              # Step 1: the tales we found
-│   ├── stories.md                 # Step 2
-│   ├── competency-questions.md    # Step 3
-│   └── diagrams/
-├── ontology/
-│   └── folktales.ttl
+│   ├── tales-list.md, turkish-sources.md   # Step 1
+│   ├── stories.md                          # Step 2
+│   ├── competency-questions.md             # Step 3
+│   ├── patterns.md                         # Step 4
+│   ├── diagrams/ontology.md                # Step 5 (Mermaid diagram)
+│   ├── query-results.md                    # Step 8 (generated)
+│   ├── method.md, home.md                  # Step 9 (method, sources, limits)
+│   ├── presentation.md                     # Step 10
+│   └── index.html, ontology.html, queries.html, method.html   # website (generated)
+├── ontology/folktales.ttl                  # the ontology
 ├── data/
-│   ├── raw/                       # downloaded files, summaries
-│   └── kg.ttl                     # our knowledge graph
-├── scripts/                       # Python / rdflib code
-└── queries/                       # one SPARQL file per CQ
+│   ├── raw/tales.yaml                      # our curated data (edit this!)
+│   ├── raw/wikidata.json                   # facts downloaded from Wikidata
+│   └── kg.ttl                              # the knowledge graph (generated)
+├── scripts/                                # fetch_wikidata, build_kg, check_reasoner, run_queries, build_site
+└── queries/                                # cq01.rq … cq19.rq, n4.rq
 ```
 
 ---
@@ -210,9 +247,13 @@ KRKE/
 
 ## Next actions
 
-- [ ] Everyone: read this README
-- [ ] Fill in the "Who" column in Step 1 (one country each)
-- [ ] Everyone: search tales from your country and add them to `docs/tales-list.md`
-- [ ] Meeting: compare lists → choose the 5–10 shared tale types
-- [ ] Split the technical jobs
-- [ ] Write the first stories and competency questions
+- [x] Steps 1–10: first complete version (see Status above)
+- [ ] Fill in the "Who" columns (Step 1 and technical jobs)
+- [ ] **Saya:** check the 4 Japanese changes (Ikkyū-san, Crane Wife, Bunbuku Chagama → "related"; Urashima Tarō → unique tale) and the Ikeda number of Komebuku Awabuku
+- [ ] **Andrea:** Italian title for ATU 1640; year of *Bella Venezia* (De Nino) and *Colapesce*
+- [ ] **Johanna:** German version of ATU 408; year of KHM 182 (*Die Geschenke des kleinen Volkes*)
+- [ ] **Kübra:** Turkish original titles for TTV 59, 118, 288, 34
+- [ ] Everyone: check the expected answers of the CQs for your country
+- [ ] Optional: run 2–3 summaries through FRED for a "manual vs automatic extraction" slide
+- [ ] Optional: open the ontology in Protégé, run HermiT there too, and make LODE / WebVOWL pages
+- [ ] Split the slides in `docs/presentation.md`

@@ -1,0 +1,15 @@
+# N4 (negative CQ) – Is there a tale that was written down before its collector was born?
+# OWL cannot compare numbers, so this rule is checked with SPARQL. Must be FALSE.
+# expect-ask: false
+PREFIX ft: <https://github.com/Kubrato/KRKE/ontology/folktales#>
+PREFIX type: <https://github.com/Kubrato/KRKE/data/type/>
+PREFIX tale: <https://github.com/Kubrato/KRKE/data/tale/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+ASK {
+  ?r ft:collectedBy ?agent ; ft:hasTime/ft:endYear ?end .
+  { ?agent ft:birthYear ?born } UNION { ?agent ft:hasMember/ft:birthYear ?born }
+  FILTER (?end < ?born)
+}

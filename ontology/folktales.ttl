@@ -1,1 +1,443 @@
 # Ontology: One Story, Four Cultures (Step 5)
+# KRKE group project – Kübra, Johanna, Saya, Andrea
+#
+# How to read this file:
+#   1. Classes      (what kinds of things exist)
+#   2. Properties   (how things are connected)
+#   3. Fixed individuals (tale indexes, Propp roles, event types, our 4 countries)
+# Every class/property has an rdfs:comment in simple English and names the CQ it serves.
+# Patterns used are written in the comments as [Pattern: ...]. See docs/patterns.md.
+
+@prefix ft:     <https://github.com/Kubrato/KRKE/ontology/folktales#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dul:    <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix schema: <https://schema.org/> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix wd:     <http://www.wikidata.org/entity/> .
+
+<https://github.com/Kubrato/KRKE/ontology/folktales>
+    a owl:Ontology ;
+    rdfs:label "One Story, Four Cultures – folktale ontology"@en ;
+    dcterms:title "One Story, Four Cultures"@en ;
+    dcterms:description "An ontology for folktales from Germany, Italy, Japan and Turkey. It links national versions of the same international tale type (ATU index), and describes their sources, characters, roles, events and magic objects."@en ;
+    dcterms:creator "Kübra Topçuoğlu", "Johanna", "Saya", "Andrea Bettazzoni" ;
+    dcterms:created "2026-12-10"^^xsd:date ;
+    owl:versionInfo "1.0" ;
+    rdfs:comment "KRKE exam project (Knowledge Representation and Extraction, Prof. Aldo Gangemi). Built with the eXtreme Design (XD) method. Aligned to DOLCE-UltraLite (DUL) and schema.org by rdfs:subClassOf / rdfs:subPropertyOf (DUL is not imported, to keep the file small)."@en .
+
+#################################################################
+# 1. CLASSES
+#################################################################
+
+# --- Tale types and tale indexes  [Pattern: Description & Situation] ---
+
+ft:TaleType a owl:Class ;
+    rdfs:subClassOf dul:Description ;
+    rdfs:label "Tale type"@en ;
+    rdfs:comment "An abstract plot that many stories share, as defined in a tale index. Example: ATU 510A 'Cinderella', TTV 60 'Kül kedisi', Ikeda 480D. A tale type is a description; each national tale 'expresses' it. (CQ01, CQ02, CQ05)"@en .
+
+ft:TaleIndex a owl:Class ;
+    rdfs:subClassOf dul:Collection ;
+    rdfs:label "Tale index"@en ;
+    rdfs:comment "A catalogue that gives numbers to tale types: the international ATU index, the Turkish TTV catalogue (Eberhard & Boratav 1953), the Japanese index of Hiroko Ikeda (1971). (CQ05)"@en .
+
+# --- Tales and their written records  [Pattern: Information Realization] ---
+
+ft:Tale a owl:Class ;
+    rdfs:subClassOf dul:InformationObject, schema:CreativeWork ;
+    skos:closeMatch wd:Q699 ;
+    rdfs:label "Tale"@en ;
+    rdfs:comment "One national version of a story, as an abstract text (not a printed book). Example: Aschenputtel (Germany), Kül kedisi (Turkey). A tale is NOT a subclass of its tale type: it is an individual linked with ft:isVersionOf. (CQ01–CQ04)"@en .
+
+ft:Record a owl:Class ;
+    rdfs:subClassOf dul:InformationRealization ;
+    rdfs:label "Record"@en ;
+    rdfs:comment "A concrete written form of a tale: a printed edition (Grimm 1812, KHM 21), a manuscript in an archive (Boratav archive 'Afyon 1', tale 14) or a catalogue entry. It has a collector, a collection, a date and a place. (CQ07–CQ10)"@en .
+
+ft:Collection a owl:Class ;
+    rdfs:subClassOf dul:Collection ;
+    rdfs:label "Collection"@en ;
+    rdfs:comment "A book or archive group that contains records. Example: Kinder- und Hausmärchen, Pentamerone, Otogi-zōshi, Boratav archive collection 'Ankara 17'. A collection is an individual, not a class (avoids an anti-pattern). (CQ07, CQ10)"@en .
+
+# --- Agents in the real world ---
+
+ft:Agent a owl:Class ;
+    rdfs:subClassOf dul:Agent ;
+    rdfs:label "Agent"@en ;
+    rdfs:comment "A real person or group who collected, wrote or catalogued tales."@en .
+
+ft:Person a owl:Class ;
+    rdfs:subClassOf ft:Agent, dul:Person, foaf:Person, schema:Person ;
+    rdfs:label "Person"@en ;
+    rdfs:comment "A real human: a collector, writer or folklorist (Jacob Grimm, Basile, Boratav…). (CQ07, N4)"@en .
+
+ft:Group a owl:Class ;
+    rdfs:subClassOf ft:Agent ;
+    rdfs:label "Group"@en ;
+    rdfs:comment "Several people who work together, e.g. the Brothers Grimm, or Eberhard & Boratav."@en .
+
+# --- Time  [Pattern: Time Interval] ---
+
+ft:TimeInterval a owl:Class ;
+    rdfs:subClassOf dul:TimeInterval ;
+    rdfs:label "Time interval"@en ;
+    rdfs:comment "A date that may be fuzzy: it has a start year and an end year. '1812' = 1812–1812; '2nd century AD' = 101–200; 'Muromachi period' = 1336–1573. (CQ08, CQ09)"@en .
+
+# --- Places  [Pattern: Part-of] ---
+
+ft:Place a owl:Class ;
+    rdfs:subClassOf dul:Place ;
+    rdfs:label "Place"@en ;
+    rdfs:comment "Any place: a real one (country, region, city) or a place inside a story (a palace, a well, the island of the oni)."@en .
+
+ft:RealPlace a owl:Class ;
+    rdfs:subClassOf ft:Place, schema:Place ;
+    rdfs:label "Real place"@en ;
+    rdfs:comment "A place in the real world where a tale was recorded. Linked with ft:isPartOf (city → region → country). (CQ10)"@en .
+
+ft:Country a owl:Class ;
+    rdfs:subClassOf ft:RealPlace, schema:Country ;
+    rdfs:label "Country"@en ;
+    rdfs:comment "One of our four countries of tradition. (CQ01–CQ04)"@en .
+
+ft:StoryPlace a owl:Class ;
+    rdfs:subClassOf ft:Place ;
+    rdfs:label "Story place"@en ;
+    rdfs:comment "A place inside the story world, e.g. the palace, the well of Frau Holle, the hamam. (CQ18)"@en .
+
+# --- Characters and roles  [Pattern: Agent Role / Propp roles] ---
+
+ft:Character a owl:Class ;
+    rdfs:subClassOf dul:Agent ;
+    rdfs:label "Character"@en ;
+    rdfs:comment "A figure inside one tale (the stepmother in Aschenputtel, the cow in Kül kedisi). Each character belongs to exactly one tale. The same folk figure in many tales (Keloğlan) is linked with ft:portrays. (CQ12–CQ15)"@en .
+
+ft:Human a owl:Class ;
+    rdfs:subClassOf ft:Character ;
+    rdfs:label "Human character"@en .
+
+ft:Animal a owl:Class ;
+    rdfs:subClassOf ft:Character ;
+    rdfs:label "Animal character"@en ;
+    rdfs:comment "A character that is an animal (cow, fox, sparrow, tanuki…). (CQ13)"@en .
+
+ft:Plant a owl:Class ;
+    rdfs:subClassOf ft:Character ;
+    rdfs:label "Plant character"@en ;
+    rdfs:comment "A plant that acts in the story, e.g. the magic date tree in La gatta Cenerentola."@en .
+
+ft:SupernaturalBeing a owl:Class ;
+    rdfs:subClassOf ft:Character ;
+    rdfs:label "Supernatural being"@en ;
+    rdfs:comment "A magic being: oni, peri, fairy, witch, dev, little people. (CQ15)"@en .
+
+ft:PersonifiedThing a owl:Class ;
+    rdfs:subClassOf ft:Character ;
+    rdfs:label "Personified thing"@en ;
+    rdfs:comment "A thing of nature that speaks or acts like a person: the Moon in Nar tanesi, the twelve Months in Li mise."@en .
+
+ft:CharacterKind a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Character kind"@en ;
+    rdfs:comment "What kind of being a character is: cat, fox, stepmother, oni, prince… Used to compare countries ('the helper is a cat in Italy but a fox in Turkey'). Linked to Wikidata with skos:exactMatch. (CQ14)"@en .
+
+ft:FolkFigure a owl:Class ;
+    rdfs:subClassOf dul:SocialObject ;
+    rdfs:label "Folk figure"@en ;
+    rdfs:comment "A famous figure that lives in many tales of one culture: Keloğlan, Momotarō, Giufà, the Pied Piper. (CQ04)"@en .
+
+ft:NarrativeRole a owl:Class ;
+    rdfs:subClassOf dul:Role ;
+    rdfs:label "Narrative role"@en ;
+    rdfs:comment "A role in the plot, from Vladimir Propp's Morphology of the Folktale (1928): hero, villain, helper, donor, princess, false hero, dispatcher. The same kind of being can play different roles in different tales. (CQ12–CQ14)"@en .
+
+# --- Events and objects  [Pattern: Situation / n-ary event] ---
+
+ft:PlotEvent a owl:Class ;
+    rdfs:subClassOf dul:Event ;
+    rdfs:label "Plot event"@en ;
+    rdfs:comment "Something that happens in one tale. It is an n-ary relation: who (agent) does what (event type) to whom (patient), with which object, where, and with which result. (CQ17, CQ18, CQ19)"@en .
+
+ft:EventType a owl:Class ;
+    rdfs:subClassOf dul:EventType ;
+    rdfs:label "Event type"@en ;
+    rdfs:comment "A kind of plot event that can be compared across tales: 'loses a shoe', 'magic help', 'false bride replaces the true bride', 'marriage'… (CQ17, CQ19)"@en .
+
+ft:StoryObject a owl:Class ;
+    rdfs:subClassOf dul:PhysicalObject ;
+    rdfs:label "Story object"@en ;
+    rdfs:comment "An object that is important in a tale (a shoe, a basket)."@en .
+
+ft:MagicObject a owl:Class ;
+    rdfs:subClassOf ft:StoryObject ;
+    rdfs:label "Magic object"@en ;
+    rdfs:comment "An object with magic power or magic effect: the magic mallet, the magic mirror, the poisoned apple. (CQ16)"@en .
+
+# --- Disjointness (makes the negative CQs N2 and N3 impossible) ---
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ft:TaleType ft:Tale ft:Record ft:Collection ft:TaleIndex ft:Agent ft:Character ft:Place ft:TimeInterval ft:PlotEvent ft:EventType ft:StoryObject ft:NarrativeRole ft:CharacterKind ft:FolkFigure ) .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ft:Human ft:Animal ft:Plant ft:SupernaturalBeing ft:PersonifiedThing ) .
+
+ft:RealPlace owl:disjointWith ft:StoryPlace .
+ft:Person owl:disjointWith ft:Group .
+
+#################################################################
+# 2. PROPERTIES
+#################################################################
+
+# --- Tale ↔ tale type ---
+
+ft:isVersionOf a owl:ObjectProperty, owl:IrreflexiveProperty ;
+    rdfs:subPropertyOf dul:expresses ;
+    rdfs:domain ft:Tale ; rdfs:range ft:TaleType ;
+    rdfs:label "is version of"@en ;
+    rdfs:comment "Strong link: scholars (or the index) say this tale is a real version of the type. A tale can be a version of types in several indexes (ATU 510A and TTV 60). (CQ01, CQ05)"@en .
+
+ft:hasVersion a owl:ObjectProperty ;
+    owl:inverseOf ft:isVersionOf ;
+    rdfs:label "has version"@en .
+
+ft:isRelatedTo a owl:ObjectProperty ;
+    rdfs:domain ft:Tale ; rdfs:range ft:TaleType ;
+    rdfs:label "is related to"@en ;
+    rdfs:comment "Weak link (≈ in our tales list): the tale is similar to the type, but it is not a real version, or we are not sure. (CQ06)"@en .
+
+ft:correspondsTo a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:domain ft:TaleType ; rdfs:range ft:TaleType ;
+    rdfs:label "corresponds to"@en ;
+    rdfs:comment "Two types from different indexes describe the same plot (TTV 60 ↔ ATU 510A). Source: the Aarne–TTV table of Eberhard & Boratav, pp. 421–422, or our own match (see rdfs:comment of the type). (CQ05)"@en .
+
+ft:inIndex a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:subPropertyOf dul:isMemberOf ;
+    rdfs:domain ft:TaleType ; rdfs:range ft:TaleIndex ;
+    rdfs:label "in index"@en .
+
+ft:typeCode a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ft:TaleType ; rdfs:range xsd:string ;
+    rdfs:label "type code"@en ;
+    rdfs:comment "The number of the type inside its index, e.g. '510A', '60', '480D'."@en .
+
+# --- Tale ↔ country, figure ---
+
+ft:fromCountry a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain ft:Tale ; rdfs:range ft:Country ;
+    rdfs:label "from country"@en ;
+    rdfs:comment "The country (culture) the tale belongs to. Functional: one tale version has only one country (negative CQ N1). (CQ01–CQ04)"@en .
+
+ft:portrays a owl:ObjectProperty ;
+    rdfs:domain ft:Character ; rdfs:range ft:FolkFigure ;
+    rdfs:label "portrays"@en ;
+    rdfs:comment "The character in this tale is the famous folk figure X (Keloğlan, Momotarō…)."@en .
+
+# --- Tale ↔ records, collectors, time, place  [Information Realization] ---
+
+ft:hasRecord a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:domain ft:Tale ; rdfs:range ft:Record ;
+    rdfs:label "has record"@en .
+
+ft:isRecordOf a owl:ObjectProperty ;
+    owl:inverseOf ft:hasRecord ;
+    rdfs:subPropertyOf dul:realizes ;
+    rdfs:label "is record of"@en .
+
+ft:collectedBy a owl:ObjectProperty ;
+    rdfs:domain ft:Record ; rdfs:range ft:Agent ;
+    rdfs:label "collected by"@en ;
+    rdfs:comment "Who wrote the tale down, wrote it, or catalogued it. (CQ07)"@en .
+
+ft:inCollection a owl:ObjectProperty ;
+    rdfs:subPropertyOf dul:isMemberOf ;
+    rdfs:domain ft:Record ; rdfs:range ft:Collection ;
+    rdfs:label "in collection"@en .
+
+ft:positionInCollection a owl:DatatypeProperty ;
+    rdfs:domain ft:Record ; rdfs:range xsd:string ;
+    rdfs:label "position in collection"@en ;
+    rdfs:comment "Number or pages inside the collection: 'KHM 21', 'day 1, tale 6', 'tale 14', 'pp. 67–69'."@en .
+
+ft:hasTime a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain ft:Record ; rdfs:range ft:TimeInterval ;
+    rdfs:label "has time"@en .
+
+ft:startYear a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ft:TimeInterval ; rdfs:range xsd:integer ;
+    rdfs:label "start year"@en .
+
+ft:endYear a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ft:TimeInterval ; rdfs:range xsd:integer ;
+    rdfs:label "end year"@en .
+
+ft:dateLabel a owl:DatatypeProperty ;
+    rdfs:domain ft:TimeInterval ; rdfs:range xsd:string ;
+    rdfs:label "date label"@en ;
+    rdfs:comment "The date as written in the source, e.g. '2nd century AD'."@en .
+
+ft:recordedIn a owl:ObjectProperty ;
+    rdfs:domain ft:Record ; rdfs:range ft:RealPlace ;
+    rdfs:label "recorded in"@en ;
+    rdfs:comment "Where the tale was heard and written down. (CQ10)"@en .
+
+ft:isPartOf a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:subPropertyOf dul:isPartOf ;
+    rdfs:domain ft:RealPlace ; rdfs:range ft:RealPlace ;
+    rdfs:label "is part of"@en ;
+    rdfs:comment "Yazılıkaya is part of Afyonkarahisar Province, which is part of Turkey. Transitive. (CQ10)"@en .
+
+ft:hasMember a owl:ObjectProperty ;
+    rdfs:subPropertyOf dul:hasMember ;
+    rdfs:domain ft:Group ; rdfs:range ft:Person ;
+    rdfs:label "has member"@en .
+
+ft:birthYear a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ft:Person ; rdfs:range xsd:integer ;
+    rdfs:label "birth year"@en ;
+    rdfs:comment "Imported from Wikidata (P569). Used by negative CQ N4."@en .
+
+ft:deathYear a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ft:Person ; rdfs:range xsd:integer ;
+    rdfs:label "death year"@en .
+
+# --- Characters and roles ---
+
+ft:hasCharacter a owl:ObjectProperty ;
+    rdfs:domain ft:Tale ; rdfs:range ft:Character ;
+    rdfs:label "has character"@en .
+
+ft:appearsIn a owl:ObjectProperty, owl:FunctionalProperty ;
+    owl:inverseOf ft:hasCharacter ;
+    rdfs:label "appears in"@en ;
+    rdfs:comment "Each character individual belongs to exactly one tale."@en .
+
+ft:playsRole a owl:ObjectProperty ;
+    rdfs:subPropertyOf dul:classifies ;
+    rdfs:domain ft:Character ; rdfs:range ft:NarrativeRole ;
+    rdfs:label "plays role"@en ;
+    rdfs:comment "The Propp role the character has in its tale. A character can play more than one role (the giantess in TTV 89 is first a danger, then a helper). (CQ12)"@en .
+
+ft:hasKind a owl:ObjectProperty ;
+    rdfs:domain ft:Character ; rdfs:range ft:CharacterKind ;
+    rdfs:label "has kind"@en ;
+    rdfs:comment "What kind of being the character is. (CQ14)"@en .
+
+# --- Events  [Situation / n-ary relation] ---
+
+ft:hasEvent a owl:ObjectProperty ;
+    rdfs:domain ft:Tale ; rdfs:range ft:PlotEvent ;
+    rdfs:label "has event"@en .
+
+ft:hasEnding a owl:ObjectProperty ;
+    rdfs:subPropertyOf ft:hasEvent ;
+    rdfs:label "has ending"@en ;
+    rdfs:comment "An event that is part of the end of the tale (marriage, reward, punishment). (CQ19)"@en .
+
+ft:eventType a owl:ObjectProperty ;
+    rdfs:subPropertyOf dul:isClassifiedBy ;
+    rdfs:domain ft:PlotEvent ; rdfs:range ft:EventType ;
+    rdfs:label "event type"@en .
+
+ft:hasAgent a owl:ObjectProperty ;
+    rdfs:subPropertyOf dul:hasParticipant ;
+    rdfs:domain ft:PlotEvent ; rdfs:range ft:Character ;
+    rdfs:label "has agent"@en ;
+    rdfs:comment "Who does the action."@en .
+
+ft:hasPatient a owl:ObjectProperty ;
+    rdfs:subPropertyOf dul:hasParticipant ;
+    rdfs:domain ft:PlotEvent ; rdfs:range ft:Character ;
+    rdfs:label "has patient"@en ;
+    rdfs:comment "Who receives the action (or the reward / punishment)."@en .
+
+ft:usesObject a owl:ObjectProperty ;
+    rdfs:subPropertyOf dul:hasParticipant ;
+    rdfs:domain ft:PlotEvent ; rdfs:range ft:StoryObject ;
+    rdfs:label "uses object"@en .
+
+ft:takesPlaceIn a owl:ObjectProperty ;
+    rdfs:domain ft:PlotEvent ; rdfs:range ft:StoryPlace ;
+    rdfs:label "takes place in"@en .
+
+ft:result a owl:DatatypeProperty ;
+    rdfs:domain ft:PlotEvent ; rdfs:range rdf:langString ;
+    rdfs:label "result"@en ;
+    rdfs:comment "What changes after the event, in a few words."@en .
+
+ft:hasObject a owl:ObjectProperty ;
+    rdfs:domain ft:Tale ; rdfs:range ft:StoryObject ;
+    rdfs:label "has object"@en ;
+    rdfs:comment "The object appears in the tale. (CQ16)"@en .
+
+# --- Annotations on tales ---
+
+ft:summary a owl:DatatypeProperty ;
+    rdfs:domain ft:Tale ; rdfs:range rdf:langString ;
+    rdfs:label "summary"@en .
+
+ft:originalTitle a owl:DatatypeProperty ;
+    rdfs:domain ft:Tale ; rdfs:range xsd:string ;
+    rdfs:label "original title"@en .
+
+ft:numberOfVariants a owl:DatatypeProperty ;
+    rdfs:domain ft:TaleType ; rdfs:range xsd:integer ;
+    rdfs:label "number of variants"@en ;
+    rdfs:comment "How many recorded versions a catalogue lists for this type (e.g. TTV 60: 22)."@en .
+
+ft:note a owl:AnnotationProperty ;
+    rdfs:label "note"@en ;
+    rdfs:comment "A remark from our research (doubts, sources)."@en .
+
+#################################################################
+# 3. FIXED INDIVIDUALS
+#################################################################
+
+# Tale indexes
+ft:ATU a ft:TaleIndex ; rdfs:label "ATU index (Aarne–Thompson–Uther, 2004)"@en ; rdfs:comment "Wikidata stores ATU codes with property P2540."@en .
+ft:TTV a ft:TaleIndex ; rdfs:label "TTV – Typen türkischer Volksmärchen (Eberhard & Boratav, 1953)"@en .
+ft:Ikeda a ft:TaleIndex ; rdfs:label "Ikeda – A Type and Motif Index of Japanese Folk-Literature (1971)"@en .
+
+# Our four countries
+ft:Germany a ft:Country ; rdfs:label "Germany"@en ; owl:sameAs wd:Q183 .
+ft:Italy   a ft:Country ; rdfs:label "Italy"@en   ; owl:sameAs wd:Q38 .
+ft:Japan   a ft:Country ; rdfs:label "Japan"@en   ; owl:sameAs wd:Q17 .
+ft:Turkey  a ft:Country ; rdfs:label "Turkey"@en  ; owl:sameAs wd:Q43 .
+[] a owl:AllDifferent ; owl:distinctMembers ( ft:Germany ft:Italy ft:Japan ft:Turkey ) .
+
+# Propp's roles (Morphology of the Folktale, 1928)
+ft:Hero       a ft:NarrativeRole ; rdfs:label "hero"@en ; rdfs:comment "The main character who goes through the story (Propp: hero)."@en .
+ft:Villain    a ft:NarrativeRole ; rdfs:label "villain"@en ; rdfs:comment "Harms the hero (Propp: villain)."@en .
+ft:Helper     a ft:NarrativeRole ; rdfs:label "helper"@en ; rdfs:comment "Helps the hero with magic or advice (Propp: helper)."@en .
+ft:Donor      a ft:NarrativeRole ; rdfs:label "donor"@en ; rdfs:comment "Tests the hero and gives a reward or magic gift (Propp: donor)."@en .
+ft:Princess   a ft:NarrativeRole ; rdfs:label "princess / sought-for person"@en ; rdfs:comment "The person the hero wants to marry or find (Propp: princess)."@en .
+ft:FalseHero  a ft:NarrativeRole ; rdfs:label "false hero"@en ; rdfs:comment "Copies the hero or takes the hero's place, and is punished (Propp: false hero). Covers the greedy neighbour and the false bride."@en .
+ft:Dispatcher a ft:NarrativeRole ; rdfs:label "dispatcher"@en ; rdfs:comment "Sends the hero on the task (Propp: dispatcher)."@en .
+[] a owl:AllDifferent ; owl:distinctMembers ( ft:Hero ft:Villain ft:Helper ft:Donor ft:Princess ft:FalseHero ft:Dispatcher ) .
+
+# Event types
+ft:MagicHelp        a ft:EventType ; rdfs:label "gets magic help"@en .
+ft:LosesShoe        a ft:EventType ; rdfs:label "loses a shoe"@en .
+ft:RecognitionByObject a ft:EventType ; rdfs:label "is recognised by an object"@en .
+ft:KindnessTest     a ft:EventType ; rdfs:label "passes a kindness test"@en .
+ft:ImitationFails   a ft:EventType ; rdfs:label "a greedy imitator copies the hero and fails"@en .
+ft:DefeatsMonster   a ft:EventType ; rdfs:label "defeats a monster"@en .
+ft:Trickery         a ft:EventType ; rdfs:label "wins by a trick"@en .
+ft:FalseBride       a ft:EventType ; rdfs:label "a false bride replaces the true bride"@en .
+ft:Transformation   a ft:EventType ; rdfs:label "is transformed"@en .
+ft:MagicSleep       a ft:EventType ; rdfs:label "falls into a magic (death-like) sleep"@en .
+ft:AsksWhoIsFairest a ft:EventType ; rdfs:label "asks who is the most beautiful"@en .
+ft:Poisoning        a ft:EventType ; rdfs:label "is poisoned"@en .
+ft:Swallowed        a ft:EventType ; rdfs:label "is swallowed by an animal"@en .
+ft:Imprisonment     a ft:EventType ; rdfs:label "is locked away"@en .
+ft:TabooBroken      a ft:EventType ; rdfs:label "breaks a rule (taboo)"@en .
+ft:Quest            a ft:EventType ; rdfs:label "goes on a quest"@en .
+ft:ChildSwap        a ft:EventType ; rdfs:label "the babies are swapped for animals"@en .
+ft:Marriage         a ft:EventType ; rdfs:label "marriage"@en .
+ft:Reward           a ft:EventType ; rdfs:label "reward"@en .
+ft:Punishment       a ft:EventType ; rdfs:label "punishment"@en .
+ft:Departure        a ft:EventType ; rdfs:label "leaves (goes away for ever)"@en .

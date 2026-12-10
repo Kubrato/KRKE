@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ontology – One Story, Four Cultures</title><style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:1100px;margin:0 auto;padding:0 20px 60px;color:#1d1d1f;line-height:1.55}
+nav{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid #ddd;margin-bottom:24px;align-items:baseline}
+nav b{margin-right:auto;font-size:1.1em} nav a{color:#555;text-decoration:none} nav a.on{color:#000;font-weight:600}
+h1{font-size:1.9em;margin-top:.4em} h2{margin-top:1.8em;border-bottom:1px solid #eee;padding-bottom:4px}
+table{border-collapse:collapse;margin:12px 0;font-size:.92em;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd;padding:5px 9px;text-align:left;vertical-align:top} th{background:#f5f5f7}
+pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:.85em;border-radius:6px} code{font-size:.9em}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.stat{border:1px solid #ddd;border-radius:8px;padding:10px 16px;min-width:110px}
+.stat b{display:block;font-size:1.6em}
+footer{margin-top:50px;color:#777;font-size:.85em}
+</style></head>
+<body><nav><b>One Story, Four Cultures</b><a href="index.html">Home</a><a href="ontology.html" class=on>Ontology</a><a href="queries.html">Queries</a><a href="method.html">Method</a></nav>
+<h1>Ontology</h1><p>Namespace <code>https://github.com/Kubrato/KRKE/ontology/folktales#</code> (prefix <code>ft:</code>). Download: <a href="https://github.com/Kubrato/KRKE/blob/main/ontology/folktales.ttl">folktales.ttl</a> · <a href="https://github.com/Kubrato/KRKE/blob/main/data/kg.ttl">kg.ttl</a>. Patterns: <a href="method.html#patterns-step-4-cq-problem-pattern">see Method</a>.</p><p>GitHub shows this as a picture. Boxes are classes; arrows are object properties.
+In brackets: the DUL class we align to.</p>
+<pre><code class="language-mermaid">classDiagram
+    direction LR
+    class TaleType[&quot;TaleType (dul:Description)&quot;] {
+      typeCode
+      numberOfVariants
+    }
+    class TaleIndex[&quot;TaleIndex: ATU / TTV / Ikeda&quot;]
+    class Tale[&quot;Tale (dul:InformationObject)&quot;] {
+      originalTitle
+      summary
+    }
+    class Country
+    class Record[&quot;Record (dul:InformationRealization)&quot;] {
+      positionInCollection
+    }
+    class Collection
+    class Agent[&quot;Agent: Person / Group&quot;] {
+      birthYear
+      deathYear
+    }
+    class TimeInterval {
+      startYear
+      endYear
+      dateLabel
+    }
+    class RealPlace
+    class Character[&quot;Character: Human / Animal / Plant / SupernaturalBeing / PersonifiedThing&quot;]
+    class NarrativeRole[&quot;NarrativeRole (Propp): Hero, Villain, Helper, Donor, Princess, FalseHero, Dispatcher&quot;]
+    class CharacterKind[&quot;CharacterKind (skos:Concept)&quot;]
+    class FolkFigure
+    class PlotEvent[&quot;PlotEvent (dul:Event)&quot;] {
+      result
+    }
+    class EventType
+    class StoryObject[&quot;StoryObject / MagicObject&quot;]
+    class StoryPlace
+
+    Tale --&gt; TaleType : isVersionOf
+    Tale ..&gt; TaleType : isRelatedTo (weak)
+    TaleType --&gt; TaleType : correspondsTo
+    TaleType --&gt; TaleIndex : inIndex
+    Tale --&gt; Country : fromCountry (functional)
+    Tale --&gt; Record : hasRecord
+    Record --&gt; Agent : collectedBy
+    Record --&gt; Collection : inCollection
+    Record --&gt; TimeInterval : hasTime
+    Record --&gt; RealPlace : recordedIn
+    RealPlace --&gt; RealPlace : isPartOf (transitive)
+    Country --|&gt; RealPlace
+    Tale --&gt; Character : hasCharacter
+    Character --&gt; NarrativeRole : playsRole
+    Character --&gt; CharacterKind : hasKind
+    Character --&gt; FolkFigure : portrays
+    Tale --&gt; PlotEvent : hasEvent / hasEnding
+    Tale --&gt; StoryObject : hasObject
+    PlotEvent --&gt; EventType : eventType
+    PlotEvent --&gt; Character : hasAgent / hasPatient
+    PlotEvent --&gt; StoryObject : usesObject
+    PlotEvent --&gt; StoryPlace : takesPlaceIn
+</code></pre>
+<h2 id="example-one-cinderella-version-in-the-graph">Example: one Cinderella version in the graph</h2>
+<pre><code class="language-mermaid">flowchart LR
+    KK[&quot;Kül kedisi&lt;br/&gt;(Tale)&quot;] -- isVersionOf --&gt; T60[&quot;TTV 60&quot;]
+    KK -- isVersionOf --&gt; A510[&quot;ATU 510A Cinderella&quot;]
+    T60 -- correspondsTo --&gt; A510
+    KK -- fromCountry --&gt; TR[&quot;Turkey&quot;]
+    KK -- hasRecord --&gt; R[&quot;Record: Tezel, İstanbul pp. 51–57&quot;]
+    R -- recordedIn --&gt; IST[&quot;İstanbul&quot;] -- isPartOf --&gt; TR
+    KK -- hasCharacter --&gt; COW[&quot;the cow&lt;br/&gt;(Animal, kind: cow)&quot;]
+    COW -- playsRole --&gt; H[&quot;Helper&quot;]
+    KK -- hasEvent --&gt; E[&quot;event: gets magic help&quot;]
+    E -- hasAgent --&gt; COW
+    E -- usesObject --&gt; CL[&quot;beautiful clothes&lt;br/&gt;(MagicObject)&quot;]
+    ASCH[&quot;Aschenputtel (DE)&quot;] -- isVersionOf --&gt; A510
+</code></pre><h2>One tale in Turtle</h2><pre><code>&lt;https://github.com/Kubrato/KRKE/data/tale/KulKedisi&gt; a ft:Tale ;
+    rdfs:label &quot;Ash-Cat&quot;@en ;
+    ft:fromCountry ft:Turkey ;
+    ft:hasCharacter &lt;https://github.com/Kubrato/KRKE/data/character/KulKedisi_cow&gt;,
+        &lt;https://github.com/Kubrato/KRKE/data/character/KulKedisi_heroine&gt;,
+        &lt;https://github.com/Kubrato/KRKE/data/character/KulKedisi_prince&gt;,
+        &lt;https://github.com/Kubrato/KRKE/data/character/KulKedisi_rooster&gt;,
+        &lt;https://github.com/Kubrato/KRKE/data/character/KulKedisi_stepmother&gt; ;
+    ft:hasEnding &lt;https://github.com/Kubrato/KRKE/data/event/KulKedisi_wed&gt; ;
+    ft:hasEvent &lt;https://github.com/Kubrato/KRKE/data/event/KulKedisi_help&gt;,
+        &lt;https://github.com/Kubrato/KRKE/data/event/KulKedisi_recog&gt;,
+        &lt;https://github.com/Kubrato/KRKE/data/event/KulKedisi_shoe&gt; ;
+    ft:hasObject &lt;https://github.com/Kubrato/KRKE/data/object/KulKedisi_clothes&gt;,
+        &lt;https://github.com/Kubrato/KRKE/data/object/KulKedisi_shoe&gt; ;
+    ft:hasRecord &lt;https://github.com/Kubrato/KRKE/data/record/KulKedisi_1&gt;,
+        &lt;https://github.com/Kubrato/KRKE/data/record/KulKedisi_2&gt; ;
+    ft:isVersionOf &lt;https://github.com/Kubrato/KRKE/data/type/ATU510A&gt;,
+        &lt;https://github.com/Kubrato/KRKE/data/type/TTV60&gt; ;
+    ft:note &quot;The catalogue (p. 69): despite the similarity to the European tale, direct influence through translated literature seems excluded.&quot;@en ;
+    ft:originalTitle &quot;Kül kedisi&quot; ;
+    ft:summary &quot;A stepmother treats her stepdaughter badly. A cow helps the girl (in some versions the cow&#x27;s buried bones). While the others are at a wedding, the girl gets beautiful clothes and goes too. She loses a shoe; the prince finds her at the stepmother&#x27;s house, often because a rooster tells him.&quot;@en .
+
+</code></pre><h2>Classes</h2><table><tr><th>term</th><th>subclass of</th><th>meaning</th></tr><tr><td><code>ft:Agent</code></td><td>Agent</td><td>A real person or group who collected, wrote or catalogued tales.</td></tr>
+<tr><td><code>ft:Animal</code></td><td>Character</td><td>A character that is an animal (cow, fox, sparrow, tanuki…). (CQ13)</td></tr>
+<tr><td><code>ft:Character</code></td><td>Agent</td><td>A figure inside one tale (the stepmother in Aschenputtel, the cow in Kül kedisi). Each character belongs to exactly one tale. The same folk figure in many tales (Keloğlan) is linked with ft:portrays. (CQ12–CQ15)</td></tr>
+<tr><td><code>ft:CharacterKind</code></td><td>Concept</td><td>What kind of being a character is: cat, fox, stepmother, oni, prince… Used to compare countries (&#x27;the helper is a cat in Italy but a fox in Turkey&#x27;). Linked to Wikidata with skos:exactMatch. (CQ14)</td></tr>
+<tr><td><code>ft:Collection</code></td><td>Collection</td><td>A book or archive group that contains records. Example: Kinder- und Hausmärchen, Pentamerone, Otogi-zōshi, Boratav archive collection &#x27;Ankara 17&#x27;. A collection is an individual, not a class (avoids an anti-pattern). (CQ07, CQ10)</td></tr>
+<tr><td><code>ft:Country</code></td><td>RealPlace, Country</td><td>One of our four countries of tradition. (CQ01–CQ04)</td></tr>
+<tr><td><code>ft:EventType</code></td><td>EventType</td><td>A kind of plot event that can be compared across tales: &#x27;loses a shoe&#x27;, &#x27;magic help&#x27;, &#x27;false bride replaces the true bride&#x27;, &#x27;marriage&#x27;… (CQ17, CQ19)</td></tr>
+<tr><td><code>ft:FolkFigure</code></td><td>SocialObject</td><td>A famous figure that lives in many tales of one culture: Keloğlan, Momotarō, Giufà, the Pied Piper. (CQ04)</td></tr>
+<tr><td><code>ft:Group</code></td><td>Agent</td><td>Several people who work together, e.g. the Brothers Grimm, or Eberhard &amp; Boratav.</td></tr>
+<tr><td><code>ft:Human</code></td><td>Character</td><td>Human character</td></tr>
+<tr><td><code>ft:MagicObject</code></td><td>StoryObject</td><td>An object with magic power or magic effect: the magic mallet, the magic mirror, the poisoned apple. (CQ16)</td></tr>
+<tr><td><code>ft:NarrativeRole</code></td><td>Role</td><td>A role in the plot, from Vladimir Propp&#x27;s Morphology of the Folktale (1928): hero, villain, helper, donor, princess, false hero, dispatcher. The same kind of being can play different roles in different tales. (CQ12–CQ14)</td></tr>
+<tr><td><code>ft:Person</code></td><td>Agent, Person, Person, Person</td><td>A real human: a collector, writer or folklorist (Jacob Grimm, Basile, Boratav…). (CQ07, N4)</td></tr>
+<tr><td><code>ft:PersonifiedThing</code></td><td>Character</td><td>A thing of nature that speaks or acts like a person: the Moon in Nar tanesi, the twelve Months in Li mise.</td></tr>
+<tr><td><code>ft:Place</code></td><td>Place</td><td>Any place: a real one (country, region, city) or a place inside a story (a palace, a well, the island of the oni).</td></tr>
+<tr><td><code>ft:Plant</code></td><td>Character</td><td>A plant that acts in the story, e.g. the magic date tree in La gatta Cenerentola.</td></tr>
+<tr><td><code>ft:PlotEvent</code></td><td>Event</td><td>Something that happens in one tale. It is an n-ary relation: who (agent) does what (event type) to whom (patient), with which object, where, and with which result. (CQ17, CQ18, CQ19)</td></tr>
+<tr><td><code>ft:RealPlace</code></td><td>Place, Place</td><td>A place in the real world where a tale was recorded. Linked with ft:isPartOf (city → region → country). (CQ10)</td></tr>
+<tr><td><code>ft:Record</code></td><td>InformationRealization</td><td>A concrete written form of a tale: a printed edition (Grimm 1812, KHM 21), a manuscript in an archive (Boratav archive &#x27;Afyon 1&#x27;, tale 14) or a catalogue entry. It has a collector, a collection, a date and a place. (CQ07–CQ10)</td></tr>
+<tr><td><code>ft:StoryObject</code></td><td>PhysicalObject</td><td>An object that is important in a tale (a shoe, a basket).</td></tr>
+<tr><td><code>ft:StoryPlace</code></td><td>Place</td><td>A place inside the story world, e.g. the palace, the well of Frau Holle, the hamam. (CQ18)</td></tr>
+<tr><td><code>ft:SupernaturalBeing</code></td><td>Character</td><td>A magic being: oni, peri, fairy, witch, dev, little people. (CQ15)</td></tr>
+<tr><td><code>ft:Tale</code></td><td>InformationObject, CreativeWork</td><td>One national version of a story, as an abstract text (not a printed book). Example: Aschenputtel (Germany), Kül kedisi (Turkey). A tale is NOT a subclass of its tale type: it is an individual linked with ft:isVersionOf. (CQ01–CQ04)</td></tr>
+<tr><td><code>ft:TaleIndex</code></td><td>Collection</td><td>A catalogue that gives numbers to tale types: the international ATU index, the Turkish TTV catalogue (Eberhard &amp; Boratav 1953), the Japanese index of Hiroko Ikeda (1971). (CQ05)</td></tr>
+<tr><td><code>ft:TaleType</code></td><td>Description</td><td>An abstract plot that many stories share, as defined in a tale index. Example: ATU 510A &#x27;Cinderella&#x27;, TTV 60 &#x27;Kül kedisi&#x27;, Ikeda 480D. A tale type is a description; each national tale &#x27;expresses&#x27; it. (CQ01, CQ02, CQ05)</td></tr>
+<tr><td><code>ft:TimeInterval</code></td><td>TimeInterval</td><td>A date that may be fuzzy: it has a start year and an end year. &#x27;1812&#x27; = 1812–1812; &#x27;2nd century AD&#x27; = 101–200; &#x27;Muromachi period&#x27; = 1336–1573. (CQ08, CQ09)</td></tr></table><h2>Object properties</h2><table><tr><th>term</th><th>domain → range</th><th>meaning</th></tr><tr><td><code>ft:appearsIn</code></td><td> →  (Functional)</td><td>Each character individual belongs to exactly one tale.</td></tr>
+<tr><td><code>ft:collectedBy</code></td><td>Record → Agent</td><td>Who wrote the tale down, wrote it, or catalogued it. (CQ07)</td></tr>
+<tr><td><code>ft:correspondsTo</code></td><td>TaleType → TaleType (Symmetric)</td><td>Two types from different indexes describe the same plot (TTV 60 ↔ ATU 510A). Source: the Aarne–TTV table of Eberhard &amp; Boratav, pp. 421–422, or our own match (see rdfs:comment of the type). (CQ05)</td></tr>
+<tr><td><code>ft:eventType</code></td><td>PlotEvent → EventType</td><td>event type</td></tr>
+<tr><td><code>ft:fromCountry</code></td><td>Tale → Country (Functional)</td><td>The country (culture) the tale belongs to. Functional: one tale version has only one country (negative CQ N1). (CQ01–CQ04)</td></tr>
+<tr><td><code>ft:hasAgent</code></td><td>PlotEvent → Character</td><td>Who does the action.</td></tr>
+<tr><td><code>ft:hasCharacter</code></td><td>Tale → Character</td><td>has character</td></tr>
+<tr><td><code>ft:hasEnding</code></td><td> → </td><td>An event that is part of the end of the tale (marriage, reward, punishment). (CQ19)</td></tr>
+<tr><td><code>ft:hasEvent</code></td><td>Tale → PlotEvent</td><td>has event</td></tr>
+<tr><td><code>ft:hasKind</code></td><td>Character → CharacterKind</td><td>What kind of being the character is. (CQ14)</td></tr>
+<tr><td><code>ft:hasMember</code></td><td>Group → Person</td><td>has member</td></tr>
+<tr><td><code>ft:hasObject</code></td><td>Tale → StoryObject</td><td>The object appears in the tale. (CQ16)</td></tr>
+<tr><td><code>ft:hasPatient</code></td><td>PlotEvent → Character</td><td>Who receives the action (or the reward / punishment).</td></tr>
+<tr><td><code>ft:hasRecord</code></td><td>Tale → Record (InverseFunctional)</td><td>has record</td></tr>
+<tr><td><code>ft:hasTime</code></td><td>Record → TimeInterval (Functional)</td><td>has time</td></tr>
+<tr><td><code>ft:hasVersion</code></td><td> → </td><td>has version</td></tr>
+<tr><td><code>ft:inCollection</code></td><td>Record → Collection</td><td>in collection</td></tr>
+<tr><td><code>ft:inIndex</code></td><td>TaleType → TaleIndex (Functional)</td><td>in index</td></tr>
+<tr><td><code>ft:isPartOf</code></td><td>RealPlace → RealPlace (Transitive)</td><td>Yazılıkaya is part of Afyonkarahisar Province, which is part of Turkey. Transitive. (CQ10)</td></tr>
+<tr><td><code>ft:isRecordOf</code></td><td> → </td><td>is record of</td></tr>
+<tr><td><code>ft:isRelatedTo</code></td><td>Tale → TaleType</td><td>Weak link (≈ in our tales list): the tale is similar to the type, but it is not a real version, or we are not sure. (CQ06)</td></tr>
+<tr><td><code>ft:isVersionOf</code></td><td>Tale → TaleType (Irreflexive)</td><td>Strong link: scholars (or the index) say this tale is a real version of the type. A tale can be a version of types in several indexes (ATU 510A and TTV 60). (CQ01, CQ05)</td></tr>
+<tr><td><code>ft:playsRole</code></td><td>Character → NarrativeRole</td><td>The Propp role the character has in its tale. A character can play more than one role (the giantess in TTV 89 is first a danger, then a helper). (CQ12)</td></tr>
+<tr><td><code>ft:portrays</code></td><td>Character → FolkFigure</td><td>The character in this tale is the famous folk figure X (Keloğlan, Momotarō…).</td></tr>
+<tr><td><code>ft:recordedIn</code></td><td>Record → RealPlace</td><td>Where the tale was heard and written down. (CQ10)</td></tr>
+<tr><td><code>ft:takesPlaceIn</code></td><td>PlotEvent → StoryPlace</td><td>takes place in</td></tr>
+<tr><td><code>ft:usesObject</code></td><td>PlotEvent → StoryObject</td><td>uses object</td></tr></table><h2>Data properties</h2><table><tr><th>term</th><th>domain → range</th><th>meaning</th></tr><tr><td><code>ft:birthYear</code></td><td>Person → integer (Functional)</td><td>Imported from Wikidata (P569). Used by negative CQ N4.</td></tr>
+<tr><td><code>ft:dateLabel</code></td><td>TimeInterval → string</td><td>The date as written in the source, e.g. &#x27;2nd century AD&#x27;.</td></tr>
+<tr><td><code>ft:deathYear</code></td><td>Person → integer (Functional)</td><td>death year</td></tr>
+<tr><td><code>ft:endYear</code></td><td>TimeInterval → integer (Functional)</td><td>end year</td></tr>
+<tr><td><code>ft:numberOfVariants</code></td><td>TaleType → integer</td><td>How many recorded versions a catalogue lists for this type (e.g. TTV 60: 22).</td></tr>
+<tr><td><code>ft:originalTitle</code></td><td>Tale → string</td><td>original title</td></tr>
+<tr><td><code>ft:positionInCollection</code></td><td>Record → string</td><td>Number or pages inside the collection: &#x27;KHM 21&#x27;, &#x27;day 1, tale 6&#x27;, &#x27;tale 14&#x27;, &#x27;pp. 67–69&#x27;.</td></tr>
+<tr><td><code>ft:result</code></td><td>PlotEvent → langString</td><td>What changes after the event, in a few words.</td></tr>
+<tr><td><code>ft:startYear</code></td><td>TimeInterval → integer (Functional)</td><td>start year</td></tr>
+<tr><td><code>ft:summary</code></td><td>Tale → langString</td><td>summary</td></tr>
+<tr><td><code>ft:typeCode</code></td><td>TaleType → string (Functional)</td><td>The number of the type inside its index, e.g. &#x27;510A&#x27;, &#x27;60&#x27;, &#x27;480D&#x27;.</td></tr></table>
+<footer>KRKE group project – Kübra, Johanna, Saya, Andrea · Knowledge Representation &amp; Extraction ·
+<a href="https://github.com/Kubrato/KRKE">source on GitHub</a></footer>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+document.querySelectorAll("pre code.language-mermaid").forEach(c => {
+  const d = document.createElement("div"); d.className = "mermaid"; d.textContent = c.textContent;
+  c.parentElement.replaceWith(d); });
+mermaid.initialize({startOnLoad:false}); await mermaid.run();
+</script></body></html>

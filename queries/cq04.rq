@@ -1,0 +1,20 @@
+# CQ04 – Which tales exist in only one of our countries (unique tales)?
+# A tale is unique if no tale from another country shares its type (strong or weak link).
+# expect: Momotarō | Keloğlan ile Hoca kızı | Die Bremer Stadtmusikanten | Giufà
+PREFIX ft: <https://github.com/Kubrato/KRKE/ontology/folktales#>
+PREFIX type: <https://github.com/Kubrato/KRKE/data/type/>
+PREFIX tale: <https://github.com/Kubrato/KRKE/data/tale/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?title ?country WHERE {
+  ?tale a ft:Tale ; ft:originalTitle ?title ; ft:fromCountry ?c .
+  ?c rdfs:label ?country .
+  FILTER NOT EXISTS {
+    ?tale (ft:isVersionOf|ft:isRelatedTo)/(ft:correspondsTo|^ft:correspondsTo)? ?ty .
+    ?other (ft:isVersionOf|ft:isRelatedTo)/(ft:correspondsTo|^ft:correspondsTo)? ?ty ;
+           ft:fromCountry ?c2 .
+    FILTER (?c2 != ?c)
+  }
+} ORDER BY ?country ?title

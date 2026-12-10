@@ -1,0 +1,14 @@
+# CQ15 – Which supernatural beings appear in our tales, and in which countries?
+# expect: oni (Japanese demon) | peri (Turkish/Persian fairy) | fairy | witch | dev (Turkish giant)
+PREFIX ft: <https://github.com/Kubrato/KRKE/ontology/folktales#>
+PREFIX type: <https://github.com/Kubrato/KRKE/data/type/>
+PREFIX tale: <https://github.com/Kubrato/KRKE/data/tale/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?kind (GROUP_CONCAT(DISTINCT ?country; separator=", ") AS ?countries)
+       (COUNT(DISTINCT ?c) AS ?characters) WHERE {
+  ?c a ft:SupernaturalBeing ; ft:hasKind/rdfs:label ?kind .
+  ?t ft:hasCharacter ?c ; ft:fromCountry/rdfs:label ?country .
+} GROUP BY ?kind ORDER BY DESC(?characters)

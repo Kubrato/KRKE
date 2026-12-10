@@ -21,12 +21,14 @@ Unique tales (only one country) will come later.
 | 4 | ATU 700 – Thumbling (Tom Thumb) | ✅ | ✅ | ✅ | ✅ TTV 288 *Däumling* |
 | 5 | ATU 408 – The Love for Three Oranges | ❓ | ✅ | ≈ | ✅ |
 | 6 | ATU 707 – The Three Golden Children | ✅ | ✅ | ❓ | ✅ |
-| 7 | ATU 1640 – The Brave Little Tailor | ✅ | ✅ (title ❓) | ✅ | ✅ |
-| 8 | ATU 425A – The Search for the Lost Husband (Cupid and Psyche) | ✅ | ✅ | ✅ | ✅ |
-| 9 | ATU 545B – Puss in Boots | ✅ | ✅ | ✅ | ✅ TTV 34 *Der Müller und der Fuchs* |
+| 7 | ATU 1640 – The Brave Little Tailor | ✅ | ✅ (title ❓) | ≈ (Ikkyū-san) | ✅ |
+| 8 | ATU 425A – The Search for the Lost Husband (Cupid and Psyche) | ✅ | ✅ | ≈ (Crane Wife) | ✅ |
+| 9 | ATU 545B – Puss in Boots | ✅ | ✅ | ≈ (Bunbuku Chagama) | ✅ TTV 34 *Der Müller und der Fuchs* |
 | 10 | ATU 310 – Rapunzel (The Maiden in the Tower) | ✅ | ✅ | ❌ | ✅ *Gülümser* (1 version, appendix C 12) |
-| 11 | ATU 410 – Sleeping Beauty | ✅ | ✅ | ✅ | ❌ not in catalogue table |
+| 11 | ATU 410 – Sleeping Beauty | ✅ | ✅ | ❌ (Urashima Tarō moved to unique tales) | ❌ not in catalogue table |
 | 12 | ATU 709 – Snow White | ✅ | ✅ | ❌ | ✅ TTV 167 *Nar tanesi* |
+
+**Update (Step 6, 2026-12-10):** rows 7, 8, 9 and 11 for Japan were changed. *Ikkyū-san*, *Tsuru no Ongaeshi* and *Bunbuku Chagama* share only one idea with the type, so in the graph they are **related (≈)**, not versions. *Urashima Tarō* has no curse and no magic sleep, so it is now a **unique** Japanese tale. Saya, please check. Result: **4 types are in all 4 countries**: 510A, 480, 503, 700.
 
 **What we learned:**
 
@@ -210,3 +212,23 @@ A jealous stepmother (or mother) wants to kill the beautiful girl. The girl hide
 
 - *Keloğlan und die Hocatochter* / Keloğlan and the Hoca's Daughter (appendix C 13, pp. 418–419): Keloğlan wants to marry the hoca's daughter; a lion takes his place, and on the way they see strange signs (a nightingale, a cypress, a dog, three pots) that are explained as signs of the end of the world.
 - *Ayı kulak* / Bear's Ear (appendix C 3, p. 414): a half-bear, half-human son frightens the authorities in Bodrum and even the devils.
+
+---
+
+## Unique tales (only one of our countries)
+
+These are in the graph (`data/raw/tales.yaml`). CQ04 finds them automatically.
+
+| Country | Tale | Source | Wikidata |
+|---|---|---|---|
+| 🇩🇪 | *Die Bremer Stadtmusikanten* / Town Musicians of Bremen (ATU 130) | Grimm, KHM 27, 1819 | [Q112015](https://www.wikidata.org/wiki/Q112015) |
+| 🇩🇪 | *Die Kinder zu Hameln* / The Pied Piper of Hamelin (legend) | Grimm, *Deutsche Sagen*, 1816 | figure: [Q106880435](https://www.wikidata.org/wiki/Q106880435) |
+| 🇮🇹 | *Giufà* tales (Sicilian trickster) | Pitrè, *Fiabe, novelle e racconti popolari siciliani*, 1875 | figure ≈ [Q1262145](https://www.wikidata.org/wiki/Q1262145) |
+| 🇮🇹 | *Colapesce* / Nicholas the Fish (Sicilian legend) | Pitrè (date to check) | [Q3829831](https://www.wikidata.org/wiki/Q3829831) |
+| 🇯🇵 | *Momotarō* / Peach Boy | Edo period printed versions | figure: [Q877820](https://www.wikidata.org/wiki/Q877820) |
+| 🇯🇵 | *Taketori Monogatari* / The Tale of the Bamboo Cutter (Kaguya-hime) | late 9th – early 10th c. | [Q923593](https://www.wikidata.org/wiki/Q923593) |
+| 🇯🇵 | *Urashima Tarō* | 8th c. written records | [Q55617997](https://www.wikidata.org/wiki/Q55617997) |
+| 🇹🇷 | *Keloğlan und die Hocatochter* / Keloğlan and the Hoca's Daughter | Eberhard & Boratav, appendix C 13 | figure: [Q721568](https://www.wikidata.org/wiki/Q721568) |
+| 🇹🇷 | *Ayı kulak* / Bear's Ear | Eberhard & Boratav, appendix C 3 | – |
+
+⚠️ "Unique" means: no tale of the same type from another of **our** countries is in the graph. Bremen Town Musicians (ATU 130) exists in other countries of the world too.

@@ -1,0 +1,14 @@
+# CQ05 – Which number does tale X have in each tale index (ATU, TTV, Ikeda)?
+# Example: X = Kül kedisi
+# expect: 510A | 60
+PREFIX ft: <https://github.com/Kubrato/KRKE/ontology/folktales#>
+PREFIX type: <https://github.com/Kubrato/KRKE/data/type/>
+PREFIX tale: <https://github.com/Kubrato/KRKE/data/tale/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?index ?code ?typeName WHERE {
+  tale:KulKedisi ft:isVersionOf ?t .
+  ?t ft:inIndex/rdfs:label ?index ; ft:typeCode ?code ; rdfs:label ?typeName .
+} ORDER BY ?index

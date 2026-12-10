@@ -1,0 +1,16 @@
+# CQ09 – Which tales were written down before year X?
+# Example: X = 1800. We compare with the END year, so "Muromachi period (1336–1573)" counts.
+# expect: La gatta Cenerentola | Le tre cetre | Costantino Fortunato | Amor e Psiche | Issun-bōshi | 鉢かづき
+PREFIX ft: <https://github.com/Kubrato/KRKE/ontology/folktales#>
+PREFIX type: <https://github.com/Kubrato/KRKE/data/type/>
+PREFIX tale: <https://github.com/Kubrato/KRKE/data/tale/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?title ?country ?date WHERE {
+  ?tale ft:originalTitle ?title ; ft:fromCountry/rdfs:label ?country ;
+        ft:hasRecord/ft:hasTime ?time .
+  ?time ft:endYear ?end ; ft:dateLabel ?date .
+  FILTER (?end < 1800)
+} ORDER BY ?country ?title

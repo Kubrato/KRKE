@@ -1,0 +1,1237 @@
+# Our curated data (Step 6). scripts/build_kg.py turns this file into data/kg.ttl.
+#
+# Sources: docs/tales-list.md, docs/turkish-sources.md (Eberhard & Boratav 1953),
+# Wikipedia/Wikidata pages linked there. Characters, roles and events were taken
+# by hand from the summaries, following our patterns (docs/patterns.md).
+#
+# How to add a tale: copy one block under "tales:", change the values, run
+#   .venv/bin/python scripts/build_kg.py
+#
+# Rules:
+#  - ids: letters, digits and _ only (they become URIs)
+#  - wikidata: a Q-id. wikidata_general: true means the Wikidata item is about the
+#    whole story family, not this exact version (we then use rdfs:seeAlso, not owl:sameAs)
+#  - years: start/end. Unknown → leave out. "before 1953" → end: 1953 only.
+
+types:
+  # --- ATU (international) ---
+  - {id: ATU310,  index: ATU, code: "310",  label: "The Maiden in the Tower (Rapunzel)"}
+  - {id: ATU408,  index: ATU, code: "408",  label: "The Love for Three Oranges"}
+  - {id: ATU410,  index: ATU, code: "410",  label: "Sleeping Beauty"}
+  - {id: ATU425A, index: ATU, code: "425A", label: "The Search for the Lost Husband (Cupid and Psyche)"}
+  - {id: ATU480,  index: ATU, code: "480",  label: "The Kind and the Unkind Girls"}
+  - {id: ATU503,  index: ATU, code: "503",  label: "The Gifts of the Little People"}
+  - {id: ATU510A, index: ATU, code: "510A", label: "Cinderella"}
+  - {id: ATU510B, index: ATU, code: "510B", label: "Peau d'Asne (Donkeyskin)"}
+  - {id: ATU545B, index: ATU, code: "545B", label: "Puss in Boots"}
+  - {id: ATU700,  index: ATU, code: "700",  label: "Thumbling (Tom Thumb)"}
+  - {id: ATU707,  index: ATU, code: "707",  label: "The Three Golden Children"}
+  - {id: ATU709,  index: ATU, code: "709",  label: "Snow White"}
+  - {id: ATU1640, index: ATU, code: "1640", label: "The Brave Tailor"}
+  - {id: ATU130,  index: ATU, code: "130",  label: "The Animals in Night Quarters (Bremen Town Musicians)"}
+  # --- TTV (Turkish catalogue, Eberhard & Boratav 1953) ---
+  - {id: TTV34,  index: TTV, code: "34",  label: "Der Müller und der Fuchs (The Miller and the Fox)", corresponds: [ATU545B], variants: 15}
+  - {id: TTV59,  index: TTV, code: "59",  label: "Das Katzenhaus (The Cats' House)", corresponds: [ATU480], variants: 31,
+     note: "Our own match. The catalogue table (pp. 421–422) has no match for Aarne 480."}
+  - {id: TTV60,  index: TTV, code: "60",  label: "Aschenbrödel / Kül kedisi (Ash-Cat)", corresponds: [ATU510A], variants: 22,
+     note: "The catalogue table matches Aarne 510 (old system, before 510A/510B were split)."}
+  - {id: TTV89,  index: TTV, code: "89",  label: "Die drei Zitronen-Mädchen (The Three Citron Maidens)", corresponds: [ATU408], variants: 45}
+  - {id: TTV98,  index: TTV, code: "98",  label: "Der Pferdemann (The Horse-Man)", corresponds: [ATU425A], variants: 21}
+  - {id: TTV118, index: TTV, code: "118", label: "Die Buckligen (The Hunchbacks)", corresponds: [ATU503], variants: 3}
+  - {id: TTV167, index: TTV, code: "167", label: "Nar tanesi (Pomegranate Seed)", corresponds: [ATU709], variants: 15}
+  - {id: TTV189, index: TTV, code: "189", label: "Tülüce (The Hairy One)", corresponds: [ATU510B], variants: 21,
+     note: "Match to ATU 510B comes from later scholars (Wikipedia), not from the catalogue table."}
+  - {id: TTV239, index: TTV, code: "239", label: "Die Schöne (The Beauty)", corresponds: [ATU707], variants: 41}
+  - {id: TTV288, index: TTV, code: "288", label: "Däumling (Thumbling)", corresponds: [ATU700], variants: 11}
+  # --- Ikeda (Japanese index, 1971) ---
+  - {id: Ikeda408B, index: Ikeda, code: "408B", label: "Uriko-hime (The Melon Princess)",
+     note: "Japanese scholars see a link to ATU 408; we treat it as related only."}
+  - {id: Ikeda480D, index: Ikeda, code: "480D", label: "The Tongue-Cut Sparrow", corresponds: [ATU480]}
+  - {id: Ikeda510C, index: Ikeda, code: "510C", label: "The Bowl-Wearing Princess"}
+
+places:
+  - {id: Istanbul,     label: "İstanbul",               partOf: Turkey, wikidata: Q406}
+  - {id: Ankara,       label: "Ankara",                 partOf: Turkey, wikidata: Q3640}
+  - {id: Konya,        label: "Konya",                  partOf: Turkey, wikidata: Q79857}
+  - {id: Kastamonu,    label: "Kastamonu",              partOf: Turkey, wikidata: Q155915}
+  - {id: AfyonProvince, label: "Afyonkarahisar Province", partOf: Turkey, wikidata: Q45220}
+  - {id: Yazilikaya,   label: "Yazılıkaya (Afyon)",     partOf: AfyonProvince}
+  - {id: DenizliProvince, label: "Denizli Province",    partOf: Turkey, wikidata: Q82096}
+  - {id: Cal,          label: "Çal",                    partOf: DenizliProvince}
+  - {id: MahmutGazi,   label: "Mahmut-Gazi (village)",  partOf: Cal}
+  - {id: Adakale,      label: "Adakale",                partOf: Turkey}
+  - {id: Naples,       label: "Naples",                 partOf: Italy, wikidata: Q2634}
+  - {id: Rome,         label: "Rome",                   partOf: Italy, wikidata: Q220}
+  - {id: Sicily,       label: "Sicily",                 partOf: Italy, wikidata: Q1460}
+  - {id: Tuscany,      label: "Tuscany",                partOf: Italy, wikidata: Q1273}
+  - {id: Abruzzo,      label: "Abruzzo",                partOf: Italy, wikidata: Q1284}
+  - {id: Hamelin,      label: "Hamelin",                partOf: Germany, wikidata: Q4062}
+  - {id: Bremen,       label: "Bremen",                 partOf: Germany, wikidata: Q24879}
+  - {id: OkayamaPref,  label: "Okayama Prefecture",     partOf: Japan, wikidata: Q132936}
+
+agents:
+  - {id: BrothersGrimm, label: "Brothers Grimm", group: true, members: [JacobGrimm, WilhelmGrimm], wikidata: Q2793}
+  - {id: JacobGrimm,   label: "Jacob Grimm",   wikidata: Q6701}
+  - {id: WilhelmGrimm, label: "Wilhelm Grimm", wikidata: Q6714}
+  - {id: Basile,       label: "Giambattista Basile", wikidata: Q555291}
+  - {id: Straparola,   label: "Giovanni Francesco Straparola", wikidata: Q387199}
+  - {id: Apuleius,     label: "Apuleius", wikidata: Q170512}
+  - {id: Crane,        label: "Thomas Frederick Crane", wikidata: Q3525127}
+  - {id: Busk,         label: "Rachel Harriette Busk"}
+  - {id: DeNino,       label: "Antonio De Nino", wikidata: Q3619507}
+  - {id: Calvino,      label: "Italo Calvino"}
+  - {id: Pitre,        label: "Giuseppe Pitrè", wikidata: Q978237}
+  - {id: Lang,         label: "Andrew Lang"}
+  - {id: Kunos,        label: "Ignác Kúnos", wikidata: Q1126354}
+  - {id: Eberhard,     label: "Wolfram Eberhard", wikidata: Q107506}
+  - {id: Boratav,      label: "Pertev Naili Boratav", wikidata: Q3376159}
+  - {id: EberhardBoratav, label: "Eberhard & Boratav", group: true, members: [Eberhard, Boratav]}
+  - {id: Guney,        label: "Eflatun Cem Güney", wikidata: Q6082868}
+  - {id: Tezel,        label: "N. Tezel"}
+  - {id: Gorkey,       label: "Muazzez Görkey"}
+  - {id: Tugrul,       label: "Mehmet Tuğrul"}
+  - {id: Mahir,        label: "V. Mahir"}
+  - {id: Yanagita,     label: "Kunio Yanagita", wikidata: Q971687}
+  - {id: AnonymousJP,  label: "Anonymous (Japanese oral / written tradition)", group: true}
+
+collections:
+  - {id: KHM,         label: "Kinder- und Hausmärchen (Grimm)", wikidata: Q163027}
+  - {id: DeutscheSagen, label: "Deutsche Sagen (Grimm)", wikidata: Q5266294}
+  - {id: Pentamerone, label: "Lo cunto de li cunti / Pentamerone (Basile)", wikidata: Q1473417}
+  - {id: PiacevoliNotti, label: "Le piacevoli notti (Straparola)", wikidata: Q2527400}
+  - {id: Metamorphoses, label: "Metamorphoses / The Golden Ass (Apuleius)"}
+  - {id: ItalianPopularTales, label: "Italian Popular Tales (Crane, 1885)"}
+  - {id: FolkLoreOfRome, label: "The Folk-Lore of Rome (Busk, 1874)"}
+  - {id: FiabeItaliane, label: "Fiabe italiane (Calvino, 1956)"}
+  - {id: PitreFiabe, label: "Fiabe, novelle e racconti popolari siciliani (Pitrè, 1875)"}
+  - {id: GreyFairyBook, label: "The Grey Fairy Book (Lang, 1900)"}
+  - {id: TTVCatalogue, label: "Typen türkischer Volksmärchen (Eberhard & Boratav, 1953)"}
+  - {id: KunosOszman, label: "Oszmán-török népköltési gyűjtemény (Kúnos, 1887)"}
+  - {id: KunosTorok, label: "Török népmesék (Kúnos, 1899)"}
+  - {id: KunosFortyFour, label: "Forty-four Turkish Fairy Tales (Kúnos, 1913)"}
+  - {id: TezelIstanbul, label: "N. Tezel, İstanbul (printed tale collection)"}
+  - {id: Ankara17, label: "Boratav archive, collection 'Ankara 17'"}
+  - {id: Ankara1325, label: "Boratav archive, collection 'Ankara 1325'"}
+  - {id: Afyon1, label: "Boratav archive, collection 'Afyon 1'"}
+  - {id: UjiShui, label: "Uji Shūi Monogatari", wikidata: Q2446713}
+  - {id: Otogizoshi, label: "Otogi-zōshi (medieval Japanese story collection)", wikidata: Q82440}
+  - {id: YanagitaGuide, label: "The Yanagita Kunio Guide to the Japanese Folk Tale"}
+
+kinds:
+  - {id: stepmother, label: "stepmother", closeMatch: Q19822352}
+  - {id: stepsister, label: "stepsister"}
+  - {id: girl, label: "girl / young woman"}
+  - {id: boy, label: "boy / young man"}
+  - {id: old_man, label: "old man"}
+  - {id: old_woman, label: "old woman"}
+  - {id: prince, label: "prince"}
+  - {id: princess, label: "princess"}
+  - {id: king, label: "king / padishah"}
+  - {id: hunchback, label: "hunchback"}
+  - {id: servant, label: "servant / slave"}
+  - {id: robber, label: "robber"}
+  - {id: poor_man, label: "poor man"}
+  - {id: cat, label: "cat", exactMatch: Q146}
+  - {id: fox, label: "fox", exactMatch: Q8332}
+  - {id: cow, label: "cow", exactMatch: Q830}
+  - {id: dog, label: "dog", exactMatch: Q144}
+  - {id: bird, label: "bird"}
+  - {id: sparrow, label: "sparrow"}
+  - {id: crane_bird, label: "crane"}
+  - {id: tanuki, label: "tanuki (raccoon dog)", exactMatch: Q133189}
+  - {id: wolf, label: "wolf"}
+  - {id: monkey, label: "monkey"}
+  - {id: pheasant, label: "pheasant"}
+  - {id: turtle, label: "turtle"}
+  - {id: horse, label: "horse"}
+  - {id: rat, label: "rat"}
+  - {id: bear, label: "bear"}
+  - {id: donkey, label: "donkey"}
+  - {id: goat, label: "goat"}
+  - {id: tree, label: "magic tree"}
+  - {id: oni, label: "oni (Japanese demon)"}
+  - {id: peri, label: "peri (Turkish/Persian fairy)"}
+  - {id: fairy, label: "fairy", exactMatch: Q8028}
+  - {id: witch, label: "witch", exactMatch: Q1616828}
+  - {id: ogress, label: "ogress / giantess"}
+  - {id: dev, label: "dev (Turkish giant)"}
+  - {id: little_people, label: "little people / dwarfs"}
+  - {id: amanojaku, label: "amanojaku (Japanese demon)"}
+  - {id: moon, label: "the Moon"}
+  - {id: month, label: "a personified month"}
+  - {id: supernatural_woman, label: "otherworldly woman"}
+
+figures:
+  - {id: Keloglan, label: "Keloğlan", wikidata: Q721568}
+  - {id: Momotaro, label: "Momotarō", wikidata: Q877820}
+  - {id: KaguyaHime, label: "Kaguya-hime", wikidata: Q55209002}
+  - {id: UrashimaTaro, label: "Urashima Tarō", wikidata: Q1053441}
+  - {id: PiedPiper, label: "The Pied Piper of Hamelin", wikidata: Q106880435}
+  - {id: Giufa, label: "Giufà", closeMatch: Q1262145}
+
+tales:
+
+  # ==================== 1. ATU 510A – Cinderella ====================
+  - id: Aschenputtel
+    title: "Aschenputtel"
+    english: "Cinderella"
+    country: Germany
+    versionOf: [ATU510A]
+    wikidata: Q11841
+    wikidata_general: true
+    summary: "Birds and a tree on her mother's grave give her dresses; the prince finds her with a golden shoe."
+    records:
+      - {collector: BrothersGrimm, collection: KHM, position: "KHM 21", start: 1812, end: 1812, date: "1812"}
+    characters:
+      - {id: heroine, name: "Aschenputtel", class: Human, kind: girl, roles: [Hero]}
+      - {id: stepmother, name: "the stepmother", class: Human, kind: stepmother, roles: [Villain]}
+      - {id: stepsisters, name: "the two stepsisters", class: Human, kind: stepsister, roles: [FalseHero]}
+      - {id: birds, name: "the white birds", class: Animal, kind: bird, roles: [Helper]}
+      - {id: tree, name: "the hazel tree on the mother's grave", class: Plant, kind: tree, roles: [Helper, Donor]}
+      - {id: prince, name: "the prince", class: Human, kind: prince, roles: [Princess]}
+    objects:
+      - {id: dress, label: "golden and silver dresses", magic: true}
+      - {id: shoe, label: "golden shoe", magic: false}
+    places:
+      - {id: grave, label: "the mother's grave"}
+    events:
+      - {id: help, type: MagicHelp, agent: [tree, birds], patient: [heroine], object: [dress], place: grave, result: "she can go to the festival"}
+      - {id: shoe, type: LosesShoe, agent: [heroine], object: [shoe], result: "the prince keeps the golden shoe"}
+      - {id: recog, type: RecognitionByObject, agent: [prince], patient: [heroine], object: [shoe], result: "the shoe fits only her"}
+      - {id: wed, type: Marriage, agent: [prince], patient: [heroine], ending: true}
+      - {id: pun, type: Punishment, agent: [birds], patient: [stepsisters], ending: true, result: "the birds peck out the stepsisters' eyes"}
+
+  - id: GattaCenerentola
+    title: "La gatta Cenerentola"
+    english: "The Cinderella Cat"
+    country: Italy
+    versionOf: [ATU510A]
+    wikidata: Q3822509
+    summary: "Zezolla is mistreated by her stepmother and stepsisters; a magic date tree gives her fine clothes; the king finds her with a lost slipper. One of the oldest written European Cinderellas."
+    records:
+      - {collector: Basile, collection: Pentamerone, position: "day 1, tale 6", start: 1634, end: 1634, date: "1634", place: Naples}
+    characters:
+      - {id: heroine, name: "Zezolla", class: Human, kind: girl, roles: [Hero]}
+      - {id: stepmother, name: "the stepmother", class: Human, kind: stepmother, roles: [Villain]}
+      - {id: stepsisters, name: "the six stepsisters", class: Human, kind: stepsister, roles: [FalseHero]}
+      - {id: tree, name: "the magic date tree", class: Plant, kind: tree, roles: [Helper, Donor]}
+      - {id: king, name: "the king", class: Human, kind: king, roles: [Princess]}
+    objects:
+      - {id: clothes, label: "fine clothes from the date tree", magic: true}
+      - {id: slipper, label: "slipper (pianella)", magic: false}
+    events:
+      - {id: help, type: MagicHelp, agent: [tree], patient: [heroine], object: [clothes], result: "she can go to the feast"}
+      - {id: shoe, type: LosesShoe, agent: [heroine], object: [slipper]}
+      - {id: recog, type: RecognitionByObject, agent: [king], patient: [heroine], object: [slipper], result: "the slipper jumps onto her foot"}
+      - {id: wed, type: Marriage, agent: [king], patient: [heroine], ending: true}
+
+  - id: KomebukuAwabuku
+    title: "米福粟福 (Komebuku Awabuku)"
+    english: "Komebuku and Awabuku"
+    country: Japan
+    versionOf: [ATU510A]
+    summary: "Two sisters: the stepdaughter is mistreated. Her dead mother comes back as a white bird and gives her a silk dress, a flute and a new sack."
+    note: "Ikeda number still unknown."
+    records:
+      - {collector: AnonymousJP, collection: YanagitaGuide, start: 1901, end: 2000, date: "recorded in the 20th century (Iwate, Akita, Ibaraki)"}
+    characters:
+      - {id: heroine, name: "Komebuku", class: Human, kind: girl, roles: [Hero]}
+      - {id: stepmother, name: "the stepmother", class: Human, kind: stepmother, roles: [Villain]}
+      - {id: sister, name: "Awabuku", class: Human, kind: stepsister, roles: [FalseHero]}
+      - {id: bird, name: "the white bird (her dead mother)", class: Animal, kind: bird, roles: [Helper, Donor]}
+    objects:
+      - {id: dress, label: "silk dress", magic: true}
+      - {id: flute, label: "flute", magic: true}
+      - {id: sack, label: "new sack", magic: true}
+    events:
+      - {id: help, type: MagicHelp, agent: [bird], patient: [heroine], object: [dress, flute, sack]}
+
+  - id: Hachikazuki
+    title: "鉢かづき (Hachikazuki)"
+    english: "The Bowl-Wearing Princess"
+    country: Japan
+    versionOf: [Ikeda510C]
+    relatedTo: [ATU510A]
+    wikidata: Q11649831
+    summary: "A noble girl must wear a bowl on her head, works as a servant, and marries a prince."
+    records:
+      - {collector: AnonymousJP, collection: Otogizoshi, start: 1336, end: 1573, date: "Muromachi period"}
+    characters:
+      - {id: heroine, name: "Hachikazuki", class: Human, kind: girl, roles: [Hero]}
+      - {id: prince, name: "the young lord", class: Human, kind: prince, roles: [Princess]}
+    objects:
+      - {id: bowl, label: "bowl on her head", magic: true}
+    events:
+      - {id: wed, type: Marriage, agent: [prince], patient: [heroine], ending: true}
+
+  - id: KulKedisi
+    title: "Kül kedisi"
+    english: "Ash-Cat"
+    country: Turkey
+    versionOf: [TTV60, ATU510A]
+    summary: "A stepmother treats her stepdaughter badly. A cow helps the girl (in some versions the cow's buried bones). While the others are at a wedding, the girl gets beautiful clothes and goes too. She loses a shoe; the prince finds her at the stepmother's house, often because a rooster tells him."
+    note: "The catalogue (p. 69): despite the similarity to the European tale, direct influence through translated literature seems excluded."
+    records:
+      - {collector: Tezel, collection: TezelIstanbul, position: "pp. 51–57", end: 1953, date: "before 1953", place: Istanbul}
+      - {collector: EberhardBoratav, collection: TTVCatalogue, position: "TTV 60, pp. 67–69", start: 1953, end: 1953, date: "1953"}
+    characters:
+      - {id: heroine, name: "the stepdaughter", class: Human, kind: girl, roles: [Hero]}
+      - {id: stepmother, name: "the stepmother", class: Human, kind: stepmother, roles: [Villain]}
+      - {id: cow, name: "the cow", class: Animal, kind: cow, roles: [Helper, Donor]}
+      - {id: rooster, name: "the rooster", class: Animal, kind: bird, roles: [Helper]}
+      - {id: prince, name: "the prince", class: Human, kind: prince, roles: [Princess]}
+    objects:
+      - {id: clothes, label: "beautiful clothes from the cow", magic: true}
+      - {id: shoe, label: "shoe", magic: false}
+    events:
+      - {id: help, type: MagicHelp, agent: [cow], patient: [heroine], object: [clothes], result: "she can go to the wedding"}
+      - {id: shoe, type: LosesShoe, agent: [heroine], object: [shoe]}
+      - {id: recog, type: RecognitionByObject, agent: [prince], patient: [heroine], object: [shoe], result: "the rooster shows where she is hidden"}
+      - {id: wed, type: Marriage, agent: [prince], patient: [heroine], ending: true}
+
+  - id: Tuluce
+    title: "Tülüce"
+    english: "The Hairy One"
+    country: Turkey
+    versionOf: [TTV189, ATU510B]
+    relatedTo: [ATU510A]
+    summary: "A widower wants to marry the woman who fits his dead wife's ring; only his daughter fits. She runs away in an animal skin and becomes a servant at a prince's palace. The prince finds his ring in her soup and marries her."
+    records:
+      - {collector: EberhardBoratav, collection: TTVCatalogue, position: "TTV 189, pp. 218–220", start: 1953, end: 1953, date: "1953"}
+    characters:
+      - {id: heroine, name: "Tülüce", class: Human, kind: girl, roles: [Hero]}
+      - {id: father, name: "the father", class: Human, kind: old_man, roles: [Villain]}
+      - {id: prince, name: "the prince", class: Human, kind: prince, roles: [Princess]}
+    objects:
+      - {id: ring, label: "ring in the soup", magic: false}
+    events:
+      - {id: recog, type: RecognitionByObject, agent: [prince], patient: [heroine], object: [ring]}
+      - {id: wed, type: Marriage, agent: [prince], patient: [heroine], ending: true}
+
+  # ==================== 2. ATU 480 – Kind and Unkind Girls ====================
+  - id: FrauHolle
+    title: "Frau Holle"
+    english: "Mother Hulda"
+    country: Germany
+    versionOf: [ATU480]
+    wikidata: Q11853
+    summary: "A hard-working girl falls into a well, serves Frau Holle well and comes home covered in gold; her lazy stepsister comes home covered in pitch."
+    records:
+      - {collector: BrothersGrimm, collection: KHM, position: "KHM 24", start: 1812, end: 1812, date: "1812"}
+    characters:
+      - {id: heroine, name: "the hard-working girl", class: Human, kind: girl, roles: [Hero]}
+      - {id: holle, name: "Frau Holle", class: SupernaturalBeing, kind: supernatural_woman, roles: [Donor]}
+      - {id: sister, name: "the lazy stepsister", class: Human, kind: stepsister, roles: [FalseHero]}
+      - {id: stepmother, name: "the stepmother", class: Human, kind: stepmother, roles: [Villain]}
+    objects:
+      - {id: gold, label: "rain of gold", magic: true}
+      - {id: pitch, label: "rain of pitch", magic: true}
+    places:
+      - {id: well, label: "the well (way to Frau Holle's world)"}
+    events:
+      - {id: test, type: KindnessTest, agent: [heroine], patient: [holle], place: well, result: "she shakes the bed well and helps everyone"}
+      - {id: copy, type: ImitationFails, agent: [sister], patient: [holle], place: well}
+      - {id: rew, type: Reward, agent: [holle], patient: [heroine], object: [gold], ending: true, result: "covered in gold"}
+      - {id: pun, type: Punishment, agent: [holle], patient: [sister], object: [pitch], ending: true, result: "covered in pitch for life"}
+
+  - id: LiMise
+    title: "Li mise"
+    english: "The Months"
+    country: Italy
+    versionOf: [ATU480]
+    wikidata: Q7752121
+    summary: "A poor brother speaks kindly of the twelve months and is rewarded; his rich, greedy brother insults them and is punished."
+    records:
+      - {collector: Basile, collection: Pentamerone, position: "day 5, tale 2", start: 1634, end: 1636, date: "1634–36", place: Naples}
+    characters:
+      - {id: poor, name: "Cianne, the poor brother", class: Human, kind: poor_man, roles: [Hero]}
+      - {id: rich, name: "Lise, the rich brother", class: Human, kind: boy, roles: [FalseHero]}
+      - {id: months, name: "the twelve months", class: PersonifiedThing, kind: month, roles: [Donor]}
+    events:
+      - {id: test, type: KindnessTest, agent: [poor], patient: [months]}
+      - {id: copy, type: ImitationFails, agent: [rich], patient: [months]}
+      - {id: rew, type: Reward, agent: [months], patient: [poor], ending: true}
+      - {id: pun, type: Punishment, agent: [months], patient: [rich], ending: true}
+
+  - id: TheBucket
+    title: "The Bucket"
+    english: "The Bucket"
+    country: Italy
+    versionOf: [ATU480]
+    summary: "Oral Italian version of the kind and unkind girls."
+    note: "Italian title still unknown."
+    records:
+      - {collector: Crane, collection: ItalianPopularTales, position: "no. 26", start: 1885, end: 1885, date: "1885"}
+
+  - id: ShitakiriSuzume
+    title: "舌切り雀 (Shita-kiri Suzume)"
+    english: "The Tongue-Cut Sparrow"
+    country: Japan
+    versionOf: [ATU480, Ikeda480D]
+    wikidata: Q1318249
+    summary: "A kind old man helps a sparrow and gets a small basket of treasure; his greedy wife takes the big basket and finds monsters inside."
+    records:
+      - {collector: AnonymousJP, collection: YanagitaGuide}
+    characters:
+      - {id: oldman, name: "the kind old man", class: Human, kind: old_man, roles: [Hero]}
+      - {id: wife, name: "the greedy old wife", class: Human, kind: old_woman, roles: [Villain, FalseHero]}
+      - {id: sparrow, name: "the sparrow", class: Animal, kind: sparrow, roles: [Donor]}
+      - {id: monsters, name: "the monsters in the basket", class: SupernaturalBeing, kind: oni, roles: [Villain]}
+    objects:
+      - {id: small_basket, label: "small basket full of treasure", magic: true}
+      - {id: big_basket, label: "big basket full of monsters", magic: true}
+    events:
+      - {id: test, type: KindnessTest, agent: [oldman], patient: [sparrow]}
+      - {id: copy, type: ImitationFails, agent: [wife], patient: [sparrow]}
+      - {id: rew, type: Reward, agent: [sparrow], patient: [oldman], object: [small_basket], ending: true, result: "treasure"}
+      - {id: pun, type: Punishment, agent: [monsters], patient: [wife], object: [big_basket], ending: true, result: "monsters come out of the basket"}
+
+  - id: Katzenhaus
+    title: "Das Katzenhaus"
+    english: "The Cats' House"
+    country: Turkey
+    versionOf: [TTV59, ATU480]
+    summary: "A poor stepdaughter comes to a house of cats, treats them well and gets a gift. The stepmother's own daughter copies her but treats the animals badly; she gets a sack full of snakes and scorpions that kill her."
+    note: "Turkish title still unknown. The match to ATU 480 is ours (not in the catalogue table)."
+    records:
+      - {collector: Kunos, collection: KunosOszman, position: "pp. 69–74", place: Adakale}
+      - {collector: EberhardBoratav, collection: TTVCatalogue, position: "TTV 59, pp. 65–67", start: 1953, end: 1953, date: "1953"}
+    characters:
+      - {id: heroine, name: "the poor stepdaughter", class: Human, kind: girl, roles: [Hero]}
+      - {id: cats, name: "the cats", class: Animal, kind: cat, roles: [Donor]}
+      - {id: badgirl, name: "the stepmother's daughter", class: Human, kind: stepsister, roles: [FalseHero]}
+    objects:
+      - {id: sack, label: "sack of snakes and scorpions", magic: true}
+    places:
+      - {id: cathouse, label: "the house of the cats"}
+    events:
+      - {id: test, type: KindnessTest, agent: [heroine], patient: [cats], place: cathouse}
+      - {id: copy, type: ImitationFails, agent: [badgirl], patient: [cats], place: cathouse}
+      - {id: rew, type: Reward, agent: [cats], patient: [heroine], ending: true}
+      - {id: pun, type: Punishment, agent: [cats], patient: [badgirl], object: [sack], ending: true, result: "the snakes and scorpions kill her"}
+
+  # ==================== 3. ATU 503 – Gifts of the Little People ====================
+  - id: GeschenkeKleinesVolk
+    title: "Die Geschenke des kleinen Volkes"
+    english: "The Gifts of the Little Folk"
+    country: Germany
+    versionOf: [ATU503]
+    summary: "A tailor and a goldsmith meet dancing little people; coal they get turns to gold. The greedy goldsmith returns, loses the gold and gets a second hump."
+    note: "Year of the Grimm edition still to check (later edition)."
+    records:
+      - {collector: BrothersGrimm, collection: KHM, position: "KHM 182"}
+    characters:
+      - {id: tailor, name: "the tailor", class: Human, kind: boy, roles: [Hero]}
+      - {id: goldsmith, name: "the goldsmith", class: Human, kind: hunchback, roles: [FalseHero]}
+      - {id: little, name: "the little people", class: SupernaturalBeing, kind: little_people, roles: [Donor]}
+    objects:
+      - {id: coal, label: "coal that turns to gold", magic: true}
+    events:
+      - {id: rew, type: Reward, agent: [little], patient: [tailor], object: [coal], ending: true}
+      - {id: copy, type: ImitationFails, agent: [goldsmith], patient: [little]}
+      - {id: pun, type: Punishment, agent: [little], patient: [goldsmith], ending: true, result: "a second hump"}
+
+  - id: DueGobbi
+    title: "I due gobbi"
+    english: "The Two Humpbacks"
+    country: Italy
+    versionOf: [ATU503]
+    summary: "A hunchback joins the witches' song and loses his hump; his brother spoils the song and gets a second hump."
+    records:
+      - {collector: Crane, collection: ItalianPopularTales, position: "no. 27", start: 1885, end: 1885, date: "1885"}
+    characters:
+      - {id: hunchback, name: "the first hunchback", class: Human, kind: hunchback, roles: [Hero]}
+      - {id: brother, name: "his brother", class: Human, kind: hunchback, roles: [FalseHero]}
+      - {id: witches, name: "the witches", class: SupernaturalBeing, kind: witch, roles: [Donor]}
+    events:
+      - {id: rew, type: Reward, agent: [witches], patient: [hunchback], ending: true, result: "loses his hump"}
+      - {id: copy, type: ImitationFails, agent: [brother], patient: [witches]}
+      - {id: pun, type: Punishment, agent: [witches], patient: [brother], ending: true, result: "a second hump"}
+
+  - id: TwoHunchbackedBrothers
+    title: "The Two Hunchbacked Brothers"
+    english: "The Two Hunchbacked Brothers"
+    country: Italy
+    versionOf: [ATU503]
+    summary: "Roman oral version of the type."
+    records:
+      - {collector: Busk, collection: FolkLoreOfRome, start: 1874, end: 1874, date: "1874", place: Rome}
+
+  - id: Kobutori
+    title: "こぶとり爺さん (Kobutori Jīsan)"
+    english: "The Old Man Who Lost His Lump"
+    country: Japan
+    versionOf: [ATU503]
+    wikidata: Q11078404
+    summary: "An old man dances at a party of oni; they take his lump. His neighbour dances badly and gets a second lump."
+    records:
+      - {collector: AnonymousJP, collection: UjiShui, start: 1201, end: 1250, date: "early 13th century"}
+    characters:
+      - {id: oldman, name: "the old man", class: Human, kind: old_man, roles: [Hero]}
+      - {id: neighbour, name: "the envious neighbour", class: Human, kind: old_man, roles: [FalseHero]}
+      - {id: oni, name: "the oni", class: SupernaturalBeing, kind: oni, roles: [Donor]}
+    events:
+      - {id: rew, type: Reward, agent: [oni], patient: [oldman], ending: true, result: "they take his lump"}
+      - {id: copy, type: ImitationFails, agent: [neighbour], patient: [oni]}
+      - {id: pun, type: Punishment, agent: [oni], patient: [neighbour], ending: true, result: "a second lump"}
+
+  - id: Buckligen
+    title: "Die Buckligen"
+    english: "The Hunchbacks"
+    country: Turkey
+    versionOf: [TTV118, ATU503]
+    summary: "A hunchbacked woman is locked in the hamam by mistake and sees dwarfs dancing at night. She sings with them 'Wednesday, Wednesday…' and they take away her hump. Another hunchbacked woman 'corrects' the song with 'Thursday…' and gets the first woman's hump too."
+    note: "Turkish title still unknown. Wednesday (çarşamba) is an unlucky day in Turkish belief."
+    records:
+      - {collector: Gorkey, collection: Ankara17, position: "tale 4", end: 1953, date: "before 1953", place: Istanbul}
+      - {collector: EberhardBoratav, collection: TTVCatalogue, position: "TTV 118, pp. 136–137", start: 1953, end: 1953, date: "1953"}
+    characters:
+      - {id: woman, name: "the hunchbacked woman", class: Human, kind: hunchback, roles: [Hero]}
+      - {id: other, name: "the other hunchbacked woman", class: Human, kind: hunchback, roles: [FalseHero]}
+      - {id: dwarfs, name: "the dwarfs in the hamam", class: SupernaturalBeing, kind: little_people, roles: [Donor]}
+    places:
+      - {id: hamam, label: "the hamam (bath) at night"}
+    events:
+      - {id: rew, type: Reward, agent: [dwarfs], patient: [woman], place: hamam, ending: true, result: "they take away her hump"}
+      - {id: copy, type: ImitationFails, agent: [other], patient: [dwarfs], place: hamam}
+      - {id: pun, type: Punishment, agent: [dwarfs], patient: [other], place: hamam, ending: true, result: "she gets a second hump"}
+
+  # ==================== 4. ATU 700 – Thumbling ====================
+  - id: Daumesdick
+    title: "Daumesdick"
+    english: "Thumbling"
+    country: Germany
+    versionOf: [ATU700]
+    wikidata: Q571493
+    wikidata_general: true
+    summary: "A thumb-sized boy drives a cart, is sold to strangers, is swallowed by a cow and a wolf, and comes home."
+    records:
+      - {collector: BrothersGrimm, collection: KHM, position: "KHM 37", start: 1819, end: 1819, date: "1819"}
+    characters:
+      - {id: hero, name: "Daumesdick", class: Human, kind: boy, roles: [Hero]}
+      - {id: cow, name: "the cow", class: Animal, kind: cow, roles: [Villain]}
+      - {id: wolf, name: "the wolf", class: Animal, kind: wolf, roles: [Villain]}
+    events:
+      - {id: sw1, type: Swallowed, agent: [cow], patient: [hero]}
+      - {id: sw2, type: Swallowed, agent: [wolf], patient: [hero]}
+
+  - id: Cecino
+    title: "Cecino"
+    english: "Little Chick-Pea"
+    country: Italy
+    versionOf: [ATU700]
+    summary: "A boy as small as a chickpea."
+    records:
+      - {collector: Crane, collection: ItalianPopularTales, position: "no. 77", start: 1885, end: 1885, date: "1885"}
+    characters:
+      - {id: hero, name: "Cecino", class: Human, kind: boy, roles: [Hero]}
+
+  - id: IssunBoshi
+    title: "一寸法師 (Issun-bōshi)"
+    english: "The One-Inch Boy"
+    country: Japan
+    versionOf: [ATU700]
+    wikidata: Q1351682
+    summary: "A one-inch boy sails to the capital in a bowl, defeats an oni, takes its magic mallet, grows tall and marries a princess."
+    records:
+      - {collector: AnonymousJP, collection: Otogizoshi, start: 1336, end: 1573, date: "before the end of the Muromachi period"}
+    characters:
+      - {id: hero, name: "Issun-bōshi", class: Human, kind: boy, roles: [Hero]}
+      - {id: oni, name: "the oni", class: SupernaturalBeing, kind: oni, roles: [Villain]}
+      - {id: princess, name: "the princess", class: Human, kind: princess, roles: [Princess]}
+    objects:
+      - {id: bowl, label: "rice bowl (his boat)", magic: false}
+      - {id: needle, label: "needle (his sword)", magic: false}
+      - {id: mallet, label: "magic mallet (uchide no kozuchi)", magic: true}
+    places:
+      - {id: capital, label: "the capital (Kyoto)"}
+    events:
+      - {id: fight, type: DefeatsMonster, agent: [hero], patient: [oni], object: [needle], place: capital, result: "the oni runs away and leaves the magic mallet"}
+      - {id: grow, type: Transformation, agent: [princess], patient: [hero], object: [mallet], result: "he grows tall"}
+      - {id: wed, type: Marriage, agent: [hero], patient: [princess], ending: true}
+
+  - id: TurkishDaumling
+    title: "Däumling (Bizdan / Cücan)"
+    english: "Thumbling"
+    country: Turkey
+    versionOf: [TTV288, ATU700]
+    summary: "A childless woman gets many children as small as peas; only one escapes the fire. The tiny boy sits in the donkey's ear and brings food to his father. In other versions he is swallowed by a cow, or a wolf eats him and starves because he shouts."
+    note: "Turkish title still unknown."
+    records:
+      - {collector: UnknownTR, collection: Afyon1, position: "tale 14", end: 1953, date: "before 1953", place: Yazilikaya}
+      - {collector: EberhardBoratav, collection: TTVCatalogue, position: "TTV 288, pp. 332–333", start: 1953, end: 1953, date: "1953"}
+    characters:
+      - {id: hero, name: "the tiny boy", class: Human, kind: boy, roles: [Hero]}
+      - {id: donkey, name: "the donkey", class: Animal, kind: donkey, roles: [Helper]}
+      - {id: cow, name: "the cow", class: Animal, kind: cow, roles: [Villain]}
+      - {id: wolf, name: "the wolf", class: Animal, kind: wolf, roles: [Villain]}
+    events:
+      - {id: sw1, type: Swallowed, agent: [cow], patient: [hero]}
+      - {id: sw2, type: Swallowed, agent: [wolf], patient: [hero], result: "the wolf starves because the boy shouts"}
+
+  - id: NohutOglan
+    title: "Nohut Oğlan"
+    english: "The Chickpea Boy"
+    country: Turkey
+    relatedTo: [ATU700]
+    summary: "A woman sorting chickpeas prays for a son, even one as small as a chickpea, and her wish comes true."
+    note: "Not in the catalogue's TTV 288 list, but probably the same type."
+    records:
+      - {collector: Boratav, start: 2016, end: 2016, date: "2016 edition", position: "pp. 272–276"}
+
+  # ==================== 5. ATU 408 – Three Oranges ====================
+  - id: TreCetre
+    title: "Le tre cetre"
+    english: "The Three Citrons"
+    country: Italy
+    versionOf: [ATU408]
+    wikidata: Q7748994
+    wikidata_general: true
+    summary: "Oldest written version of the type. A prince finds a fairy in a citron; a slave replaces her and turns her into a dove; she comes back and the false bride is punished."
+    records:
+      - {collector: Basile, collection: Pentamerone, position: "day 5, tale 9", start: 1634, end: 1636, date: "1634–36", place: Naples}
+    characters:
+      - {id: prince, name: "the prince", class: Human, kind: prince, roles: [Hero]}
+      - {id: fairy, name: "the fairy from the citron", class: SupernaturalBeing, kind: fairy, roles: [Princess]}
+      - {id: slave, name: "the slave", class: Human, kind: servant, roles: [FalseHero, Villain]}
+    objects:
+      - {id: citron, label: "magic citron", magic: true}
+      - {id: pin, label: "pin that turns her into a dove", magic: true}
+    events:
+      - {id: swap, type: FalseBride, agent: [slave], patient: [fairy], object: [pin]}
+      - {id: trans, type: Transformation, agent: [slave], patient: [fairy], object: [pin], result: "she becomes a dove"}
+      - {id: wed, type: Marriage, agent: [prince], patient: [fairy], ending: true}
+      - {id: pun, type: Punishment, agent: [prince], patient: [slave], ending: true}
+
+  - id: ThreeOrangePeris
+    title: "A három narancs-peri"
+    english: "The Three Orange-Peris"
+    country: Turkey
+    versionOf: [TTV89, ATU408]
+    wikidata: Q138755442
+    summary: "A prince, cursed by an old woman, searches for the orange-peris. Only the third survives; a servant turns her into a bird; she comes back to life from a feather."
+    records:
+      - {collector: Kunos, collection: KunosOszman, start: 1887, end: 1887, date: "1887"}
+    characters:
+      - {id: prince, name: "the prince", class: Human, kind: prince, roles: [Hero]}
+      - {id: peri, name: "the orange-peri", class: SupernaturalBeing, kind: peri, roles: [Princess]}
+      - {id: servant, name: "the servant girl", class: Human, kind: servant, roles: [FalseHero, Villain]}
+      - {id: oldwoman, name: "the old woman who curses him", class: Human, kind: old_woman, roles: [Dispatcher]}
+      - {id: giantess, name: "the giantess", class: SupernaturalBeing, kind: ogress, roles: [Helper]}
+    events:
+      - {id: swap, type: FalseBride, agent: [servant], patient: [peri]}
+      - {id: trans, type: Transformation, agent: [servant], patient: [peri], result: "she becomes a bird"}
+      - {id: wed, type: Marriage, agent: [prince], patient: [peri], ending: true}
+
+  - id: UrikoHime
+    title: "瓜子姫 (Uriko-hime)"
+    english: "The Melon Princess"
+    country: Japan
+    versionOf: [Ikeda408B]
+    relatedTo: [ATU408]
+    wikidata: Q107366489
+    summary: "A girl is born from a melon; the evil Amanojaku replaces her (false-bride motif)."
+    records:
+      - {collector: AnonymousJP, collection: YanagitaGuide}
+    characters:
+      - {id: heroine, name: "Uriko-hime", class: Human, kind: girl, roles: [Hero, Princess]}
+      - {id: amanojaku, name: "Amanojaku", class: SupernaturalBeing, kind: amanojaku, roles: [Villain, FalseHero]}
+    events:
+      - {id: swap, type: FalseBride, agent: [amanojaku], patient: [heroine]}
+
+  # ==================== 6. ATU 707 – Three Golden Children ====================
+  - id: DreiVuegelkens
+    title: "De drei Vügelkens"
+    english: "The Three Little Birds"
+    country: Germany
+    versionOf: [ATU707]
+    wikidata: Q832288
+    summary: "The jealous sisters throw the babies into the river; a fisherman saves them; a bird helps them reveal the truth."
+    records:
+      - {collector: BrothersGrimm, collection: KHM, position: "KHM 96", start: 1815, end: 1815, date: "1815"}
+    characters:
+      - {id: sisters, name: "the jealous sisters", class: Human, kind: girl, roles: [Villain]}
+      - {id: children, name: "the three children", class: Human, kind: boy, roles: [Hero]}
+      - {id: bird, name: "the bird", class: Animal, kind: bird, roles: [Helper]}
+    events:
+      - {id: swap, type: ChildSwap, agent: [sisters], patient: [children]}
+
+  - id: Ancilotto
+    title: "Ancilotto, re di Provino"
+    english: "Ancilotto, King of Provino"
+    country: Italy
+    versionOf: [ATU707]
+    wikidata: Q2381150
+    summary: "Early literary version of the type."
+    records:
+      - {collector: Straparola, collection: PiacevoliNotti, position: "night 4, tale 3", start: 1550, end: 1553, date: "1550–53"}
+
+  - id: GoldenHairedChildren
+    title: "Az aranyhajú gyermekek"
+    english: "The Golden-Haired Children"
+    country: Turkey
+    versionOf: [TTV239, ATU707]
+    wikidata: Q110555127
+    summary: "The jealous sisters swap the golden-haired twins for puppies; a goat feeds the babies; the twins go on quests and the padishah learns the truth."
+    records:
+      - {collector: Kunos, collection: KunosTorok, start: 1899, end: 1899, date: "1899"}
+    characters:
+      - {id: sisters, name: "the jealous sisters", class: Human, kind: girl, roles: [Villain]}
+      - {id: twins, name: "the golden-haired twins", class: Human, kind: boy, roles: [Hero]}
+      - {id: padishah, name: "the padishah", class: Human, kind: king, roles: [Dispatcher]}
+      - {id: goat, name: "the goat", class: Animal, kind: goat, roles: [Helper]}
+    events:
+      - {id: swap, type: ChildSwap, agent: [sisters], patient: [twins], result: "the babies are replaced by puppies"}
+      - {id: quest, type: Quest, agent: [twins]}
+
+  # ==================== 7. ATU 1640 – Brave Tailor ====================
+  - id: TapfereSchneiderlein
+    title: "Das tapfere Schneiderlein"
+    english: "The Brave Little Tailor"
+    country: Germany
+    versionOf: [ATU1640]
+    wikidata: Q326838
+    summary: "'Seven at one blow': the tailor tricks giants, a unicorn and a boar and marries the princess."
+    records:
+      - {collector: BrothersGrimm, collection: KHM, position: "KHM 20", start: 1812, end: 1812, date: "1812"}
+    characters:
+      - {id: tailor, name: "the little tailor", class: Human, kind: boy, roles: [Hero]}
+      - {id: giants, name: "the giants", class: SupernaturalBeing, kind: dev, roles: [Villain]}
+      - {id: king, name: "the king", class: Human, kind: king, roles: [Dispatcher]}
+      - {id: princess, name: "the princess", class: Human, kind: princess, roles: [Princess]}
+    objects:
+      - {id: belt, label: "belt: 'seven at one blow'", magic: false}
+    events:
+      - {id: trick, type: Trickery, agent: [tailor], patient: [giants], object: [belt]}
+      - {id: wed, type: Marriage, agent: [tailor], patient: [princess], ending: true}
+
+  - id: KaraMustafa
+    title: "Kara Mustafa the Hero"
+    english: "Kara Mustafa the Hero"
+    country: Turkey
+    versionOf: [ATU1640]
+    summary: "A cowardly man kills sixty and then seventy flies with his knife and has this written on it. Forty Dews read it and fear him; he fools them with tricks. Later he defeats a bear by luck, and the vali honours him."
+    note: "The catalogue table says Aarne 1640 → TTV 330, but TTV 330 is a different story; probably a mistake in the table. No princess at the end."
+    records:
+      - {collector: Kunos, collection: KunosFortyFour, position: "pp. 50–57", start: 1913, end: 1913, date: "1913 (English edition)", place: Istanbul}
+    characters:
+      - {id: hero, name: "Kara Mustafa", class: Human, kind: poor_man, roles: [Hero]}
+      - {id: dews, name: "the forty Dews", class: SupernaturalBeing, kind: dev, roles: [Villain]}
+      - {id: bear, name: "the wild bear", class: Animal, kind: bear, roles: [Villain]}
+      - {id: vali, name: "the vali (governor)", class: Human, kind: king, roles: [Dispatcher]}
+    objects:
+      - {id: knife, label: "knife: 'sixty at a single stroke'", magic: false}
+    events:
+      - {id: trick, type: Trickery, agent: [hero], patient: [dews], object: [knife], result: "the Dews give him gold"}
+      - {id: bear, type: DefeatsMonster, agent: [hero], patient: [bear], result: "the bear is killed by luck"}
+      - {id: rew, type: Reward, agent: [vali], patient: [hero], ending: true, result: "honoured as a hero for life"}
+
+  - id: Ikkyu
+    title: "一休さん (Ikkyū-san)"
+    english: "The Young Monk Ikkyu"
+    country: Japan
+    relatedTo: [ATU1640]
+    summary: "A clever young Buddhist monk uses his wit to solve difficult problems and outsmart arrogant adults."
+    note: "Moved from 'version' to 'related' in Step 6: it shares the clever-trick idea, but not the flies, the boast or the giants of ATU 1640. Saya please check."
+    records:
+      - {collector: AnonymousJP}
+    characters:
+      - {id: hero, name: "Ikkyū", class: Human, kind: boy, roles: [Hero]}
+    events:
+      - {id: trick, type: Trickery, agent: [hero]}
+
+  # ==================== 8. ATU 425A – Lost Husband ====================
+  - id: Eisenofen
+    title: "Der Eisenofen"
+    english: "The Iron Stove"
+    country: Germany
+    versionOf: [ATU425A]
+    wikidata: Q874583
+    summary: "A princess frees a prince trapped in an iron stove, loses him, and must walk far in iron shoes to find him."
+    records:
+      - {collector: BrothersGrimm, collection: KHM, position: "KHM 127", start: 1815, end: 1815, date: "1815"}
+    characters:
+      - {id: heroine, name: "the princess", class: Human, kind: princess, roles: [Hero]}
+      - {id: prince, name: "the prince in the stove", class: Human, kind: prince, roles: [Princess]}
+    objects:
+      - {id: shoes, label: "iron shoes", magic: false}
+    events:
+      - {id: taboo, type: TabooBroken, agent: [heroine]}
+      - {id: quest, type: Quest, agent: [heroine], object: [shoes]}
+      - {id: wed, type: Marriage, agent: [heroine], patient: [prince], ending: true}
+
+  - id: AmorPsiche
+    title: "Amor e Psiche"
+    english: "Cupid and Psyche"
+    country: Italy
+    versionOf: [ATU425A]
+    wikidata: Q135662
+    summary: "Psyche marries an invisible husband (Cupid), looks at him and loses him, and does Venus's tasks to win him back. The oldest written version of the type."
+    records:
+      - {collector: Apuleius, collection: Metamorphoses, start: 101, end: 200, date: "2nd century AD"}
+    characters:
+      - {id: psyche, name: "Psyche", class: Human, kind: girl, roles: [Hero]}
+      - {id: cupid, name: "Cupid", class: SupernaturalBeing, kind: fairy, roles: [Princess]}
+      - {id: venus, name: "Venus", class: SupernaturalBeing, kind: supernatural_woman, roles: [Villain]}
+    objects:
+      - {id: lamp, label: "oil lamp", magic: false}
+    events:
+      - {id: taboo, type: TabooBroken, agent: [psyche], patient: [cupid], object: [lamp], result: "Cupid flies away"}
+      - {id: quest, type: Quest, agent: [psyche], patient: [venus], result: "she does Venus's tasks"}
+      - {id: wed, type: Marriage, agent: [cupid], patient: [psyche], ending: true}
+
+  - id: Sabirtasi
+    title: "Sabırtaşı"
+    english: "The Stone of Patience"
+    country: Turkey
+    versionOf: [TTV98, ATU425A]
+    wikidata: Q139261188
+    summary: "Turkish version of the lost-husband type (TTV 98). Many Anatolian variants (Sivas, Tokat, Taşeli)."
+    records:
+      - {collector: Guney, start: 1947, end: 1947, date: "1947"}
+
+  - id: TsuruNoOngaeshi
+    title: "鶴の恩返し (Tsuru no Ongaeshi)"
+    english: "The Crane Wife"
+    country: Japan
+    relatedTo: [ATU425A]
+    wikidata: Q4121243
+    summary: "A man rescues an injured crane; a mysterious woman becomes his wife and weaves cloth, but asks him never to watch. He breaks the promise, sees she is the crane, and she flies away."
+    note: "Moved from 'version' to 'related': here the WIFE is the animal and nobody searches to get her back (closer to animal-bride tales). It shares the broken taboo with ATU 425A. Saya please check."
+    records:
+      - {collector: AnonymousJP}
+    characters:
+      - {id: man, name: "the man", class: Human, kind: poor_man, roles: [Hero]}
+      - {id: crane, name: "the crane wife", class: Animal, kind: crane_bird, roles: [Donor, Princess]}
+    objects:
+      - {id: cloth, label: "beautiful woven cloth", magic: true}
+    events:
+      - {id: taboo, type: TabooBroken, agent: [man], patient: [crane]}
+      - {id: leave, type: Departure, agent: [crane], ending: true, result: "she flies away"}
+
+  # ==================== 9. ATU 545B – Puss in Boots ====================
+  - id: CostantinoFortunato
+    title: "Costantino Fortunato"
+    english: "Constantino Fortunato"
+    country: Italy
+    versionOf: [ATU545B]
+    summary: "One of the oldest written versions: a magic cat makes a poor boy rich."
+    records:
+      - {collector: Straparola, collection: PiacevoliNotti, position: "night 11, tale 1", start: 1550, end: 1553, date: "1550–53"}
+    characters:
+      - {id: hero, name: "Costantino", class: Human, kind: poor_man, roles: [Hero]}
+      - {id: cat, name: "the magic cat", class: Animal, kind: cat, roles: [Helper]}
+      - {id: princess, name: "the princess", class: Human, kind: princess, roles: [Princess]}
+    events:
+      - {id: trick, type: Trickery, agent: [cat], result: "the poor boy looks rich"}
+      - {id: wed, type: Marriage, agent: [hero], patient: [princess], ending: true}
+
+  - id: Cagliuso
+    title: "Cagliuso"
+    english: "Cagliuso"
+    country: Italy
+    versionOf: [ATU545B]
+    summary: "Another early Italian version; the cat helps Cagliuso, who is ungrateful in the end."
+    records:
+      - {collector: Basile, collection: Pentamerone, position: "day 2, tale 4", start: 1634, end: 1636, date: "1634–36", place: Naples}
+    characters:
+      - {id: hero, name: "Cagliuso", class: Human, kind: poor_man, roles: [Hero]}
+      - {id: cat, name: "the cat", class: Animal, kind: cat, roles: [Helper]}
+
+  - id: GestiefelteKater
+    title: "Der gestiefelte Kater"
+    english: "Puss in Boots"
+    country: Germany
+    versionOf: [ATU545B]
+    wikidata: Q11834
+    wikidata_general: true
+    summary: "German version, close to Perrault's French tale; removed from later Grimm editions."
+    records:
+      - {collector: BrothersGrimm, collection: KHM, position: "KHM 33 (1812 only)", start: 1812, end: 1812, date: "1812"}
+    characters:
+      - {id: hero, name: "the miller's son", class: Human, kind: poor_man, roles: [Hero]}
+      - {id: cat, name: "the cat in boots", class: Animal, kind: cat, roles: [Helper]}
+      - {id: princess, name: "the princess", class: Human, kind: princess, roles: [Princess]}
+    objects:
+      - {id: boots, label: "boots", magic: false}
+    events:
+      - {id: trick, type: Trickery, agent: [cat], object: [boots]}
+      - {id: wed, type: Marriage, agent: [hero], patient: [princess], ending: true}
+
+  - id: MuellerFuchs
+    title: "Der Müller und der Fuchs"
+    english: "The Miller and the Fox"
+    country: Turkey
+    versionOf: [TTV34, ATU545B]
+    summary: "A fox helps a poor miller, calls him the 'Dust Padishah', wins him a princess and takes a palace from giants. At the end the fox plays dead; the miller throws the body away, so the fox shows his ingratitude. In variant j the helper is a cat, like Puss in Boots."
+    note: "Turkish title still unknown."
+    records:
+      - {collector: Mahir, position: "pp. 71–73 (variant j, with a cat)"}
+      - {collector: EberhardBoratav, collection: TTVCatalogue, position: "TTV 34, pp. 49–51", start: 1953, end: 1953, date: "1953"}
+    characters:
+      - {id: miller, name: "the poor miller ('Dust Padishah')", class: Human, kind: poor_man, roles: [Hero]}
+      - {id: fox, name: "the fox", class: Animal, kind: fox, roles: [Helper]}
+      - {id: princess, name: "the padishah's daughter", class: Human, kind: princess, roles: [Princess]}
+      - {id: giants, name: "the giants in the palace", class: SupernaturalBeing, kind: dev, roles: [Villain]}
+    events:
+      - {id: trick, type: Trickery, agent: [fox], patient: [giants], result: "the giants burn themselves; the miller gets the palace"}
+      - {id: wed, type: Marriage, agent: [miller], patient: [princess], ending: true}
+
+  - id: BunbukuChagama
+    title: "ぶんぶく茶釜 (Bunbuku Chagama)"
+    english: "The Wonderful Tea-Kettle"
+    country: Japan
+    relatedTo: [ATU545B]
+    wikidata: Q1367705
+    summary: "A poor man saves a tanuki. To thank him, the tanuki turns into an iron kettle; later they do a show with the half-kettle tanuki and the man becomes rich."
+    note: "Moved from 'version' to 'related': a grateful animal makes a poor man rich, but there is no trick to win a princess and a palace. Saya please check."
+    records:
+      - {collector: AnonymousJP, end: 1868, date: "known by the Edo period"}
+    characters:
+      - {id: man, name: "the poor man", class: Human, kind: poor_man, roles: [Hero]}
+      - {id: tanuki, name: "the tanuki", class: Animal, kind: tanuki, roles: [Helper]}
+    objects:
+      - {id: kettle, label: "the tea-kettle (the tanuki itself)", magic: true}
+    events:
+      - {id: trans, type: Transformation, agent: [tanuki], object: [kettle]}
+      - {id: rew, type: Reward, agent: [tanuki], patient: [man], ending: true, result: "the man becomes rich"}
+
+  # ==================== 10. ATU 310 – Rapunzel ====================
+  - id: Rapunzel
+    title: "Rapunzel"
+    english: "Rapunzel"
+    country: Germany
+    versionOf: [ATU310]
+    wikidata: Q273585
+    summary: "The witch locks Rapunzel in a tower without doors; a prince climbs her hair; the witch blinds him; Rapunzel's tears heal his eyes."
+    records:
+      - {collector: BrothersGrimm, collection: KHM, position: "KHM 12", start: 1812, end: 1812, date: "1812"}
+    characters:
+      - {id: heroine, name: "Rapunzel", class: Human, kind: girl, roles: [Hero, Princess]}
+      - {id: witch, name: "the witch (Frau Gothel)", class: SupernaturalBeing, kind: witch, roles: [Villain]}
+      - {id: prince, name: "the prince", class: Human, kind: prince, roles: [Hero]}
+    places:
+      - {id: tower, label: "the tower without doors"}
+    events:
+      - {id: lock, type: Imprisonment, agent: [witch], patient: [heroine], place: tower}
+      - {id: wed, type: Marriage, agent: [prince], patient: [heroine], ending: true}
+
+  - id: Petrosinella
+    title: "Petrosinella"
+    english: "Parsley"
+    country: Italy
+    versionOf: [ATU310]
+    summary: "The mother steals parsley from an ogress; the ogress takes the girl to a tower; the girl escapes with the prince using magic acorns."
+    records:
+      - {collector: Basile, collection: Pentamerone, position: "day 2, tale 1", start: 1634, end: 1636, date: "1634–36", place: Naples}
+    characters:
+      - {id: heroine, name: "Petrosinella", class: Human, kind: girl, roles: [Hero, Princess]}
+      - {id: ogress, name: "the ogress", class: SupernaturalBeing, kind: ogress, roles: [Villain]}
+      - {id: prince, name: "the prince", class: Human, kind: prince, roles: [Hero]}
+    objects:
+      - {id: acorns, label: "three magic acorns", magic: true}
+    places:
+      - {id: tower, label: "the tower"}
+    events:
+      - {id: lock, type: Imprisonment, agent: [ogress], patient: [heroine], place: tower}
+      - {id: escape, type: MagicHelp, agent: [heroine], patient: [ogress], object: [acorns], result: "they escape"}
+
+  - id: Prezzemolina
+    title: "Prezzemolina"
+    english: "Prunella"
+    country: Italy
+    versionOf: [ATU310]
+    wikidata: Q7253039
+    summary: "A girl is kept by a witch and must do impossible tasks; the witch's son helps her."
+    records:
+      - {collector: Lang, collection: GreyFairyBook, start: 1900, end: 1900, date: "1900 (English)", place: Tuscany}
+
+  - id: Gulumser
+    title: "Gülümser"
+    english: "Gülümser"
+    country: Turkey
+    versionOf: [ATU310]
+    summary: "Gülümser is kidnapped by a peri and must live in a house with no door and no stairs in the middle of the sea. The peri climbs up her hair. The Ant-Padishah climbs up the same way; Gülümser drives the peri away with rue water and marries him."
+    note: "Only 1 version known to Eberhard & Boratav (appendix C 12)."
+    records:
+      - {collector: Tugrul, collection: TTVCatalogue, position: "appendix C 12, p. 418", end: 1953, date: "before 1953", place: MahmutGazi}
+    characters:
+      - {id: heroine, name: "Gülümser", class: Human, kind: princess, roles: [Hero, Princess]}
+      - {id: peri, name: "the peri", class: SupernaturalBeing, kind: peri, roles: [Villain]}
+      - {id: ant, name: "the Ant-Padishah", class: Human, kind: king, roles: [Hero]}
+    objects:
+      - {id: rue, label: "özerlik (rue) water", magic: true}
+    places:
+      - {id: house, label: "house in the sea with no door and no stairs"}
+    events:
+      - {id: lock, type: Imprisonment, agent: [peri], patient: [heroine], place: house}
+      - {id: drive, type: DefeatsMonster, agent: [heroine], patient: [peri], object: [rue], place: house, result: "the peri disappears"}
+      - {id: wed, type: Marriage, agent: [ant], patient: [heroine], ending: true}
+
+  # ==================== 11. ATU 410 – Sleeping Beauty ====================
+  - id: Dornroeschen
+    title: "Dornröschen"
+    english: "Little Briar Rose"
+    country: Germany
+    versionOf: [ATU410]
+    summary: "A fairy who was not invited curses the princess; she pricks her finger and the whole castle sleeps for 100 years behind a rose hedge; a prince's kiss wakes her."
+    records:
+      - {collector: BrothersGrimm, collection: KHM, position: "KHM 50", start: 1812, end: 1812, date: "1812"}
+    characters:
+      - {id: heroine, name: "Briar Rose", class: Human, kind: princess, roles: [Hero, Princess]}
+      - {id: fairy, name: "the thirteenth fairy", class: SupernaturalBeing, kind: fairy, roles: [Villain]}
+      - {id: prince, name: "the prince", class: Human, kind: prince, roles: [Hero]}
+    objects:
+      - {id: spindle, label: "spindle", magic: true}
+    events:
+      - {id: sleep, type: MagicSleep, agent: [fairy], patient: [heroine], object: [spindle], result: "100 years of sleep"}
+      - {id: wed, type: Marriage, agent: [prince], patient: [heroine], ending: true}
+
+  - id: SoleLunaTalia
+    title: "Sole, Luna e Talia"
+    english: "Sun, Moon, and Talia"
+    country: Italy
+    versionOf: [ATU410]
+    summary: "A darker, older version: Talia sleeps because of a splinter of flax; a king finds her; she has twins while asleep; the king's jealous wife tries to kill them."
+    records:
+      - {collector: Basile, collection: Pentamerone, position: "day 5, tale 5", start: 1634, end: 1636, date: "1634–36", place: Naples}
+    characters:
+      - {id: heroine, name: "Talia", class: Human, kind: princess, roles: [Hero]}
+      - {id: king, name: "the king", class: Human, kind: king, roles: [Princess]}
+      - {id: queen, name: "the king's jealous wife", class: Human, kind: stepmother, roles: [Villain]}
+    objects:
+      - {id: flax, label: "splinter of flax", magic: true}
+    events:
+      - {id: sleep, type: MagicSleep, patient: [heroine], object: [flax]}
+      - {id: wed, type: Marriage, agent: [king], patient: [heroine], ending: true}
+
+  - id: SleepingBeautyCalvino
+    title: "La bella addormentata ed i suoi figli"
+    english: "Sleeping Beauty and Her Children"
+    country: Italy
+    versionOf: [ATU410]
+    summary: "Calabrian version; Calvino says all Italian versions follow Basile's."
+    records:
+      - {collector: Calvino, collection: FiabeItaliane, start: 1956, end: 1956, date: "1956"}
+
+  # ==================== 12. ATU 709 – Snow White ====================
+  - id: Schneewittchen
+    title: "Schneewittchen"
+    english: "Snow White"
+    country: Germany
+    versionOf: [ATU709]
+    wikidata: Q11831
+    summary: "The queen asks her magic mirror who is the fairest; Snow White lives with seven dwarfs; a poisoned apple; the prince's servants drop the coffin and the apple piece falls out."
+    records:
+      - {collector: BrothersGrimm, collection: KHM, position: "KHM 53", start: 1812, end: 1812, date: "1812"}
+    characters:
+      - {id: heroine, name: "Snow White", class: Human, kind: girl, roles: [Hero]}
+      - {id: queen, name: "the queen (stepmother)", class: Human, kind: stepmother, roles: [Villain]}
+      - {id: dwarfs, name: "the seven dwarfs", class: SupernaturalBeing, kind: little_people, roles: [Helper]}
+      - {id: prince, name: "the prince", class: Human, kind: prince, roles: [Princess]}
+    objects:
+      - {id: mirror_obj, label: "magic mirror", magic: true}
+      - {id: apple, label: "poisoned apple", magic: true}
+      - {id: coffin, label: "glass coffin", magic: false}
+    events:
+      - {id: ask, type: AsksWhoIsFairest, agent: [queen], object: [mirror_obj], result: "Snow White is the fairest"}
+      - {id: poison, type: Poisoning, agent: [queen], patient: [heroine], object: [apple]}
+      - {id: sleep, type: MagicSleep, patient: [heroine], object: [coffin]}
+      - {id: wed, type: Marriage, agent: [prince], patient: [heroine], ending: true}
+      - {id: pun, type: Punishment, patient: [queen], ending: true, result: "she must dance in red-hot iron shoes"}
+
+  - id: BellaVenezia
+    title: "Bella Venezia"
+    english: "Bella Venezia"
+    country: Italy
+    versionOf: [ATU709]
+    wikidata: Q4883375
+    summary: "A mother who runs an inn asks her guests if they have seen anyone prettier; jealous of her daughter, she wants her dead."
+    records:
+      - {collector: DeNino, place: Abruzzo}
+    characters:
+      - {id: heroine, name: "Bella Venezia", class: Human, kind: girl, roles: [Hero]}
+      - {id: mother, name: "the innkeeper mother", class: Human, kind: old_woman, roles: [Villain]}
+    events:
+      - {id: ask, type: AsksWhoIsFairest, agent: [mother], result: "the guests say the daughter is prettier"}
+
+  - id: Schiavottella
+    title: "La schiavottella"
+    english: "The Young Slave"
+    country: Italy
+    relatedTo: [ATU709]
+    summary: "A girl falls into an enchanted sleep in a crystal coffin – similar to Snow White."
+    records:
+      - {collector: Basile, collection: Pentamerone, position: "day 2, tale 8", start: 1634, end: 1636, date: "1634–36", place: Naples}
+    characters:
+      - {id: heroine, name: "Lisa", class: Human, kind: girl, roles: [Hero]}
+    objects:
+      - {id: coffin, label: "crystal coffin", magic: true}
+    events:
+      - {id: sleep, type: MagicSleep, patient: [heroine], object: [coffin]}
+
+  - id: NarTanesi
+    title: "Nar tanesi"
+    english: "Pomegranate Seed"
+    country: Turkey
+    versionOf: [TTV167, ATU709]
+    summary: "The stepmother asks the Moon (in some versions a mirror) who is the most beautiful. The girl lives with forty robbers. The stepmother gives her poisoned cherries; the robbers put her in a coffin; a prince takes the coffin, the poison is removed, she wakes up and marries him."
+    note: "The catalogue (p. 187): very similar to Snow White, but a recent borrowing from Europe is unlikely."
+    records:
+      - {collector: UnknownTR, collection: Ankara1325, position: "tale 2", end: 1953, date: "before 1953", place: Konya}
+      - {collector: EberhardBoratav, collection: TTVCatalogue, position: "TTV 167, pp. 185–187", start: 1953, end: 1953, date: "1953"}
+    characters:
+      - {id: heroine, name: "Nar tanesi", class: Human, kind: girl, roles: [Hero]}
+      - {id: stepmother, name: "the stepmother", class: Human, kind: stepmother, roles: [Villain]}
+      - {id: moon, name: "the Moon", class: PersonifiedThing, kind: moon, roles: [Helper]}
+      - {id: robbers, name: "the forty robbers", class: Human, kind: robber, roles: [Helper]}
+      - {id: prince, name: "the prince", class: Human, kind: prince, roles: [Princess]}
+    objects:
+      - {id: cherries, label: "poisoned cherries", magic: true}
+      - {id: coffin, label: "coffin", magic: false}
+    events:
+      - {id: ask, type: AsksWhoIsFairest, agent: [stepmother], patient: [moon], result: "the Moon says the stepdaughter is more beautiful"}
+      - {id: poison, type: Poisoning, agent: [stepmother], patient: [heroine], object: [cherries]}
+      - {id: sleep, type: MagicSleep, patient: [heroine], object: [coffin]}
+      - {id: wed, type: Marriage, agent: [prince], patient: [heroine], ending: true}
+
+  # ==================== UNIQUE TALES (only one of our countries) ====================
+  - id: Momotaro
+    title: "桃太郎 (Momotarō)"
+    english: "Peach Boy"
+    country: Japan
+    summary: "An old couple finds a boy inside a giant peach. He grows up, takes millet dumplings, and with a dog, a monkey and a pheasant he goes to the island of the oni, defeats them and brings their treasure home."
+    records:
+      - {collector: AnonymousJP, start: 1603, end: 1868, date: "Edo period (printed versions)", place: OkayamaPref}
+    characters:
+      - {id: hero, name: "Momotarō", class: Human, kind: boy, roles: [Hero], portrays: Momotaro}
+      - {id: dog, name: "the dog", class: Animal, kind: dog, roles: [Helper]}
+      - {id: monkey, name: "the monkey", class: Animal, kind: monkey, roles: [Helper]}
+      - {id: pheasant, name: "the pheasant", class: Animal, kind: pheasant, roles: [Helper]}
+      - {id: oni, name: "the oni of Onigashima", class: SupernaturalBeing, kind: oni, roles: [Villain]}
+    objects:
+      - {id: peach, label: "giant peach", magic: true}
+      - {id: dumplings, label: "millet dumplings (kibi-dango)", magic: false}
+      - {id: treasure, label: "the oni's treasure", magic: false}
+    places:
+      - {id: onigashima, label: "Onigashima (island of the oni)"}
+    events:
+      - {id: fight, type: DefeatsMonster, agent: [hero, dog, monkey, pheasant], patient: [oni], place: onigashima, result: "the oni give up their treasure"}
+      - {id: rew, type: Reward, patient: [hero], object: [treasure], ending: true}
+
+  - id: TaketoriMonogatari
+    title: "竹取物語 (Taketori Monogatari)"
+    english: "The Tale of the Bamboo Cutter"
+    country: Japan
+    wikidata: Q923593
+    summary: "A bamboo cutter finds a tiny girl inside a shining bamboo stalk. She becomes the beautiful Kaguya-hime, gives impossible tasks to her suitors, and finally returns to the Moon."
+    records:
+      - {collector: AnonymousJP, start: 850, end: 950, date: "late 9th – early 10th century"}
+    characters:
+      - {id: heroine, name: "Kaguya-hime", class: SupernaturalBeing, kind: supernatural_woman, roles: [Hero, Princess], portrays: KaguyaHime}
+      - {id: cutter, name: "the old bamboo cutter", class: Human, kind: old_man, roles: [Helper]}
+      - {id: suitors, name: "the five suitors", class: Human, kind: prince, roles: [FalseHero]}
+    events:
+      - {id: tasks, type: Quest, agent: [suitors], result: "all suitors fail"}
+      - {id: leave, type: Departure, agent: [heroine], ending: true, result: "she returns to the Moon"}
+
+  - id: UrashimaTaro
+    title: "浦島太郎 (Urashima Tarō)"
+    english: "Urashima Tarō"
+    country: Japan
+    wikidata: Q55617997
+    summary: "A fisherman saves a turtle and is invited to the Dragon Palace under the sea. When he returns home, hundreds of years have passed. He opens a box and becomes an old man."
+    note: "In tales-list.md it was under ATU 410 (Sleeping Beauty), but it is not that type (no curse, no sleep). We keep it as a unique Japanese tale. Saya please check."
+    records:
+      - {collector: AnonymousJP, start: 701, end: 800, date: "8th century (early written records)"}
+    characters:
+      - {id: hero, name: "Urashima Tarō", class: Human, kind: boy, roles: [Hero], portrays: UrashimaTaro}
+      - {id: turtle, name: "the turtle", class: Animal, kind: turtle, roles: [Donor]}
+    objects:
+      - {id: box, label: "the forbidden box (tamatebako)", magic: true}
+    places:
+      - {id: palace, label: "the Dragon Palace (Ryūgū-jō)"}
+    events:
+      - {id: taboo, type: TabooBroken, agent: [hero], object: [box], result: "he becomes an old man"}
+
+  - id: KeloglanHocaDaughter
+    title: "Keloğlan ile Hoca kızı"
+    english: "Keloğlan and the Hoca's Daughter"
+    country: Turkey
+    summary: "Keloğlan wants to marry the hoca's daughter; a lion takes his place, and on the way they see strange signs (a nightingale, a cypress, a dog, three pots) that are explained as signs of the end of the world."
+    note: "Turkish title is our translation of the catalogue's German title 'Keloğlan und die Hocatochter'."
+    records:
+      - {collector: Tugrul, collection: TTVCatalogue, position: "appendix C 13, pp. 418–419", end: 1953, date: "before 1953"}
+    characters:
+      - {id: hero, name: "Keloğlan", class: Human, kind: boy, roles: [Hero], portrays: Keloglan}
+      - {id: daughter, name: "the hoca's daughter", class: Human, kind: girl, roles: [Princess]}
+
+  - id: AyiKulak
+    title: "Ayı kulak"
+    english: "Bear's Ear"
+    country: Turkey
+    summary: "A half-bear, half-human son frightens the authorities in Bodrum and even the devils."
+    records:
+      - {collector: Tugrul, collection: TTVCatalogue, position: "appendix C 3, p. 414", end: 1953, date: "before 1953"}
+    characters:
+      - {id: hero, name: "Ayı kulak", class: Human, kind: boy, roles: [Hero]}
+
+  - id: BremerStadtmusikanten
+    title: "Die Bremer Stadtmusikanten"
+    english: "Town Musicians of Bremen"
+    country: Germany
+    versionOf: [ATU130]
+    wikidata: Q112015
+    summary: "A donkey, a dog, a cat and a rooster are too old to work and leave home to become musicians in Bremen. On the way they scare robbers out of their house and stay there."
+    records:
+      - {collector: BrothersGrimm, collection: KHM, position: "KHM 27", start: 1819, end: 1819, date: "1819"}
+    characters:
+      - {id: donkey, name: "the donkey", class: Animal, kind: donkey, roles: [Hero]}
+      - {id: dog, name: "the dog", class: Animal, kind: dog, roles: [Hero]}
+      - {id: cat, name: "the cat", class: Animal, kind: cat, roles: [Hero]}
+      - {id: rooster, name: "the rooster", class: Animal, kind: bird, roles: [Hero]}
+      - {id: robbers, name: "the robbers", class: Human, kind: robber, roles: [Villain]}
+    events:
+      - {id: trick, type: Trickery, agent: [donkey, dog, cat, rooster], patient: [robbers], result: "the robbers run away"}
+
+  - id: Rattenfaenger
+    title: "Die Kinder zu Hameln"
+    english: "The Pied Piper of Hamelin"
+    country: Germany
+    summary: "A piper frees Hamelin from rats with his music. The town does not pay him, so he plays again and leads the children away."
+    note: "A legend (Sage), not a fairy tale."
+    records:
+      - {collector: BrothersGrimm, collection: DeutscheSagen, start: 1816, end: 1816, date: "1816", place: Hamelin}
+    characters:
+      - {id: piper, name: "the piper", class: Human, kind: boy, roles: [Hero, Villain], portrays: PiedPiper}
+      - {id: rats, name: "the rats", class: Animal, kind: rat, roles: [Villain]}
+    objects:
+      - {id: pipe, label: "the magic pipe", magic: true}
+    events:
+      - {id: pun, type: Punishment, agent: [piper], object: [pipe], ending: true, result: "the children of Hamelin disappear"}
+
+  - id: GiufaTales
+    title: "Giufà"
+    english: "Giufà tales"
+    country: Italy
+    summary: "Short funny tales about Giufà, a Sicilian fool and trickster who takes every order literally."
+    records:
+      - {collector: Pitre, collection: PitreFiabe, start: 1875, end: 1875, date: "1875", place: Sicily}
+    characters:
+      - {id: hero, name: "Giufà", class: Human, kind: boy, roles: [Hero], portrays: Giufa}
+    events:
+      - {id: trick, type: Trickery, agent: [hero]}
+
+  - id: Colapesce
+    title: "Colapesce"
+    english: "Nicholas the Fish"
+    country: Italy
+    wikidata: Q3829831
+    summary: "Cola, a boy who swims like a fish, is sent by the king to the bottom of the sea. He finds that Sicily rests on three columns, one of them broken, and stays under the sea to hold the island up."
+    records:
+      - {collector: Pitre, place: Sicily}
+    characters:
+      - {id: hero, name: "Cola", class: Human, kind: boy, roles: [Hero]}
+      - {id: king, name: "the king", class: Human, kind: king, roles: [Dispatcher]}
+    events:
+      - {id: quest, type: Quest, agent: [hero], result: "he stays under the sea to hold up Sicily"}

@@ -1,0 +1,16 @@
+# CQ11b – Per country: how many tales are linked to an exact Wikidata item,
+#          and for how many does Wikidata know the ATU code?
+# expect: Turkey | Japan
+PREFIX ft: <https://github.com/Kubrato/KRKE/ontology/folktales#>
+PREFIX type: <https://github.com/Kubrato/KRKE/data/type/>
+PREFIX tale: <https://github.com/Kubrato/KRKE/data/tale/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?country (COUNT(DISTINCT ?t) AS ?tales) (COUNT(DISTINCT ?wd) AS ?onWikidata)
+       (COUNT(DISTINCT ?withAtu) AS ?wikidataHasATU) WHERE {
+  ?t a ft:Tale ; ft:fromCountry/rdfs:label ?country .
+  OPTIONAL { ?t owl:sameAs ?wd FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/")) }
+  OPTIONAL { ?t owl:sameAs ?withAtu . ?withAtu wdt:P2540 ?code }
+} GROUP BY ?country ORDER BY ?country

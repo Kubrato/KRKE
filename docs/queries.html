@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Queries – One Story, Four Cultures</title><style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:1100px;margin:0 auto;padding:0 20px 60px;color:#1d1d1f;line-height:1.55}
+nav{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid #ddd;margin-bottom:24px;align-items:baseline}
+nav b{margin-right:auto;font-size:1.1em} nav a{color:#555;text-decoration:none} nav a.on{color:#000;font-weight:600}
+h1{font-size:1.9em;margin-top:.4em} h2{margin-top:1.8em;border-bottom:1px solid #eee;padding-bottom:4px}
+table{border-collapse:collapse;margin:12px 0;font-size:.92em;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd;padding:5px 9px;text-align:left;vertical-align:top} th{background:#f5f5f7}
+pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:.85em;border-radius:6px} code{font-size:.9em}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.stat{border:1px solid #ddd;border-radius:8px;padding:10px 16px;min-width:110px}
+.stat b{display:block;font-size:1.6em}
+footer{margin-top:50px;color:#777;font-size:.85em}
+</style></head>
+<body><nav><b>One Story, Four Cultures</b><a href="index.html">Home</a><a href="ontology.html">Ontology</a><a href="queries.html" class=on>Queries</a><a href="method.html">Method</a></nav>
+<h1 id="query-results-step-8-cq-verification">Query results (Step 8: CQ verification)</h1>
+<p>Every competency question is one SPARQL file in <code>queries/</code>. The expected answer is in the file header and is checked automatically.</p>
+<p>Graph: 3971 triples (ontology + data).</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Question</th>
+<th>Answer</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#cq01">cq01</a></td>
+<td>Which versions of tale type X exist, and from which country is each version?</td>
+<td>4 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq02">cq02</a></td>
+<td>Which tale types have a version in all four of our countries?</td>
+<td>4 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq03">cq03</a></td>
+<td>Which tale types have no version from country X in our graph?</td>
+<td>10 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq04">cq04</a></td>
+<td>Which tales exist in only one of our countries (unique tales)?</td>
+<td>9 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq05">cq05</a></td>
+<td>Which number does tale X have in each tale index (ATU, TTV, Ikeda)?</td>
+<td>2 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq06">cq06</a></td>
+<td>Which tales are only related to tale type X (similar, but not a real version)?</td>
+<td>2 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq07">cq07</a></td>
+<td>Who collected or wrote tale X, in which book or collection, and in which year?</td>
+<td>1 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq08">cq08</a></td>
+<td>What is the oldest written version of each (ATU) tale type?</td>
+<td>14 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq09">cq09</a></td>
+<td>Which tales were written down before year X?</td>
+<td>15 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq10">cq10</a></td>
+<td>In which place was version X recorded, which bigger places is it part of,</td>
+<td>2 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq11">cq11</a></td>
+<td>Which tales in our graph are linked to Wikidata, and which are not?</td>
+<td>59 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq11b">cq11b</a></td>
+<td>Per country: how many tales are linked to an exact Wikidata item,</td>
+<td>4 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq12">cq12</a></td>
+<td>In each version of tale type X, who plays the role of hero, villain and helper?</td>
+<td>14 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq13">cq13</a></td>
+<td>Which characters are animals, and which role do they play?</td>
+<td>32 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq14">cq14</a></td>
+<td>For role R in tale type X, which kind of character plays it in each country?</td>
+<td>5 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq15">cq15</a></td>
+<td>Which supernatural beings appear in our tales, and in which countries?</td>
+<td>9 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq16">cq16</a></td>
+<td>Which magic objects appear in the versions of tale type X?</td>
+<td>3 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq17">cq17</a></td>
+<td>Which plot events appear in tales from more than one country?</td>
+<td>20 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq18">cq18</a></td>
+<td>In the events of tale X: who does what to whom, with which object, where, and with which result?</td>
+<td>3 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#cq19">cq19</a></td>
+<td>How does each version of tale type X end (marriage, reward, punishment …)?</td>
+<td>8 rows</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><a href="#n4">n4</a></td>
+<td>Is there a tale that was written down before its collector was born?</td>
+<td>ASK</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>N4-provocation</td>
+<td>A Grimm record dated 1700 (before Jacob Grimm was born) is found by n4.rq</td>
+<td>ASK</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cq01">cq01</h2>
+<p><strong>CQ01 – Which versions of tale type X exist, and from which country is each version?</strong></p>
+<pre><code class="language-sparql"># CQ01 – Which versions of tale type X exist, and from which country is each version?
+# Example: X = ATU 510A (Cinderella)
+# expect: Aschenputtel | La gatta Cenerentola | Komebuku Awabuku | Kül kedisi
+SELECT DISTINCT ?title ?english ?country WHERE {
+  ?tale ft:isVersionOf/(ft:correspondsTo|^ft:correspondsTo)? type:ATU510A ;
+        ft:originalTitle ?title ; rdfs:label ?english ;
+        ft:fromCountry/rdfs:label ?country .
+} ORDER BY ?country
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>title</th>
+<th>english</th>
+<th>country</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aschenputtel</td>
+<td>Cinderella</td>
+<td>Germany</td>
+</tr>
+<tr>
+<td>La gatta Cenerentola</td>
+<td>The Cinderella Cat</td>
+<td>Italy</td>
+</tr>
+<tr>
+<td>米福粟福 (Komebuku Awabuku)</td>
+<td>Komebuku and Awabuku</td>
+<td>Japan</td>
+</tr>
+<tr>
+<td>Kül kedisi</td>
+<td>Ash-Cat</td>
+<td>Turkey</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq02">cq02</h2>
+<p><strong>CQ02 – Which tale types have a version in all four of our countries?</strong></p>
+<pre><code class="language-sparql"># CQ02 – Which tale types have a version in all four of our countries?
+# expect: ATU 510A | ATU 480 | ATU 503 | ATU 700
+# expect-rows: 4
+SELECT ?type (COUNT(DISTINCT ?country) AS ?countries) WHERE {
+  ?t ft:inIndex ft:ATU ; rdfs:label ?type .
+  ?tale ft:isVersionOf/(ft:correspondsTo|^ft:correspondsTo)? ?t ; ft:fromCountry ?country .
+} GROUP BY ?type
+HAVING (COUNT(DISTINCT ?country) = 4)
+ORDER BY ?type
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>countries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ATU 480 – The Kind and the Unkind Girls</td>
+<td>4</td>
+</tr>
+<tr>
+<td>ATU 503 – The Gifts of the Little People</td>
+<td>4</td>
+</tr>
+<tr>
+<td>ATU 510A – Cinderella</td>
+<td>4</td>
+</tr>
+<tr>
+<td>ATU 700 – Thumbling (Tom Thumb)</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq03">cq03</h2>
+<p><strong>CQ03 – Which tale types have no version from country X in our graph?</strong></p>
+<pre><code class="language-sparql"># CQ03 – Which tale types have no version from country X in our graph?
+# Example: X = Japan. &quot;Not in our graph&quot; – not &quot;does not exist&quot; (open world assumption).
+# expect: ATU 310 | ATU 709 | ATU 707
+SELECT DISTINCT ?type WHERE {
+  ?t ft:inIndex ft:ATU ; rdfs:label ?type .
+  FILTER NOT EXISTS { ?tale ft:isVersionOf/(ft:correspondsTo|^ft:correspondsTo)? ?t ; ft:fromCountry ft:Japan . }
+} ORDER BY ?type
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ATU 130 – The Animals in Night Quarters (Bremen Town Musicians)</td>
+</tr>
+<tr>
+<td>ATU 1640 – The Brave Tailor</td>
+</tr>
+<tr>
+<td>ATU 310 – The Maiden in the Tower (Rapunzel)</td>
+</tr>
+<tr>
+<td>ATU 408 – The Love for Three Oranges</td>
+</tr>
+<tr>
+<td>ATU 410 – Sleeping Beauty</td>
+</tr>
+<tr>
+<td>ATU 425A – The Search for the Lost Husband (Cupid and Psyche)</td>
+</tr>
+<tr>
+<td>ATU 510B – Peau d'Asne (Donkeyskin)</td>
+</tr>
+<tr>
+<td>ATU 545B – Puss in Boots</td>
+</tr>
+<tr>
+<td>ATU 707 – The Three Golden Children</td>
+</tr>
+<tr>
+<td>ATU 709 – Snow White</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq04">cq04</h2>
+<p><strong>CQ04 – Which tales exist in only one of our countries (unique tales)?</strong></p>
+<pre><code class="language-sparql"># CQ04 – Which tales exist in only one of our countries (unique tales)?
+# A tale is unique if no tale from another country shares its type (strong or weak link).
+# expect: Momotarō | Keloğlan ile Hoca kızı | Die Bremer Stadtmusikanten | Giufà
+SELECT DISTINCT ?title ?country WHERE {
+  ?tale a ft:Tale ; ft:originalTitle ?title ; ft:fromCountry ?c .
+  ?c rdfs:label ?country .
+  FILTER NOT EXISTS {
+    ?tale (ft:isVersionOf|ft:isRelatedTo)/(ft:correspondsTo|^ft:correspondsTo)? ?ty .
+    ?other (ft:isVersionOf|ft:isRelatedTo)/(ft:correspondsTo|^ft:correspondsTo)? ?ty ;
+           ft:fromCountry ?c2 .
+    FILTER (?c2 != ?c)
+  }
+} ORDER BY ?country ?title
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>title</th>
+<th>country</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Die Bremer Stadtmusikanten</td>
+<td>Germany</td>
+</tr>
+<tr>
+<td>Die Kinder zu Hameln</td>
+<td>Germany</td>
+</tr>
+<tr>
+<td>Colapesce</td>
+<td>Italy</td>
+</tr>
+<tr>
+<td>Giufà</td>
+<td>Italy</td>
+</tr>
+<tr>
+<td>桃太郎 (Momotarō)</td>
+<td>Japan</td>
+</tr>
+<tr>
+<td>浦島太郎 (Urashima Tarō)</td>
+<td>Japan</td>
+</tr>
+<tr>
+<td>竹取物語 (Taketori Monogatari)</td>
+<td>Japan</td>
+</tr>
+<tr>
+<td>Ayı kulak</td>
+<td>Turkey</td>
+</tr>
+<tr>
+<td>Keloğlan ile Hoca kızı</td>
+<td>Turkey</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq05">cq05</h2>
+<p><strong>CQ05 – Which number does tale X have in each tale index (ATU, TTV, Ikeda)?</strong></p>
+<pre><code class="language-sparql"># CQ05 – Which number does tale X have in each tale index (ATU, TTV, Ikeda)?
+# Example: X = Kül kedisi
+# expect: 510A | 60
+SELECT DISTINCT ?index ?code ?typeName WHERE {
+  tale:KulKedisi ft:isVersionOf ?t .
+  ?t ft:inIndex/rdfs:label ?index ; ft:typeCode ?code ; rdfs:label ?typeName .
+} ORDER BY ?index
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>index</th>
+<th>code</th>
+<th>typeName</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ATU index (Aarne–Thompson–Uther, 2004)</td>
+<td>510A</td>
+<td>ATU 510A – Cinderella</td>
+</tr>
+<tr>
+<td>TTV – Typen türkischer Volksmärchen (Eberhard &amp; Boratav, 1953)</td>
+<td>60</td>
+<td>TTV 60 – Aschenbrödel / Kül kedisi (Ash-Cat)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq06">cq06</h2>
+<p><strong>CQ06 – Which tales are only related to tale type X (similar, but not a real version)?</strong></p>
+<pre><code class="language-sparql"># CQ06 – Which tales are only related to tale type X (similar, but not a real version)?
+# Example: X = ATU 510A
+# expect: Tülüce | Hachikazuki
+SELECT DISTINCT ?title ?country ?note WHERE {
+  ?tale ft:isRelatedTo type:ATU510A ; ft:originalTitle ?title ; ft:fromCountry/rdfs:label ?country .
+  OPTIONAL { ?tale ft:note ?note }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>title</th>
+<th>country</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>鉢かづき (Hachikazuki)</td>
+<td>Japan</td>
+<td></td>
+</tr>
+<tr>
+<td>Tülüce</td>
+<td>Turkey</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq07">cq07</h2>
+<p><strong>CQ07 – Who collected or wrote tale X, in which book or collection, and in which year?</strong></p>
+<pre><code class="language-sparql"># CQ07 – Who collected or wrote tale X, in which book or collection, and in which year?
+# Example: X = Aschenputtel
+# expect: Brothers Grimm | KHM 21 | 1812
+SELECT DISTINCT ?collector ?collection ?position ?date WHERE {
+  tale:Aschenputtel ft:hasRecord ?r .
+  OPTIONAL { ?r ft:collectedBy/rdfs:label ?collector }
+  OPTIONAL { ?r ft:inCollection/rdfs:label ?collection }
+  OPTIONAL { ?r ft:positionInCollection ?position }
+  OPTIONAL { ?r ft:hasTime/ft:dateLabel ?date }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>collector</th>
+<th>collection</th>
+<th>position</th>
+<th>date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brothers Grimm</td>
+<td>Kinder- und Hausmärchen (Grimm)</td>
+<td>KHM 21</td>
+<td>1812</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq08">cq08</h2>
+<p><strong>CQ08 – What is the oldest written version of each (ATU) tale type?</strong></p>
+<pre><code class="language-sparql"># CQ08 – What is the oldest written version of each (ATU) tale type?
+# Fuzzy dates: we sort by the start year (or the end year if there is no start year).
+# expect: Cupid and Psyche | The Old Man Who Lost His Lump | The Three Citrons | The Cinderella Cat
+SELECT DISTINCT ?type ?oldest ?country ?date WHERE {
+  {
+    SELECT ?t (MIN(?y) AS ?minYear) WHERE {
+      ?t ft:inIndex ft:ATU .
+      ?tale ft:isVersionOf/(ft:correspondsTo|^ft:correspondsTo)? ?t ; ft:hasRecord/ft:hasTime ?time .
+      OPTIONAL { ?time ft:startYear ?s } OPTIONAL { ?time ft:endYear ?e }
+      BIND (COALESCE(?s, ?e) AS ?y)
+    } GROUP BY ?t
+  }
+  ?t rdfs:label ?type .
+  ?tale ft:isVersionOf/(ft:correspondsTo|^ft:correspondsTo)? ?t ; rdfs:label ?oldest ; ft:fromCountry/rdfs:label ?country ;
+        ft:hasRecord/ft:hasTime ?time .
+  OPTIONAL { ?time ft:startYear ?s } OPTIONAL { ?time ft:endYear ?e }
+  FILTER (COALESCE(?s, ?e) = ?minYear)
+  ?time ft:dateLabel ?date .
+} ORDER BY ?minYear
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>oldest</th>
+<th>country</th>
+<th>date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ATU 425A – The Search for the Lost Husband (Cupid and Psyche)</td>
+<td>Cupid and Psyche</td>
+<td>Italy</td>
+<td>2nd century AD</td>
+</tr>
+<tr>
+<td>ATU 503 – The Gifts of the Little People</td>
+<td>The Old Man Who Lost His Lump</td>
+<td>Japan</td>
+<td>early 13th century</td>
+</tr>
+<tr>
+<td>ATU 700 – Thumbling (Tom Thumb)</td>
+<td>The One-Inch Boy</td>
+<td>Japan</td>
+<td>before the end of the Muromachi period</td>
+</tr>
+<tr>
+<td>ATU 707 – The Three Golden Children</td>
+<td>Ancilotto, King of Provino</td>
+<td>Italy</td>
+<td>1550–53</td>
+</tr>
+<tr>
+<td>ATU 545B – Puss in Boots</td>
+<td>Constantino Fortunato</td>
+<td>Italy</td>
+<td>1550–53</td>
+</tr>
+<tr>
+<td>ATU 410 – Sleeping Beauty</td>
+<td>Sun, Moon, and Talia</td>
+<td>Italy</td>
+<td>1634–36</td>
+</tr>
+<tr>
+<td>ATU 310 – The Maiden in the Tower (Rapunzel)</td>
+<td>Parsley</td>
+<td>Italy</td>
+<td>1634–36</td>
+</tr>
+<tr>
+<td>ATU 408 – The Love for Three Oranges</td>
+<td>The Three Citrons</td>
+<td>Italy</td>
+<td>1634–36</td>
+</tr>
+<tr>
+<td>ATU 480 – The Kind and the Unkind Girls</td>
+<td>The Months</td>
+<td>Italy</td>
+<td>1634–36</td>
+</tr>
+<tr>
+<td>ATU 510A – Cinderella</td>
+<td>The Cinderella Cat</td>
+<td>Italy</td>
+<td>1634</td>
+</tr>
+<tr>
+<td>ATU 1640 – The Brave Tailor</td>
+<td>The Brave Little Tailor</td>
+<td>Germany</td>
+<td>1812</td>
+</tr>
+<tr>
+<td>ATU 709 – Snow White</td>
+<td>Snow White</td>
+<td>Germany</td>
+<td>1812</td>
+</tr>
+<tr>
+<td>ATU 130 – The Animals in Night Quarters (Bremen Town Musicians)</td>
+<td>Town Musicians of Bremen</td>
+<td>Germany</td>
+<td>1819</td>
+</tr>
+<tr>
+<td>ATU 510B – Peau d'Asne (Donkeyskin)</td>
+<td>The Hairy One</td>
+<td>Turkey</td>
+<td>1953</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq09">cq09</h2>
+<p><strong>CQ09 – Which tales were written down before year X?</strong></p>
+<pre><code class="language-sparql"># CQ09 – Which tales were written down before year X?
+# Example: X = 1800. We compare with the END year, so &quot;Muromachi period (1336–1573)&quot; counts.
+# expect: La gatta Cenerentola | Le tre cetre | Costantino Fortunato | Amor e Psiche | Issun-bōshi | 鉢かづき
+SELECT DISTINCT ?title ?country ?date WHERE {
+  ?tale ft:originalTitle ?title ; ft:fromCountry/rdfs:label ?country ;
+        ft:hasRecord/ft:hasTime ?time .
+  ?time ft:endYear ?end ; ft:dateLabel ?date .
+  FILTER (?end &lt; 1800)
+} ORDER BY ?country ?title
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>title</th>
+<th>country</th>
+<th>date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amor e Psiche</td>
+<td>Italy</td>
+<td>2nd century AD</td>
+</tr>
+<tr>
+<td>Ancilotto, re di Provino</td>
+<td>Italy</td>
+<td>1550–53</td>
+</tr>
+<tr>
+<td>Cagliuso</td>
+<td>Italy</td>
+<td>1634–36</td>
+</tr>
+<tr>
+<td>Costantino Fortunato</td>
+<td>Italy</td>
+<td>1550–53</td>
+</tr>
+<tr>
+<td>La gatta Cenerentola</td>
+<td>Italy</td>
+<td>1634</td>
+</tr>
+<tr>
+<td>La schiavottella</td>
+<td>Italy</td>
+<td>1634–36</td>
+</tr>
+<tr>
+<td>Le tre cetre</td>
+<td>Italy</td>
+<td>1634–36</td>
+</tr>
+<tr>
+<td>Li mise</td>
+<td>Italy</td>
+<td>1634–36</td>
+</tr>
+<tr>
+<td>Petrosinella</td>
+<td>Italy</td>
+<td>1634–36</td>
+</tr>
+<tr>
+<td>Sole, Luna e Talia</td>
+<td>Italy</td>
+<td>1634–36</td>
+</tr>
+<tr>
+<td>こぶとり爺さん (Kobutori Jīsan)</td>
+<td>Japan</td>
+<td>early 13th century</td>
+</tr>
+<tr>
+<td>一寸法師 (Issun-bōshi)</td>
+<td>Japan</td>
+<td>before the end of the Muromachi period</td>
+</tr>
+<tr>
+<td>浦島太郎 (Urashima Tarō)</td>
+<td>Japan</td>
+<td>8th century (early written records)</td>
+</tr>
+<tr>
+<td>竹取物語 (Taketori Monogatari)</td>
+<td>Japan</td>
+<td>late 9th – early 10th century</td>
+</tr>
+<tr>
+<td>鉢かづき (Hachikazuki)</td>
+<td>Japan</td>
+<td>Muromachi period</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq10">cq10</h2>
+<p><strong>CQ10 – In which place was version X recorded, which bigger places is it part of,</strong></p>
+<pre><code class="language-sparql"># CQ10 – In which place was version X recorded, which bigger places is it part of,
+#        and where is the record kept?
+# Example: X = the Turkish Thumbling (TTV 288)
+# expect: Yazılıkaya (Afyon) | Afyonkarahisar Province | Turkey | Afyon 1 | tale 14
+SELECT DISTINCT ?place ?partOf ?collection ?position WHERE {
+  tale:TurkishDaumling ft:hasRecord ?r .
+  ?r ft:recordedIn ?p ; ft:inCollection/rdfs:label ?collection ; ft:positionInCollection ?position .
+  ?p rdfs:label ?place .
+  OPTIONAL { ?p ft:isPartOf+ ?big . ?big rdfs:label ?partOf }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>place</th>
+<th>partOf</th>
+<th>collection</th>
+<th>position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yazılıkaya (Afyon)</td>
+<td>Afyonkarahisar Province</td>
+<td>Boratav archive, collection 'Afyon 1'</td>
+<td>tale 14</td>
+</tr>
+<tr>
+<td>Yazılıkaya (Afyon)</td>
+<td>Turkey</td>
+<td>Boratav archive, collection 'Afyon 1'</td>
+<td>tale 14</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq11">cq11</h2>
+<p><strong>CQ11 – Which tales in our graph are linked to Wikidata, and which are not?</strong></p>
+<pre><code class="language-sparql"># CQ11 – Which tales in our graph are linked to Wikidata, and which are not?
+#         Extra column: the ATU code Wikidata gives (empty = Wikidata does not know it).
+# expect: not linked | Ash-Cat | linked (exact item)
+# expect-rows: 59
+SELECT DISTINCT ?country ?tale ?link ?ourATU ?wikidataATU WHERE {
+  ?t a ft:Tale ; rdfs:label ?tale ; ft:fromCountry/rdfs:label ?country .
+  OPTIONAL { ?t owl:sameAs ?wd FILTER(STRSTARTS(STR(?wd), &quot;http://www.wikidata.org/&quot;))
+             OPTIONAL { ?wd wdt:P2540 ?wikidataATU } }
+  OPTIONAL { ?t rdfs:seeAlso ?wdg }
+  BIND (IF(BOUND(?wd), &quot;linked (exact item)&quot;, IF(BOUND(?wdg), &quot;linked (general item)&quot;, &quot;not linked&quot;)) AS ?link)
+  OPTIONAL { ?t ft:isVersionOf ?a . ?a ft:inIndex ft:ATU ; ft:typeCode ?ourATU }
+} ORDER BY ?country ?link ?tale
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>country</th>
+<th>tale</th>
+<th>link</th>
+<th>ourATU</th>
+<th>wikidataATU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Germany</td>
+<td>Mother Hulda</td>
+<td>linked (exact item)</td>
+<td>480</td>
+<td>480</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>Rapunzel</td>
+<td>linked (exact item)</td>
+<td>310</td>
+<td>310</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>Snow White</td>
+<td>linked (exact item)</td>
+<td>709</td>
+<td>709</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>The Brave Little Tailor</td>
+<td>linked (exact item)</td>
+<td>1640</td>
+<td>1640</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>The Iron Stove</td>
+<td>linked (exact item)</td>
+<td>425A</td>
+<td>425A</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>The Three Little Birds</td>
+<td>linked (exact item)</td>
+<td>707</td>
+<td>707</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>Town Musicians of Bremen</td>
+<td>linked (exact item)</td>
+<td>130</td>
+<td>130</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>Cinderella</td>
+<td>linked (general item)</td>
+<td>510A</td>
+<td></td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>Puss in Boots</td>
+<td>linked (general item)</td>
+<td>545B</td>
+<td></td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>Thumbling</td>
+<td>linked (general item)</td>
+<td>700</td>
+<td></td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>Little Briar Rose</td>
+<td>not linked</td>
+<td>410</td>
+<td></td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>The Gifts of the Little Folk</td>
+<td>not linked</td>
+<td>503</td>
+<td></td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>The Pied Piper of Hamelin</td>
+<td>not linked</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>Ancilotto, King of Provino</td>
+<td>linked (exact item)</td>
+<td>707</td>
+<td>707</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>Bella Venezia</td>
+<td>linked (exact item)</td>
+<td>709</td>
+<td>709</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>Cupid and Psyche</td>
+<td>linked (exact item)</td>
+<td>425A</td>
+<td></td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>Nicholas the Fish</td>
+<td>linked (exact item)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>Prunella</td>
+<td>linked (exact item)</td>
+<td>310</td>
+<td>310</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>The Cinderella Cat</td>
+<td>linked (exact item)</td>
+<td>510A</td>
+<td>510A</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>The Months</td>
+<td>linked (exact item)</td>
+<td>480</td>
+<td>480</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>The Three Citrons</td>
+<td>linked (general item)</td>
+<td>408</td>
+<td></td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>Cagliuso</td>
+<td>not linked</td>
+<td>545B</td>
+<td></td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>Constantino Fortunato</td>
+<td>not linked</td>
+<td>545B</td>
+<td></td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>Giufà tales</td>
+<td>not linked</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>Little Chick-Pea</td>
+<td>not linked</td>
+<td>700</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><em>… 34 more rows (run the script to see all)</em></p>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq11b">cq11b</h2>
+<p><strong>CQ11b – Per country: how many tales are linked to an exact Wikidata item,</strong></p>
+<pre><code class="language-sparql"># CQ11b – Per country: how many tales are linked to an exact Wikidata item,
+#          and for how many does Wikidata know the ATU code?
+# expect: Turkey | Japan
+SELECT ?country (COUNT(DISTINCT ?t) AS ?tales) (COUNT(DISTINCT ?wd) AS ?onWikidata)
+       (COUNT(DISTINCT ?withAtu) AS ?wikidataHasATU) WHERE {
+  ?t a ft:Tale ; ft:fromCountry/rdfs:label ?country .
+  OPTIONAL { ?t owl:sameAs ?wd FILTER(STRSTARTS(STR(?wd), &quot;http://www.wikidata.org/&quot;)) }
+  OPTIONAL { ?t owl:sameAs ?withAtu . ?withAtu wdt:P2540 ?code }
+} GROUP BY ?country ORDER BY ?country
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>country</th>
+<th>tales</th>
+<th>onWikidata</th>
+<th>wikidataHasATU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Germany</td>
+<td>13</td>
+<td>7</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>19</td>
+<td>7</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Japan</td>
+<td>12</td>
+<td>9</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Turkey</td>
+<td>15</td>
+<td>3</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq12">cq12</h2>
+<p><strong>CQ12 – In each version of tale type X, who plays the role of hero, villain and helper?</strong></p>
+<pre><code class="language-sparql"># CQ12 – In each version of tale type X, who plays the role of hero, villain and helper?
+# Example: X = ATU 510A
+# expect: the cow | the magic date tree | the white bird (her dead mother) | the stepmother
+SELECT DISTINCT ?country ?tale ?role ?character WHERE {
+  ?t ft:isVersionOf/(ft:correspondsTo|^ft:correspondsTo)? type:ATU510A ; rdfs:label ?tale ; ft:fromCountry/rdfs:label ?country ;
+     ft:hasCharacter ?c .
+  ?c ft:playsRole ?r ; rdfs:label ?character .
+  VALUES ?r { ft:Hero ft:Villain ft:Helper }
+  ?r rdfs:label ?role .
+} ORDER BY ?country ?role
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>country</th>
+<th>tale</th>
+<th>role</th>
+<th>character</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Germany</td>
+<td>Cinderella</td>
+<td>helper</td>
+<td>the white birds</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>Cinderella</td>
+<td>helper</td>
+<td>the hazel tree on the mother's grave</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>Cinderella</td>
+<td>hero</td>
+<td>Aschenputtel</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>Cinderella</td>
+<td>villain</td>
+<td>the stepmother</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>The Cinderella Cat</td>
+<td>helper</td>
+<td>the magic date tree</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>The Cinderella Cat</td>
+<td>hero</td>
+<td>Zezolla</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>The Cinderella Cat</td>
+<td>villain</td>
+<td>the stepmother</td>
+</tr>
+<tr>
+<td>Japan</td>
+<td>Komebuku and Awabuku</td>
+<td>helper</td>
+<td>the white bird (her dead mother)</td>
+</tr>
+<tr>
+<td>Japan</td>
+<td>Komebuku and Awabuku</td>
+<td>hero</td>
+<td>Komebuku</td>
+</tr>
+<tr>
+<td>Japan</td>
+<td>Komebuku and Awabuku</td>
+<td>villain</td>
+<td>the stepmother</td>
+</tr>
+<tr>
+<td>Turkey</td>
+<td>Ash-Cat</td>
+<td>helper</td>
+<td>the cow</td>
+</tr>
+<tr>
+<td>Turkey</td>
+<td>Ash-Cat</td>
+<td>helper</td>
+<td>the rooster</td>
+</tr>
+<tr>
+<td>Turkey</td>
+<td>Ash-Cat</td>
+<td>hero</td>
+<td>the stepdaughter</td>
+</tr>
+<tr>
+<td>Turkey</td>
+<td>Ash-Cat</td>
+<td>villain</td>
+<td>the stepmother</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq13">cq13</h2>
+<p><strong>CQ13 – Which characters are animals, and which role do they play?</strong></p>
+<pre><code class="language-sparql"># CQ13 – Which characters are animals, and which role do they play?
+# expect: the sparrow | the fox | the cow | the tanuki | the magic cat
+SELECT DISTINCT ?animal ?kind ?role ?tale ?country WHERE {
+  ?c a ft:Animal ; rdfs:label ?animal ; ft:hasKind/rdfs:label ?kind ; ft:playsRole/rdfs:label ?role .
+  ?t ft:hasCharacter ?c ; rdfs:label ?tale ; ft:fromCountry/rdfs:label ?country .
+} ORDER BY ?kind ?country
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>animal</th>
+<th>kind</th>
+<th>role</th>
+<th>tale</th>
+<th>country</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the wild bear</td>
+<td>bear</td>
+<td>villain</td>
+<td>Kara Mustafa the Hero</td>
+<td>Turkey</td>
+</tr>
+<tr>
+<td>the bird</td>
+<td>bird</td>
+<td>helper</td>
+<td>The Three Little Birds</td>
+<td>Germany</td>
+</tr>
+<tr>
+<td>the rooster</td>
+<td>bird</td>
+<td>hero</td>
+<td>Town Musicians of Bremen</td>
+<td>Germany</td>
+</tr>
+<tr>
+<td>the white birds</td>
+<td>bird</td>
+<td>helper</td>
+<td>Cinderella</td>
+<td>Germany</td>
+</tr>
+<tr>
+<td>the white bird (her dead mother)</td>
+<td>bird</td>
+<td>donor</td>
+<td>Komebuku and Awabuku</td>
+<td>Japan</td>
+</tr>
+<tr>
+<td>the white bird (her dead mother)</td>
+<td>bird</td>
+<td>helper</td>
+<td>Komebuku and Awabuku</td>
+<td>Japan</td>
+</tr>
+<tr>
+<td>the rooster</td>
+<td>bird</td>
+<td>helper</td>
+<td>Ash-Cat</td>
+<td>Turkey</td>
+</tr>
+<tr>
+<td>the cat</td>
+<td>cat</td>
+<td>hero</td>
+<td>Town Musicians of Bremen</td>
+<td>Germany</td>
+</tr>
+<tr>
+<td>the cat in boots</td>
+<td>cat</td>
+<td>helper</td>
+<td>Puss in Boots</td>
+<td>Germany</td>
+</tr>
+<tr>
+<td>the cat</td>
+<td>cat</td>
+<td>helper</td>
+<td>Cagliuso</td>
+<td>Italy</td>
+</tr>
+<tr>
+<td>the magic cat</td>
+<td>cat</td>
+<td>helper</td>
+<td>Constantino Fortunato</td>
+<td>Italy</td>
+</tr>
+<tr>
+<td>the cats</td>
+<td>cat</td>
+<td>donor</td>
+<td>The Cats' House</td>
+<td>Turkey</td>
+</tr>
+<tr>
+<td>the cow</td>
+<td>cow</td>
+<td>villain</td>
+<td>Thumbling</td>
+<td>Germany</td>
+</tr>
+<tr>
+<td>the cow</td>
+<td>cow</td>
+<td>donor</td>
+<td>Ash-Cat</td>
+<td>Turkey</td>
+</tr>
+<tr>
+<td>the cow</td>
+<td>cow</td>
+<td>helper</td>
+<td>Ash-Cat</td>
+<td>Turkey</td>
+</tr>
+<tr>
+<td>the cow</td>
+<td>cow</td>
+<td>villain</td>
+<td>Thumbling</td>
+<td>Turkey</td>
+</tr>
+<tr>
+<td>the crane wife</td>
+<td>crane</td>
+<td>donor</td>
+<td>The Crane Wife</td>
+<td>Japan</td>
+</tr>
+<tr>
+<td>the crane wife</td>
+<td>crane</td>
+<td>princess / sought-for person</td>
+<td>The Crane Wife</td>
+<td>Japan</td>
+</tr>
+<tr>
+<td>the dog</td>
+<td>dog</td>
+<td>hero</td>
+<td>Town Musicians of Bremen</td>
+<td>Germany</td>
+</tr>
+<tr>
+<td>the dog</td>
+<td>dog</td>
+<td>helper</td>
+<td>Peach Boy</td>
+<td>Japan</td>
+</tr>
+<tr>
+<td>the donkey</td>
+<td>donkey</td>
+<td>hero</td>
+<td>Town Musicians of Bremen</td>
+<td>Germany</td>
+</tr>
+<tr>
+<td>the donkey</td>
+<td>donkey</td>
+<td>helper</td>
+<td>Thumbling</td>
+<td>Turkey</td>
+</tr>
+<tr>
+<td>the fox</td>
+<td>fox</td>
+<td>helper</td>
+<td>The Miller and the Fox</td>
+<td>Turkey</td>
+</tr>
+<tr>
+<td>the goat</td>
+<td>goat</td>
+<td>helper</td>
+<td>The Golden-Haired Children</td>
+<td>Turkey</td>
+</tr>
+<tr>
+<td>the monkey</td>
+<td>monkey</td>
+<td>helper</td>
+<td>Peach Boy</td>
+<td>Japan</td>
+</tr>
+</tbody>
+</table>
+<p><em>… 7 more rows (run the script to see all)</em></p>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq14">cq14</h2>
+<p><strong>CQ14 – For role R in tale type X, which kind of character plays it in each country?</strong></p>
+<pre><code class="language-sparql"># CQ14 – For role R in tale type X, which kind of character plays it in each country?
+# Example: R = helper, X = ATU 545B (Puss in Boots). Includes related tales (link column).
+# expect: cat | fox | tanuki (raccoon dog)
+SELECT DISTINCT ?country ?tale ?link ?kind WHERE {
+  { ?t ft:isVersionOf/(ft:correspondsTo|^ft:correspondsTo)? type:ATU545B . BIND(&quot;version&quot; AS ?link) }
+  UNION
+  { ?t ft:isRelatedTo type:ATU545B . BIND(&quot;related&quot; AS ?link) }
+  ?t rdfs:label ?tale ; ft:fromCountry/rdfs:label ?country ; ft:hasCharacter ?c .
+  ?c ft:playsRole ft:Helper ; ft:hasKind/rdfs:label ?kind .
+} ORDER BY ?country
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>country</th>
+<th>tale</th>
+<th>link</th>
+<th>kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Germany</td>
+<td>Puss in Boots</td>
+<td>version</td>
+<td>cat</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>Cagliuso</td>
+<td>version</td>
+<td>cat</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>Constantino Fortunato</td>
+<td>version</td>
+<td>cat</td>
+</tr>
+<tr>
+<td>Japan</td>
+<td>The Wonderful Tea-Kettle</td>
+<td>related</td>
+<td>tanuki (raccoon dog)</td>
+</tr>
+<tr>
+<td>Turkey</td>
+<td>The Miller and the Fox</td>
+<td>version</td>
+<td>fox</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq15">cq15</h2>
+<p><strong>CQ15 – Which supernatural beings appear in our tales, and in which countries?</strong></p>
+<pre><code class="language-sparql"># CQ15 – Which supernatural beings appear in our tales, and in which countries?
+# expect: oni (Japanese demon) | peri (Turkish/Persian fairy) | fairy | witch | dev (Turkish giant)
+SELECT ?kind (GROUP_CONCAT(DISTINCT ?country; separator=&quot;, &quot;) AS ?countries)
+       (COUNT(DISTINCT ?c) AS ?characters) WHERE {
+  ?c a ft:SupernaturalBeing ; ft:hasKind/rdfs:label ?kind .
+  ?t ft:hasCharacter ?c ; ft:fromCountry/rdfs:label ?country .
+} GROUP BY ?kind ORDER BY DESC(?characters)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>kind</th>
+<th>countries</th>
+<th>characters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>oni (Japanese demon)</td>
+<td>Japan</td>
+<td>4</td>
+</tr>
+<tr>
+<td>little people / dwarfs</td>
+<td>Germany, Turkey</td>
+<td>3</td>
+</tr>
+<tr>
+<td>otherworldly woman</td>
+<td>Italy, Japan, Germany</td>
+<td>3</td>
+</tr>
+<tr>
+<td>fairy</td>
+<td>Germany, Italy</td>
+<td>3</td>
+</tr>
+<tr>
+<td>dev (Turkish giant)</td>
+<td>Turkey, Germany</td>
+<td>3</td>
+</tr>
+<tr>
+<td>ogress / giantess</td>
+<td>Turkey, Italy</td>
+<td>2</td>
+</tr>
+<tr>
+<td>witch</td>
+<td>Germany, Italy</td>
+<td>2</td>
+</tr>
+<tr>
+<td>peri (Turkish/Persian fairy)</td>
+<td>Turkey</td>
+<td>2</td>
+</tr>
+<tr>
+<td>amanojaku (Japanese demon)</td>
+<td>Japan</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq16">cq16</h2>
+<p><strong>CQ16 – Which magic objects appear in the versions of tale type X?</strong></p>
+<pre><code class="language-sparql"># CQ16 – Which magic objects appear in the versions of tale type X?
+# Example: X = ATU 709 (Snow White)
+# expect: magic mirror | poisoned apple | poisoned cherries
+SELECT DISTINCT ?country ?tale ?object WHERE {
+  ?t ft:isVersionOf/(ft:correspondsTo|^ft:correspondsTo)? type:ATU709 ; rdfs:label ?tale ; ft:fromCountry/rdfs:label ?country ; ft:hasObject ?o .
+  ?o a ft:MagicObject ; rdfs:label ?object .
+} ORDER BY ?country
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>country</th>
+<th>tale</th>
+<th>object</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Germany</td>
+<td>Snow White</td>
+<td>poisoned apple</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>Snow White</td>
+<td>magic mirror</td>
+</tr>
+<tr>
+<td>Turkey</td>
+<td>Pomegranate Seed</td>
+<td>poisoned cherries</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq17">cq17</h2>
+<p><strong>CQ17 – Which plot events appear in tales from more than one country?</strong></p>
+<pre><code class="language-sparql"># CQ17 – Which plot events appear in tales from more than one country?
+# expect: loses a shoe | a greedy imitator copies the hero and fails | a false bride replaces the true bride
+SELECT ?event (COUNT(DISTINCT ?country) AS ?nCountries)
+       (GROUP_CONCAT(DISTINCT ?country; separator=&quot;, &quot;) AS ?countries)
+       (GROUP_CONCAT(DISTINCT ?tale; separator=&quot; · &quot;) AS ?tales) WHERE {
+  ?t ft:hasEvent|ft:hasEnding ?e ; rdfs:label ?tale ; ft:fromCountry/rdfs:label ?country .
+  ?e ft:eventType/rdfs:label ?event .
+} GROUP BY ?event
+HAVING (COUNT(DISTINCT ?country) &gt; 1)
+ORDER BY DESC(?nCountries) ?event
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>event</th>
+<th>nCountries</th>
+<th>countries</th>
+<th>tales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a greedy imitator copies the hero and fails</td>
+<td>4</td>
+<td>Turkey, Italy, Germany, Japan</td>
+<td>The Hunchbacks · The Two Humpbacks · Mother Hulda · The Gifts of the Little Folk · The Cats' House · The Old Man Who Lost His Lump · The Months · The Tongue-Cut Sparrow</td>
+</tr>
+<tr>
+<td>gets magic help</td>
+<td>4</td>
+<td>Germany, Italy, Japan, Turkey</td>
+<td>Cinderella · The Cinderella Cat · Komebuku and Awabuku · Ash-Cat · Parsley</td>
+</tr>
+<tr>
+<td>goes on a quest</td>
+<td>4</td>
+<td>Italy, Germany, Turkey, Japan</td>
+<td>Cupid and Psyche · Nicholas the Fish · The Iron Stove · The Golden-Haired Children · The Tale of the Bamboo Cutter</td>
+</tr>
+<tr>
+<td>marriage</td>
+<td>4</td>
+<td>Italy, Germany, Turkey, Japan</td>
+<td>Cupid and Psyche · Cinderella · Constantino Fortunato · Little Briar Rose · The Iron Stove · The Cinderella Cat · Puss in Boots · Gülümser · The Bowl-Wearing Princess · The One-Inch Boy · Ash-Cat · The Miller and the Fox · Pomegranate Seed · Rapunzel · Snow White · Sun, Moon, and Talia · The Brave Little Tailor · The Three Orange-Peris · The Three Citrons · The Hairy One</td>
+</tr>
+<tr>
+<td>passes a kindness test</td>
+<td>4</td>
+<td>Germany, Turkey, Italy, Japan</td>
+<td>Mother Hulda · The Cats' House · The Months · The Tongue-Cut Sparrow</td>
+</tr>
+<tr>
+<td>punishment</td>
+<td>4</td>
+<td>Germany, Turkey, Italy, Japan</td>
+<td>Cinderella · The Hunchbacks · The Two Humpbacks · Mother Hulda · The Gifts of the Little Folk · The Cats' House · The Old Man Who Lost His Lump · The Months · The Pied Piper of Hamelin · Snow White · The Tongue-Cut Sparrow · The Three Citrons</td>
+</tr>
+<tr>
+<td>reward</td>
+<td>4</td>
+<td>Turkey, Japan, Italy, Germany</td>
+<td>The Hunchbacks · The Wonderful Tea-Kettle · The Two Humpbacks · Mother Hulda · The Gifts of the Little Folk · Kara Mustafa the Hero · The Cats' House · The Old Man Who Lost His Lump · The Months · Peach Boy · The Tongue-Cut Sparrow</td>
+</tr>
+<tr>
+<td>wins by a trick</td>
+<td>4</td>
+<td>Germany, Italy, Japan, Turkey</td>
+<td>Town Musicians of Bremen · Constantino Fortunato · Puss in Boots · Giufà tales · The Young Monk Ikkyu · Kara Mustafa the Hero · The Miller and the Fox · The Brave Little Tailor</td>
+</tr>
+<tr>
+<td>a false bride replaces the true bride</td>
+<td>3</td>
+<td>Turkey, Italy, Japan</td>
+<td>The Three Orange-Peris · The Three Citrons · The Melon Princess</td>
+</tr>
+<tr>
+<td>asks who is the most beautiful</td>
+<td>3</td>
+<td>Italy, Turkey, Germany</td>
+<td>Bella Venezia · Pomegranate Seed · Snow White</td>
+</tr>
+<tr>
+<td>breaks a rule (taboo)</td>
+<td>3</td>
+<td>Italy, Germany, Japan</td>
+<td>Cupid and Psyche · The Iron Stove · The Crane Wife · Urashima Tarō</td>
+</tr>
+<tr>
+<td>falls into a magic (death-like) sleep</td>
+<td>3</td>
+<td>Germany, Turkey, Italy</td>
+<td>Little Briar Rose · Pomegranate Seed · The Young Slave · Snow White · Sun, Moon, and Talia</td>
+</tr>
+<tr>
+<td>is locked away</td>
+<td>3</td>
+<td>Turkey, Italy, Germany</td>
+<td>Gülümser · Parsley · Rapunzel</td>
+</tr>
+<tr>
+<td>is recognised by an object</td>
+<td>3</td>
+<td>Germany, Italy, Turkey</td>
+<td>Cinderella · The Cinderella Cat · Ash-Cat · The Hairy One</td>
+</tr>
+<tr>
+<td>is transformed</td>
+<td>3</td>
+<td>Japan, Turkey, Italy</td>
+<td>The Wonderful Tea-Kettle · The One-Inch Boy · The Three Orange-Peris · The Three Citrons</td>
+</tr>
+<tr>
+<td>loses a shoe</td>
+<td>3</td>
+<td>Germany, Italy, Turkey</td>
+<td>Cinderella · The Cinderella Cat · Ash-Cat</td>
+</tr>
+<tr>
+<td>defeats a monster</td>
+<td>2</td>
+<td>Turkey, Japan</td>
+<td>Gülümser · The One-Inch Boy · Kara Mustafa the Hero · Peach Boy</td>
+</tr>
+<tr>
+<td>is poisoned</td>
+<td>2</td>
+<td>Turkey, Germany</td>
+<td>Pomegranate Seed · Snow White</td>
+</tr>
+<tr>
+<td>is swallowed by an animal</td>
+<td>2</td>
+<td>Germany, Turkey</td>
+<td>Thumbling</td>
+</tr>
+<tr>
+<td>the babies are swapped for animals</td>
+<td>2</td>
+<td>Germany, Turkey</td>
+<td>The Three Little Birds · The Golden-Haired Children</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq18">cq18</h2>
+<p><strong>CQ18 – In the events of tale X: who does what to whom, with which object, where, and with which result?</strong></p>
+<pre><code class="language-sparql"># CQ18 – In the events of tale X: who does what to whom, with which object, where, and with which result?
+# Example: X = Issun-bōshi (n-ary event pattern)
+# expect: Issun-bōshi | the oni | magic mallet (uchide no kozuchi) | he grows tall
+SELECT DISTINCT ?event ?agent ?patient ?object ?place ?result WHERE {
+  tale:IssunBoshi ft:hasEvent|ft:hasEnding ?e .
+  ?e ft:eventType/rdfs:label ?event .
+  OPTIONAL { ?e ft:hasAgent/rdfs:label ?agent }
+  OPTIONAL { ?e ft:hasPatient/rdfs:label ?patient }
+  OPTIONAL { ?e ft:usesObject/rdfs:label ?object }
+  OPTIONAL { ?e ft:takesPlaceIn/rdfs:label ?place }
+  OPTIONAL { ?e ft:result ?result }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>event</th>
+<th>agent</th>
+<th>patient</th>
+<th>object</th>
+<th>place</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>defeats a monster</td>
+<td>Issun-bōshi</td>
+<td>the oni</td>
+<td>needle (his sword)</td>
+<td>the capital (Kyoto)</td>
+<td>the oni runs away and leaves the magic mallet</td>
+</tr>
+<tr>
+<td>is transformed</td>
+<td>the princess</td>
+<td>Issun-bōshi</td>
+<td>magic mallet (uchide no kozuchi)</td>
+<td></td>
+<td>he grows tall</td>
+</tr>
+<tr>
+<td>marriage</td>
+<td>Issun-bōshi</td>
+<td>the princess</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="cq19">cq19</h2>
+<p><strong>CQ19 – How does each version of tale type X end (marriage, reward, punishment …)?</strong></p>
+<pre><code class="language-sparql"># CQ19 – How does each version of tale type X end (marriage, reward, punishment …)?
+# Example: X = ATU 480
+# expect: covered in gold | monsters come out of the basket | the snakes and scorpions kill her
+SELECT DISTINCT ?country ?tale ?ending ?who ?result WHERE {
+  ?t ft:isVersionOf/(ft:correspondsTo|^ft:correspondsTo)? type:ATU480 ; rdfs:label ?tale ; ft:fromCountry/rdfs:label ?country ; ft:hasEnding ?e .
+  ?e ft:eventType/rdfs:label ?ending .
+  OPTIONAL { ?e ft:hasPatient/rdfs:label ?who }
+  OPTIONAL { ?e ft:result ?result }
+} ORDER BY ?country ?tale ?ending
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>country</th>
+<th>tale</th>
+<th>ending</th>
+<th>who</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Germany</td>
+<td>Mother Hulda</td>
+<td>punishment</td>
+<td>the lazy stepsister</td>
+<td>covered in pitch for life</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>Mother Hulda</td>
+<td>reward</td>
+<td>the hard-working girl</td>
+<td>covered in gold</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>The Months</td>
+<td>punishment</td>
+<td>Lise, the rich brother</td>
+<td></td>
+</tr>
+<tr>
+<td>Italy</td>
+<td>The Months</td>
+<td>reward</td>
+<td>Cianne, the poor brother</td>
+<td></td>
+</tr>
+<tr>
+<td>Japan</td>
+<td>The Tongue-Cut Sparrow</td>
+<td>punishment</td>
+<td>the greedy old wife</td>
+<td>monsters come out of the basket</td>
+</tr>
+<tr>
+<td>Japan</td>
+<td>The Tongue-Cut Sparrow</td>
+<td>reward</td>
+<td>the kind old man</td>
+<td>treasure</td>
+</tr>
+<tr>
+<td>Turkey</td>
+<td>The Cats' House</td>
+<td>punishment</td>
+<td>the stepmother's daughter</td>
+<td>the snakes and scorpions kill her</td>
+</tr>
+<tr>
+<td>Turkey</td>
+<td>The Cats' House</td>
+<td>reward</td>
+<td>the poor stepdaughter</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test:</strong> PASS</p>
+<h2 id="n4">n4</h2>
+<p><strong>N4 (negative CQ) – Is there a tale that was written down before its collector was born?</strong></p>
+<pre><code class="language-sparql"># N4 (negative CQ) – Is there a tale that was written down before its collector was born?
+# OWL cannot compare numbers, so this rule is checked with SPARQL. Must be FALSE.
+# expect-ask: false
+ASK {
+  ?r ft:collectedBy ?agent ; ft:hasTime/ft:endYear ?end .
+  { ?agent ft:birthYear ?born } UNION { ?agent ft:hasMember/ft:birthYear ?born }
+  FILTER (?end &lt; ?born)
+}
+</code></pre>
+<p><strong>Result:</strong> <code>false</code></p>
+<p><strong>Test:</strong> PASS</p>
+<footer>KRKE group project – Kübra, Johanna, Saya, Andrea · Knowledge Representation &amp; Extraction ·
+<a href="https://github.com/Kubrato/KRKE">source on GitHub</a></footer>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+document.querySelectorAll("pre code.language-mermaid").forEach(c => {
+  const d = document.createElement("div"); d.className = "mermaid"; d.textContent = c.textContent;
+  c.parentElement.replaceWith(d); });
+mermaid.initialize({startOnLoad:false}); await mermaid.run();
+</script></body></html>

@@ -1,0 +1,13 @@
+# CQ13 – Which characters are animals, and which role do they play?
+# expect: the sparrow | the fox | the cow | the tanuki | the magic cat
+PREFIX ft: <https://github.com/Kubrato/KRKE/ontology/folktales#>
+PREFIX type: <https://github.com/Kubrato/KRKE/data/type/>
+PREFIX tale: <https://github.com/Kubrato/KRKE/data/tale/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?animal ?kind ?role ?tale ?country WHERE {
+  ?c a ft:Animal ; rdfs:label ?animal ; ft:hasKind/rdfs:label ?kind ; ft:playsRole/rdfs:label ?role .
+  ?t ft:hasCharacter ?c ; rdfs:label ?tale ; ft:fromCountry/rdfs:label ?country .
+} ORDER BY ?kind ?country

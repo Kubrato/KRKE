@@ -1,0 +1,14 @@
+# CQ03 – Which tale types have no version from country X in our graph?
+# Example: X = Japan. "Not in our graph" – not "does not exist" (open world assumption).
+# expect: ATU 310 | ATU 709 | ATU 707
+PREFIX ft: <https://github.com/Kubrato/KRKE/ontology/folktales#>
+PREFIX type: <https://github.com/Kubrato/KRKE/data/type/>
+PREFIX tale: <https://github.com/Kubrato/KRKE/data/tale/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?type WHERE {
+  ?t ft:inIndex ft:ATU ; rdfs:label ?type .
+  FILTER NOT EXISTS { ?tale ft:isVersionOf/(ft:correspondsTo|^ft:correspondsTo)? ?t ; ft:fromCountry ft:Japan . }
+} ORDER BY ?type

@@ -1,0 +1,19 @@
+# CQ18 – In the events of tale X: who does what to whom, with which object, where, and with which result?
+# Example: X = Issun-bōshi (n-ary event pattern)
+# expect: Issun-bōshi | the oni | magic mallet (uchide no kozuchi) | he grows tall
+PREFIX ft: <https://github.com/Kubrato/KRKE/ontology/folktales#>
+PREFIX type: <https://github.com/Kubrato/KRKE/data/type/>
+PREFIX tale: <https://github.com/Kubrato/KRKE/data/tale/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?event ?agent ?patient ?object ?place ?result WHERE {
+  tale:IssunBoshi ft:hasEvent|ft:hasEnding ?e .
+  ?e ft:eventType/rdfs:label ?event .
+  OPTIONAL { ?e ft:hasAgent/rdfs:label ?agent }
+  OPTIONAL { ?e ft:hasPatient/rdfs:label ?patient }
+  OPTIONAL { ?e ft:usesObject/rdfs:label ?object }
+  OPTIONAL { ?e ft:takesPlaceIn/rdfs:label ?place }
+  OPTIONAL { ?e ft:result ?result }
+}
